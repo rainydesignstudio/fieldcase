@@ -1,6 +1,6 @@
 # Workspace root index
 
-fieldcase_version: "0.1.0.0"
+fieldcase_version: "0.1.1.0"
 
 Paths are relative to this index. The approved charter records the actual root in `HANDOFF.root`. Pack resources are not a live instance, and a source version does not establish a release. The value here mirrors the field of the same name in the configuration; do not copy the language, adoption direction, lifecycle, or path configuration into this index.
 

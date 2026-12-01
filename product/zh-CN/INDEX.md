@@ -1,6 +1,6 @@
 # 工作区根索引
 
-fieldcase_version: "0.1.0.0"
+fieldcase_version: "0.1.1.0"
 
 路径基准：本INDEX所在目录；实际根在已准入章程HANDOFF.root单点记录。包内材料不代表生效实例，来源号不表示正式发布；该值仅展示config同名权威，不另存语言、采用方向、生命周期或路径配置。
 

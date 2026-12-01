@@ -1,7 +1,7 @@
 ---
 id: workspace-governance
 updated: "2026-11-25"
-recheck: Changes to user-designated roles, governance adoption, setup or migration order, shared access, modes, clarification tools or option structure, command names or aliases, list mappings, configuration, design guidance, consumption, repository layout, or module support
+recheck: Changes to user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
 ---
 
 # Workspace rules
@@ -20,12 +20,12 @@ recheck: Changes to user-designated roles, governance adoption, setup or migrati
 
 ### 1.2 Identify materials, active charter, and actual state first
 
-Confirm the workspace, adoption responsibility, and setup or migration route named by the user. Use §1.6 to establish governance direction. Read INDEX, config, and HANDOFF at the actual material or instance root. Verify approval, actual root, target version, required configuration, and files. An unset root cannot locate the pack. Source state, an ancestor repository, or older rules do not prove the target is ready.
+Use §2.5 for the adoption entry. During deployment verify the fixed guide, presentation and native return capability, and the receiving session. After receiving valid JSON, use §1.6 to verify the chosen route and governance direction. Read INDEX, config, and HANDOFF at the actual material or instance root. Check approval, root, target version, required configuration, and files. Verify the actual scope of placeholders, source state, and ancestor repositories.
 
 | Situation | Action |
 |---|---|
-| Pack template or draft charter without approval | Clarify and draft in chat using agent-guide. Do not execute on template state or create a separate initialization-stage document |
-| Approved charter and support written, concrete work not started | Ready to start. Take over the current items and authorization without repeating confirmed questions |
+| Pack template or draft charter without approval | Present the matching HTML under agent-guide and wait for receipt in this session. Draft after valid JSON and implement within approved authorization. |
+| Approved charter and support written, concrete work not started | Ready to start. Resume the current items with verified results and actual authorization |
 | Concrete work began, including environment, dependencies, copying, or Git setup | In development. Pause, blockage, and discussion do not change lifecycle. Recheck valid execution authority before resuming |
 | Document writing or implementation interrupted within one authorized task | Check the plan, actual files, and commits; complete only what remains. Report incomplete documents instead of declaring success by status text |
 | Marker, root, config, files, or source conflicts with reality | Report the gap and repair with authorization. Missing fields do not establish a new instance, autonomy, or need to recreate a repository |
@@ -171,16 +171,13 @@ The package is a discussion result; saving it still requires write permission. R
 - With the collaboration module, send only to the user-specified target and scope. Execution tasks carry verifiable original authorization. Recipients check their own governance; an agent message cannot authorize on behalf of the user.
 - New user-visible sessions, subagents, and worktrees require their own explicit permissions. One session is the default; tool availability does not authorize parallel dispatch.
 
-### 2.5 Clarification and user acceptance
+### 2.5 guide submission and user acceptance
 
-- Use a clarification tool by default. Optional test carriers follow D:agent-guide, independently of grouped or quick pacing. Presets and saved UI state do not submit. Validate answers actually returned. Separate plan approval and execution authorization. Changing carriers gives no write, repository, service, or cross-session permission.
-- Reuse reliable answers. A proposed default is not a submitted choice. Verify the actual choices first. When the set of choices is known and finite, present each as a selectable item, and explain what it means, what selecting it does, and any relevant limits before the user answers. For choices that can be combined, use multi-select. If the tool cannot select multiple items, offer Select / Skip for each item in that group. In text, present the same menu.
-- Ask for free input only when the user needs to supply a custom value. Show known defaults or presets as choices first. If both fixed and custom options are available, collect the value only after the user chooses Custom. Groups can be shortcuts; when expanded, show the actual items. Do not require the user to type fixed choices or offer unsupported features. Handle missing materials as described in the guide.
-- Explain the decision point, alternatives, and impact first. Ask only about the unresolved decision; the question does not replace the proposal. If the user explicitly chooses a test carrier, verify its actual capability and answer return under the guide.
-- Distinguish request sent, question visible to the user, and answer received. Tool acceptance establishes only that the request was sent. Confirm visibility from the user or actual evidence of display. Record an answer as received and proceed only after receiving and validating the user's actual answer to the same question. A text answer does not establish that the earlier control was displayed.
-- If the user says the default clarification question did not appear, keep the first record and resend the same question once, preserving its ID, choices, meanings, and limits. If the retry is confirmed still invisible, or if no clarification tool is available, offer the same choices in text. No reply leaves the question open; do not answer for the user or resend on silence.
-- Manual review begins with shared prerequisites. In the chosen version and source-item order, give full object name and type, actual entry and location, action, pass conditions, known gaps, and agent assistance. Explain reused coverage.
-- Use `review.layout` for manual presentation without removing necessary fields. Use tables for version tasks, current items, and reordering. State untested areas; readable text and static checks are not an actual workflow pass.
+- Setup, copy adoption, module installation, and upgrade review use the interactive guide HTML. During deployment, check embedded presentation and native return to the current session. Use the embedded form when both are available. Otherwise complete the standalone HTML and paste or attach the full JSON in the originating session. Reuse suitable windows and matching pages.
+- Deployment preparation covers the fixed page, presentation capability, and originating session. The agent waits once the page is ready. The current session starts verification or planning after receiving and verifying the complete JSON. A locally saved answer or preset leaves the agent waiting. Submit changed choices in the matching guide.
+- Setup and copy JSON start site checks and a charter plan. The first module or upgrade JSON starts the relevant read-only inspection. Use an HTML continuation for actual choices. Implement after the user reviews the plan and grants explicit execution authority. Verify actual permission separately for writes, repositories, services, and sends to other sessions.
+- For manual review, give shared prerequisites first. In the chosen version and source-item order, give full object name and type, actual entry and location, action, pass conditions, known gaps, and agent assistance. Explain reused coverage.
+- Use `review.layout` without removing necessary information. Use tables for version tasks, current items, and reordering. State untested areas and record actual results and receipt.
 
 ## 3. Configuration authority and failures
 
@@ -247,7 +244,7 @@ Replace the two lines below with actual choices when the charter plan is approve
 - Git: Confirm whether to enable it, the approved repository roots and tracking scope, and the authorized actions. Record actual repositories and capabilities in HANDOFF.
 - Branch method: Pending selection among branch development, direct main, or a custom method. On adoption keep applicable guidance and limits.
 
-Git is optional and needs no GitHub account or network. Commit identity is local metadata. Reuse a suitable setting; changes are normally repository-local. Ask the user to choose or fill missing identity; quick mode does not guess an anonymous author.
+Git is optional. Local Git requires no GitHub account or network access. Commit identity is local metadata. Reuse a suitable author setting and normally change it only at repository scope. In an adoption plan, verify the author from the valid guide choices. If a required value is missing, stop and wait for a complete corrected guide submission.
 
 T has no separate repository. With Git, track only the locally owned overall index within T and exclude temporary artifacts. Use external layers under their actual repositories and owners. Repository creation, commits, and index maintenance remain with the external owner. The R index and M governance specify their tracking scope. Derive ignores from actual tracked paths and repository boundaries.
 
@@ -267,7 +264,7 @@ Use D:handoff-spec#branch for the common starting commit, allowed first files, a
 
 ## 6. Discover modules, upgrade, and customize
 
-- If capability is missing for actual work, check local D:agent-guide §10 then get permission before searching official sources online. Choose a module, upgrade, or keep the current version. New releases neither block work nor initiate polling.
+- Module adoption and upgrade review begin with the guide's submitted read-only request. Under D:agent-guide §10 verify local capability and obtain exact compatible material only with permission. Use the HTML continuation for actual choices. Discovery and acquisition of updates follow actual authorization.
 - A module states purpose, core baseline, prerequisites, supporting changes, entry and checks. Reachability or replacing one Skill or spec is not activation.
 - Use a fixed release or approved fixed candidate. Under guide §5.1, retain adoption, preparation and comparison originals with their pack paths. Keep customization in active files; avoid floating main or wholesale repository history.
 - Check `governance_adoption` before comparing adopted originals, current instance, and new originals. Direction 1 preserves business content and exposed settings and aligns management differences or asks for decisions. Direction 2 proposes keeping, adopting, combining, or deferring under its approved implementation. Both verify compatibility and keep the approved adoption scope.

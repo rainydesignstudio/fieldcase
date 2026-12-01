@@ -10,52 +10,52 @@
   <a href="#packs">Packs</a>
 </p>
 
-<p align="center"><code>0.1.0.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.1.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
-  <source media="(max-width: 720px)" srcset="cover/r4/fieldcase-banner-compact.png">
-  <img src="cover/r4/fieldcase-banner.png" alt="Fieldcase · 行匣. Side light falls on a silver sleeve and five frosted index plates.">
+  <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
+  <img src="public/fieldcase-banner.png" alt="Fieldcase · 行匣. Side light falls on a silver sleeve and five frosted index plates.">
 </picture>
 
 ## Quick start <a name="quick-start"></a>
 
+Start in the matching interactive `guide` HTML. The agent checks whether the host can embed it and return the complete answer natively to the current session. Use the embedded form when both are available. Otherwise use the standalone page and paste or attach the complete JSON in the originating session.
+
 ### Agent-assisted installation
 
-Copy the entire block below into an agent that can access the internet and read and write local files.
+Give this block to an agent that can access the internet and read and write local files.
 
 ```text
-Help me get started with Fieldcase 0.1.0.0. Download these two files into a separate temporary directory.
+Prepare the Fieldcase guide for this session. Verify the fixed version and obtain the matching HTML from the release page. Check whether this host can present the guide in the current chat and return the complete JSON natively.
 
-ZIP
-https://github.com/rainydesignstudio/fieldcase/releases/download/0.1.0.0/fieldcase-0.1.0.0-en-US-release-01.zip
+https://github.com/rainydesignstudio/fieldcase/releases
 
-Verification manifest
-https://github.com/rainydesignstudio/fieldcase/releases/download/0.1.0.0/fieldcase-0.1.0.0-en-US-release-01-manifest.json
+Reuse a suitable matching page and existing window. Present the embedded guide here if native return is available. Otherwise give me the standalone HTML so I can complete it and paste or attach the full JSON in this session. Begin only after receiving and verifying that JSON.
 
-Verify the ZIP against archive_sha256 in the manifest. Once the hash matches, unpack the ZIP and read its README.md. Follow the first-use guide and ask me to confirm the target workspace and my first small task.
+For setup or copy adoption, use the verified answer to get the matching language ZIP and manifest. Verify archive_sha256 and unpack into a separate materials directory. For modules or upgrades, first inspect the actual workspace and materials in read-only mode as requested.
 
-This message authorizes downloading and unpacking in the temporary directory. Writes to the target workspace require my separate authorization after I approve the plan.
+I authorize getting, checking, and unpacking materials in the temporary directory and opening the guide. Wait for my plan approval and explicit authorization before writing to the target.
 ```
 
 ### Manual installation
 
-1. Download the ZIP and verification manifest for the same language from the [0.1.0.0 release](https://github.com/rainydesignstudio/fieldcase/releases/tag/0.1.0.0).
-2. Compare the ZIP's SHA-256 with `archive_sha256` in the manifest. Once they match, unpack the ZIP into a separate directory.
-3. Give the agent the pack README, your target workspace directory, and one small task you want to start with.
+1. Download the guide HTML from the same [release page](https://github.com/rainydesignstudio/fieldcase/releases). If a resource pack is needed, get the appropriate language ZIP and manifest, verify `archive_sha256`, and unpack into a separate directory.
+2. Open the matching guide and make the choices in the HTML. Complete the full answer for setup or copy adoption. Start the read-only request shown for modules or upgrades.
+3. Paste the complete JSON in the originating session or save the JSON file and send it there.
 
-Both routes require the agent to read and write the chosen local directories. The agent checks the target and plan, then writes with your authorization. If you choose Git, you need it installed locally.
+After receiving valid JSON, the agent checks the workspace. Setup or copy adoption gets a charter plan. Module or upgrade choices appear in the HTML continuation when decisions are needed. Review the plan and explicitly authorize implementation. Local Git needs to be available if selected.
 
 ## Packs <a name="packs"></a>
 
-Once 0.1.0.0 is published, open it under **Releases** in the project’s GitHub repository. Get the ZIP and verification manifest for the same language, then compare the ZIP’s SHA-256 with the manifest’s `archive_sha256`. Each language pack works independently.
+Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/releases). Get the ZIP and verification manifest for the same language, then compare the ZIP’s SHA-256 with the manifest’s `archive_sha256`. Each language pack works independently.
 
 <details>
-<summary>Check release-01 filenames</summary>
+<summary>Check package filenames</summary>
 
 | Language | ZIP | Verification manifest |
 |---|---|---|
-| Simplified Chinese | `fieldcase-0.1.0.0-zh-CN-release-01.zip` | `fieldcase-0.1.0.0-zh-CN-release-01-manifest.json` |
-| English | `fieldcase-0.1.0.0-en-US-release-01.zip` | `fieldcase-0.1.0.0-en-US-release-01-manifest.json` |
+| Simplified Chinese | `fieldcase-0.1.1.0-zh-CN.zip` | `fieldcase-0.1.1.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.1.0-en-US.zip` | `fieldcase-0.1.1.0-en-US-manifest.json` |
 
 </details>
 
@@ -69,8 +69,10 @@ Once 0.1.0.0 is published, open it under **Releases** in the project’s GitHub 
 
 ## Source and test coverage
 
-The product sources are in [Chinese](product/zh-CN/) and [English](product/en-US/).
+Product sources are available in [Chinese](product/zh-CN/) and [English](product/en-US/). For guide builds and answer validation, see [the guide documentation](guide/README.md).
 
-First-release trials covered starting from an empty directory, copy migration, in-place adoption, and handoff to a new session. See §5 of each pack README for the scope of those trials. The agent starts with the pack README and follows its entries to `AGENT-GUIDE.md` and the active specifications.
+Earlier candidates tested browser JSON output, native receipt in a chat, DSH JSON validation, setup and takeover, module adoption, and upgrade recovery. See the actual release notes for the supported same-session return modes. The pack README §5 covers empty setup, copy migration, and in-place trials.
+
+The agent uses the pack README to find the active specifications and `AGENT-GUIDE.md`.
 
 [MIT License](LICENSE) · Copyright 2026 Rainy

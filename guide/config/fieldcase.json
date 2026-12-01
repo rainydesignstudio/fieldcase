@@ -1,0 +1,1963 @@
+{
+  "schemaVersion": 1,
+  "id": "fieldcase",
+  "release": "0.1.1.0",
+  "title": {
+    "zh-CN": "Fieldcase · 行匣",
+    "en-US": "Fieldcase · 行匣"
+  },
+  "defaultLocale": "zh-CN",
+  "hello": {
+    "zh-CN": "给 Agent 一套可接续的工作区规则。",
+    "en-US": "Workspace governance for agents"
+  },
+  "presets": {
+    "minimal": {
+      "2": 1,
+      "4": 2,
+      "5": 1,
+      "6": 1,
+      "7": 2,
+      "8": 1,
+      "9": 1
+    },
+    "professional": {
+      "2": 2,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 1,
+      "7.2": 1
+    },
+    "full": {
+      "2": 3,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 2,
+      "7.2": 1
+    },
+    "custom": {
+      "2": 1
+    }
+  },
+  "modules": [
+    {
+      "id": "knowledge-acquisition",
+      "label": {
+        "zh-CN": "知识获取",
+        "en-US": "Knowledge acquisition"
+      },
+      "detail": {
+        "zh-CN": "加入资料获取、转换和索引规则。正式知识产出需要获准的知识库。安装不抓取资料。",
+        "en-US": "Adds rules for obtaining and indexing approved sources. Producing knowledge requires an approved library. Installation fetches nothing."
+      },
+      "question": "9.1"
+    },
+    {
+      "id": "cross-workspace",
+      "label": {
+        "zh-CN": "跨工作区协作",
+        "en-US": "Cross-workspace collaboration"
+      },
+      "detail": {
+        "zh-CN": "加入契约、联络和交接规则，实际发送和派发仍需授权。",
+        "en-US": "Adds contracts, coordination and handoffs. Sending messages and dispatching work still require approval."
+      },
+      "question": "9.2"
+    },
+    {
+      "id": "unattended",
+      "label": {
+        "zh-CN": "无人值守",
+        "en-US": "Unattended work"
+      },
+      "detail": {
+        "zh-CN": "加入持续实施与验证的规则。安装不启动任务，无 Git 时不具备需提交的连续迭代。",
+        "en-US": "Adds rules for unattended work and verification. Installation starts no task. Iteration requiring commits needs Git."
+      },
+      "question": "9.3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "welcome",
+      "title": {
+        "zh-CN": "选择界面语言",
+        "en-US": "Choose the interface language"
+      },
+      "fields": [
+        {
+          "id": "interfaceLanguage",
+          "type": "language",
+          "required": true,
+          "label": {
+            "zh-CN": "界面语言",
+            "en-US": "Interface language"
+          },
+          "options": [
+            {
+              "value": "zh-CN",
+              "label": {
+                "zh-CN": "简体中文",
+                "en-US": "简体中文"
+              },
+              "marker": "文",
+              "number": 1
+            },
+            {
+              "value": "en-US",
+              "label": {
+                "zh-CN": "English",
+                "en-US": "English"
+              },
+              "marker": "A",
+              "number": 2
+            }
+          ],
+          "question": "1"
+        }
+      ],
+      "view": "welcome"
+    },
+    {
+      "id": "choose-work",
+      "title": {
+        "zh-CN": "这次想做什么？",
+        "en-US": "What would you like to do?"
+      },
+      "fields": [
+        {
+          "id": "workflow",
+          "type": "choice",
+          "label": {
+            "zh-CN": "选择一项",
+            "en-US": "Choose a task"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "init",
+              "label": {
+                "zh-CN": "建立工作区",
+                "en-US": "Set up a workspace"
+              },
+              "detail": {
+                "zh-CN": "从空目录开始，或把批准的旧资料复制进独立目标。",
+                "en-US": "Start in an empty folder or copy approved files into a separate workspace."
+              },
+              "scene": "workspace"
+            },
+            {
+              "value": "modules",
+              "label": {
+                "zh-CN": "选装模块",
+                "en-US": "Add modules"
+              },
+              "detail": {
+                "zh-CN": "先看已经装了什么、还有哪些可用。",
+                "en-US": "Check what is installed and what can be added."
+              },
+              "scene": "modules"
+            },
+            {
+              "value": "upgrade",
+              "label": {
+                "zh-CN": "评估升级",
+                "en-US": "Review an upgrade"
+              },
+              "detail": {
+                "zh-CN": "把上游更新和本地定制放在一起看。",
+                "en-US": "Compare upstream changes with local customisations."
+              },
+              "scene": "upgrade"
+            }
+          ]
+        }
+      ],
+      "scene": "workspace",
+      "sceneFields": [
+        "workflow"
+      ]
+    },
+    {
+      "id": "layout",
+      "title": {
+        "zh-CN": "选一个能开工的起点",
+        "en-US": "Choose a starting layout"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "preset",
+          "type": "choice",
+          "label": {
+            "zh-CN": "工作区起点",
+            "en-US": "Starting layout"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "minimal",
+              "label": {
+                "zh-CN": "极简起步 · 文档和临时目录",
+                "en-US": "Minimal · documents and temp"
+              },
+              "detail": {
+                "zh-CN": "根目录记录规则和交接，docs/ 放文档，temp/ 放草稿和证据。暂不用 Git，也不装模块。",
+                "en-US": "The root holds rules and handoffs, docs/ holds documents, and temp/ holds drafts and evidence. Start without Git or modules."
+              }
+            },
+            {
+              "value": "professional",
+              "label": {
+                "zh-CN": "专业 · 三类资料和本地 Git",
+                "en-US": "Professional · resources and local Git"
+              },
+              "detail": {
+                "zh-CN": "增加知识库、参考证据和生产材料的入口。用本地 Git 记录变更。",
+                "en-US": "Adds knowledge, reference and production material locations. Local Git records changes."
+              }
+            },
+            {
+              "value": "full",
+              "label": {
+                "zh-CN": "全部兼容模块",
+                "en-US": "All compatible bundled modules"
+              },
+              "detail": {
+                "zh-CN": "在专业预设上选装知识获取、跨区协作和无人值守。Agent 先核实材料与兼容性。",
+                "en-US": "Adds knowledge acquisition, cross-workspace collaboration and unattended work to the professional layout. The agent verifies sources and compatibility."
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "按需要逐项选",
+                "en-US": "Choose each part"
+              },
+              "detail": {
+                "zh-CN": "展开资料层、目录、保护偏好、Git 和模块。",
+                "en-US": "Choose resource layers, paths, protection preferences, Git and modules."
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      }
+    },
+    {
+      "id": "workspace",
+      "title": {
+        "zh-CN": "确认接入方式",
+        "en-US": "Choose how to set up"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "accessMode",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本次如何接入？",
+            "en-US": "How should this workspace start?"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "new",
+              "label": {
+                "zh-CN": "从空目录新建",
+                "en-US": "Start in an empty folder"
+              },
+              "number": 1,
+              "detail": {
+                "zh-CN": "按你选的布局准备规则和入口。",
+                "en-US": "Prepare rules and entry files in the selected layout."
+              }
+            },
+            {
+              "value": "copy",
+              "label": {
+                "zh-CN": "从已有工作区复制迁入",
+                "en-US": "Copy from an existing workspace"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "先复制批准的文件，再对齐治理，选 Git 时最后在目标建仓。",
+                "en-US": "Copy approved files, align governance, then initialise Git in the destination if selected."
+              }
+            }
+          ],
+          "question": "3.1"
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      },
+      "note": {
+        "zh-CN": "Agent 会在方案里与你核对来源、目标目录和写入范围。",
+        "en-US": "Your agent confirms the source, destination and write scope in the plan."
+      }
+    },
+    {
+      "id": "governance",
+      "title": {
+        "zh-CN": "采用哪套治理？",
+        "en-US": "Choose workspace governance"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "governance",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本区采用哪套治理？",
+            "en-US": "Which governance applies?"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "fieldcase",
+              "label": {
+                "zh-CN": "完整采用 Fieldcase 管理",
+                "en-US": "Follow Fieldcase governance"
+              },
+              "number": 1,
+              "detail": {
+                "zh-CN": "采用完整的管理要求和保护，按实际工作设置本地业务和开放选项。",
+                "en-US": "Use the complete governance and safeguards while choosing local work and open preferences."
+              }
+            },
+            {
+              "value": "autonomous",
+              "label": {
+                "zh-CN": "保留原件，使用区内治理",
+                "en-US": "Keep originals and use local governance"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "由你批准实际采用范围、区内规则与维护责任。",
+                "en-US": "Agree what to adopt, which local rules apply and who maintains them."
+              }
+            }
+          ],
+          "question": "3.2"
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      }
+    },
+    {
+      "id": "workspace-name",
+      "title": {
+        "zh-CN": "工作区叫什么？",
+        "en-US": "Name the workspace"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "nameMode",
+          "type": "choice",
+          "label": {
+            "zh-CN": "工作区名称",
+            "en-US": "Workspace name"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "directory",
+              "label": {
+                "zh-CN": "采用目标文件夹名",
+                "en-US": "Use the destination folder name"
+              },
+              "number": 1
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写名称",
+                "en-US": "Enter a name"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "例如 项目档案",
+                "en-US": "Example: Project archive"
+              },
+              "inputFields": [
+                "workspaceName"
+              ]
+            }
+          ],
+          "question": "3",
+          "default": "directory"
+        },
+        {
+          "id": "workspaceName",
+          "type": "text",
+          "label": {
+            "zh-CN": "工作区名称",
+            "en-US": "Workspace name"
+          },
+          "maxLength": 100,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "nameMode",
+            "equals": "custom"
+          },
+          "placeholder": {
+            "zh-CN": "例如 项目档案",
+            "en-US": "Example: Project archive"
+          }
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      }
+    },
+    {
+      "id": "resources",
+      "title": {
+        "zh-CN": "哪些资料需要自己的入口？",
+        "en-US": "Which resources need their own entry?"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "layers",
+          "type": "choice",
+          "label": {
+            "zh-CN": "资料组合",
+            "en-US": "Resource layout"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "professional",
+              "label": {
+                "zh-CN": "专业 · 知识、参考和生产材料",
+                "en-US": "Professional · knowledge, references and materials"
+              },
+              "number": 1
+            },
+            {
+              "value": "minimal",
+              "label": {
+                "zh-CN": "极简 · 文档和临时目录",
+                "en-US": "Minimal · documents and temp"
+              },
+              "number": 2
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "自选 · 逐项采用",
+                "en-US": "Custom · choose each layer"
+              },
+              "number": 3
+            }
+          ],
+          "question": "4",
+          "default": "minimal"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      },
+      "note": {
+        "zh-CN": "D 文档层保存工作文档和现行规范，T 临时层保存草稿、证据和缓存。各资料层的选择在本轮方案中分别生效。",
+        "en-US": "D holds workspace documents and current rules. T holds drafts, evidence and cache. Choose each optional resource layer for this plan."
+      }
+    },
+    {
+      "id": "resource-layers",
+      "title": {
+        "zh-CN": "采用哪些资料层？",
+        "en-US": "Choose optional resource layers"
+      },
+      "fields": [
+        {
+          "id": "resourceLayers",
+          "type": "multi",
+          "label": {
+            "zh-CN": "采用哪些资料层？",
+            "en-US": "Choose optional resource layers"
+          },
+          "required": false,
+          "default": [],
+          "includeEmpty": true,
+          "emptyLabel": {
+            "zh-CN": "全不选",
+            "en-US": "None"
+          },
+          "options": [
+            {
+              "value": "K",
+              "label": {
+                "zh-CN": "K 知识库",
+                "en-US": "K · Knowledge"
+              },
+              "detail": {
+                "zh-CN": "积累可检索、可复用的知识，可自建或接入已有知识库。",
+                "en-US": "Build or use a library of searchable, reusable knowledge."
+              }
+            },
+            {
+              "value": "R",
+              "label": {
+                "zh-CN": "R 参考与证据",
+                "en-US": "R · References and evidence"
+              },
+              "detail": {
+                "zh-CN": "放原始资料、快照和核验材料，供后续查阅。",
+                "en-US": "Keep sources, snapshots and verification records for later reference."
+              }
+            },
+            {
+              "value": "M",
+              "label": {
+                "zh-CN": "M 生产材料",
+                "en-US": "M · Production materials"
+              },
+              "detail": {
+                "zh-CN": "维护工作用的文稿、模板和素材。",
+                "en-US": "Organize the drafts, templates and assets you work with."
+              }
+            }
+          ]
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "layers",
+            "equals": "custom"
+          }
+        }
+      },
+      "scene": "workspace",
+      "note": {
+        "zh-CN": "D 文档和 T 临时层随工作区保留。勾选想采用的资料层，也可以全不选。",
+        "en-US": "D for documents and T for temporary work are included. Choose any optional layers, or continue with none."
+      }
+    },
+    {
+      "id": "directories",
+      "title": {
+        "zh-CN": "把采用的层放在哪里？",
+        "en-US": "Choose where the layers go"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "directories",
+          "type": "choice",
+          "label": {
+            "zh-CN": "目录设置",
+            "en-US": "Paths"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "采用已确认或推荐的路径",
+                "en-US": "Use confirmed or recommended paths"
+              },
+              "number": 1
+            },
+            {
+              "value": "expanded",
+              "label": {
+                "zh-CN": "逐项指定",
+                "en-US": "Choose each path"
+              },
+              "number": 2
+            }
+          ],
+          "question": "5",
+          "default": "default"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      }
+    },
+    {
+      "id": "project-directory",
+      "title": {
+        "zh-CN": "项目文件放在哪里？",
+        "en-US": "Choose the project directory"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "projectDirectory",
+          "type": "choice",
+          "label": {
+            "zh-CN": "项目文件",
+            "en-US": "Project files"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "采用 Agent 核到的建议目录",
+                "en-US": "Use the verified project path"
+              },
+              "number": 1
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写根内相对路径",
+                "en-US": "Enter a relative workspace path"
+              },
+              "number": 2,
+              "detail": "projects/",
+              "inputFields": [
+                "projectPath"
+              ]
+            }
+          ],
+          "default": "default",
+          "question": "5.1"
+        },
+        {
+          "id": "projectPath",
+          "type": "text",
+          "label": {
+            "zh-CN": "项目文件路径",
+            "en-US": "Project files path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "projectDirectory",
+            "equals": "custom"
+          },
+          "placeholder": "projects/",
+          "relativePath": true
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "directories",
+            "equals": "expanded"
+          }
+        }
+      }
+    },
+    {
+      "id": "core-directories",
+      "title": {
+        "zh-CN": "哪些目录要改位置？",
+        "en-US": "Which paths should change?"
+      },
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "directories",
+            "equals": "expanded"
+          }
+        }
+      },
+      "scene": "workspace",
+      "note": {
+        "zh-CN": "勾选需要改的位置，再填写工作区内的相对路径。其余目录沿用默认位置。",
+        "en-US": "Check the paths you want to change and enter a relative path. The other paths use their defaults."
+      },
+      "fields": [
+        {
+          "id": "changedDirectories",
+          "type": "multi",
+          "label": {
+            "zh-CN": "哪些目录要改位置？",
+            "en-US": "Which paths should change?"
+          },
+          "required": false,
+          "default": [],
+          "includeEmpty": true,
+          "emptyLabel": {
+            "zh-CN": "全部沿用默认位置",
+            "en-US": "All paths use their defaults"
+          },
+          "options": [
+            {
+              "value": "D",
+              "label": {
+                "zh-CN": "D 文档与规范",
+                "en-US": "D · Docs and specifications"
+              },
+              "question": "5.2",
+              "detail": "docs/",
+              "inputFields": [
+                "docsPath"
+              ]
+            },
+            {
+              "value": "R",
+              "label": {
+                "zh-CN": "R 参考与证据",
+                "en-US": "R · References and evidence"
+              },
+              "question": "5.4",
+              "when": {
+                "any": [
+                  {
+                    "field": "layers",
+                    "equals": "professional"
+                  },
+                  {
+                    "field": "resourceLayers",
+                    "includes": "R"
+                  }
+                ]
+              },
+              "sourceField": "referenceDirectory",
+              "detail": "references/",
+              "inputFields": [
+                "referencePath"
+              ]
+            },
+            {
+              "value": "T",
+              "label": {
+                "zh-CN": "T 临时文件",
+                "en-US": "T · Temporary files"
+              },
+              "question": "5.6",
+              "sourceField": "tempDirectory",
+              "detail": "temp/",
+              "inputFields": [
+                "tempPath"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "docsPath",
+          "type": "text",
+          "label": {
+            "zh-CN": "D 文档与规范路径",
+            "en-US": "D · Documents and rules path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "placeholder": "docs/",
+          "relativePath": true,
+          "enabledWhen": {
+            "field": "changedDirectories",
+            "includes": "D"
+          }
+        },
+        {
+          "id": "referenceDirectory",
+          "type": "choice",
+          "label": {
+            "zh-CN": "位置类型",
+            "en-US": "Path type"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写根内相对路径",
+                "en-US": "Enter a relative workspace path"
+              },
+              "number": 2,
+              "shortLabel": {
+                "zh-CN": "本区路径",
+                "en-US": "Local path"
+              }
+            },
+            {
+              "value": "shared",
+              "label": {
+                "zh-CN": "复用已获准的共享入口",
+                "en-US": "Use an approved shared location"
+              },
+              "number": 3,
+              "detail": {
+                "zh-CN": "Agent 将核对入口、来源和维护范围。",
+                "en-US": "The agent checks location, source and maintenance rights."
+              },
+              "shortLabel": {
+                "zh-CN": "共享入口",
+                "en-US": "Shared"
+              }
+            }
+          ],
+          "default": "custom",
+          "question": "5.4",
+          "when": {
+            "any": [
+              {
+                "field": "layers",
+                "equals": "professional"
+              },
+              {
+                "field": "resourceLayers",
+                "includes": "R"
+              }
+            ]
+          },
+          "enabledWhen": {
+            "field": "changedDirectories",
+            "includes": "R"
+          }
+        },
+        {
+          "id": "referencePath",
+          "type": "text",
+          "label": {
+            "zh-CN": "R 参考与证据路径",
+            "en-US": "R · References and evidence path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "placeholder": "references/",
+          "relativePath": true,
+          "enabledWhen": {
+            "field": "referenceDirectory",
+            "equals": "custom"
+          },
+          "when": {
+            "any": [
+              {
+                "field": "layers",
+                "equals": "professional"
+              },
+              {
+                "field": "resourceLayers",
+                "includes": "R"
+              }
+            ]
+          }
+        },
+        {
+          "id": "tempDirectory",
+          "type": "choice",
+          "label": {
+            "zh-CN": "位置类型",
+            "en-US": "Path type"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写根内相对路径",
+                "en-US": "Enter a relative workspace path"
+              },
+              "number": 2,
+              "shortLabel": {
+                "zh-CN": "本区路径",
+                "en-US": "Local path"
+              }
+            },
+            {
+              "value": "shared",
+              "label": {
+                "zh-CN": "复用已获准的共享入口",
+                "en-US": "Use an approved shared location"
+              },
+              "number": 3,
+              "detail": {
+                "zh-CN": "Agent 将核对入口、来源和维护范围。",
+                "en-US": "The agent checks location, source and maintenance rights."
+              },
+              "shortLabel": {
+                "zh-CN": "共享入口",
+                "en-US": "Shared"
+              }
+            }
+          ],
+          "default": "custom",
+          "question": "5.6",
+          "enabledWhen": {
+            "field": "changedDirectories",
+            "includes": "T"
+          }
+        },
+        {
+          "id": "tempPath",
+          "type": "text",
+          "label": {
+            "zh-CN": "T 临时文件与证据路径",
+            "en-US": "T · Temporary files and evidence path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "placeholder": "temp/",
+          "relativePath": true,
+          "enabledWhen": {
+            "field": "tempDirectory",
+            "equals": "custom"
+          }
+        }
+      ]
+    },
+    {
+      "id": "knowledge-directory",
+      "title": {
+        "zh-CN": "知识库放在哪里？",
+        "en-US": "Choose the knowledge directory"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "knowledgeDirectory",
+          "type": "choice",
+          "label": {
+            "zh-CN": "K 知识库",
+            "en-US": "K · Knowledge"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "knowledge/",
+                "en-US": "knowledge/"
+              },
+              "number": 1
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写根内相对路径",
+                "en-US": "Enter a relative workspace path"
+              },
+              "number": 2,
+              "detail": "knowledge/",
+              "inputFields": [
+                "knowledgePath"
+              ]
+            },
+            {
+              "value": "shared",
+              "label": {
+                "zh-CN": "复用已获准的共享入口",
+                "en-US": "Use an approved shared location"
+              },
+              "number": 3,
+              "detail": {
+                "zh-CN": "Agent 将核对入口、来源和维护范围。",
+                "en-US": "The agent checks location, source and maintenance rights."
+              }
+            }
+          ],
+          "default": "default",
+          "question": "5.3"
+        },
+        {
+          "id": "knowledgePath",
+          "type": "text",
+          "label": {
+            "zh-CN": "K 知识库路径",
+            "en-US": "K · Knowledge path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "knowledgeDirectory",
+            "equals": "custom"
+          },
+          "placeholder": "knowledge/",
+          "relativePath": true
+        }
+      ],
+      "when": {
+        "any": [
+          {
+            "field": "layers",
+            "equals": "professional"
+          },
+          {
+            "field": "resourceLayers",
+            "includes": "K"
+          }
+        ],
+        "and": {
+          "field": "preset",
+          "equals": "custom",
+          "and": {
+            "field": "workflow",
+            "equals": "init",
+            "and": {
+              "field": "directories",
+              "equals": "expanded"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "materials-directory",
+      "title": {
+        "zh-CN": "生产材料放在哪里？",
+        "en-US": "Choose the materials directory"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "materialsDirectory",
+          "type": "choice",
+          "label": {
+            "zh-CN": "M 生产材料",
+            "en-US": "M · Production materials"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "materials/",
+                "en-US": "materials/"
+              },
+              "number": 1
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "填写根内相对路径",
+                "en-US": "Enter a relative workspace path"
+              },
+              "number": 2,
+              "detail": "materials/",
+              "inputFields": [
+                "materialsPath"
+              ]
+            },
+            {
+              "value": "shared",
+              "label": {
+                "zh-CN": "复用已获准的共享入口",
+                "en-US": "Use an approved shared location"
+              },
+              "number": 3,
+              "detail": {
+                "zh-CN": "Agent 将核对入口、来源和维护范围。",
+                "en-US": "The agent checks location, source and maintenance rights."
+              }
+            }
+          ],
+          "default": "default",
+          "question": "5.5"
+        },
+        {
+          "id": "materialsPath",
+          "type": "text",
+          "label": {
+            "zh-CN": "M 生产材料路径",
+            "en-US": "M · Production materials path"
+          },
+          "maxLength": 256,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "materialsDirectory",
+            "equals": "custom"
+          },
+          "placeholder": "materials/",
+          "relativePath": true
+        }
+      ],
+      "when": {
+        "any": [
+          {
+            "field": "layers",
+            "equals": "professional"
+          },
+          {
+            "field": "resourceLayers",
+            "includes": "M"
+          }
+        ],
+        "and": {
+          "field": "preset",
+          "equals": "custom",
+          "and": {
+            "field": "workflow",
+            "equals": "init",
+            "and": {
+              "field": "directories",
+              "equals": "expanded"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "preferences",
+      "title": {
+        "zh-CN": "采用默认配置吗？",
+        "en-US": "Use default preferences?"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "preferences",
+          "type": "choice",
+          "label": {
+            "zh-CN": "配置偏好",
+            "en-US": "Preferences"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "标准讲解、表格点验、开启保护",
+                "en-US": "Standard help, table review, protection on"
+              },
+              "number": 1
+            },
+            {
+              "value": "expanded",
+              "label": {
+                "zh-CN": "逐项展开",
+                "en-US": "Choose details"
+              },
+              "number": 2
+            }
+          ],
+          "question": "6",
+          "default": "default"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      }
+    },
+    {
+      "id": "preferences-details",
+      "title": {
+        "zh-CN": "配置偏好",
+        "en-US": "Configuration preferences"
+      },
+      "when": {
+        "field": "preferences",
+        "equals": "expanded"
+      },
+      "fields": [
+        {
+          "id": "helpStyle",
+          "type": "choice",
+          "label": {
+            "zh-CN": "讲解方式",
+            "en-US": "Help style"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "standard",
+              "label": {
+                "zh-CN": "标准",
+                "en-US": "Standard"
+              },
+              "number": 1
+            },
+            {
+              "value": "plain",
+              "label": {
+                "zh-CN": "通俗",
+                "en-US": "Plain language"
+              },
+              "number": 2
+            }
+          ],
+          "question": "6.1",
+          "default": "standard",
+          "when": {
+            "field": "preferences",
+            "equals": "expanded"
+          },
+          "presentation": "setting"
+        },
+        {
+          "id": "reviewLayout",
+          "type": "choice",
+          "label": {
+            "zh-CN": "点验布局",
+            "en-US": "Review layout"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "table",
+              "label": {
+                "zh-CN": "表格",
+                "en-US": "Table"
+              },
+              "number": 1
+            },
+            {
+              "value": "list",
+              "label": {
+                "zh-CN": "列表",
+                "en-US": "List"
+              },
+              "number": 2
+            }
+          ],
+          "question": "6.2",
+          "default": "table",
+          "when": {
+            "field": "preferences",
+            "equals": "expanded"
+          },
+          "presentation": "setting"
+        },
+        {
+          "id": "extraProtection",
+          "type": "choice",
+          "label": {
+            "zh-CN": "采用对象",
+            "en-US": "Protection targets"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "default",
+              "label": {
+                "zh-CN": "实际默认对象",
+                "en-US": "Actual default targets"
+              },
+              "number": 1
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "指定附加对象",
+                "en-US": "Specify extra targets"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "目录、文件或名称",
+                "en-US": "Directory, file or name"
+              },
+              "inputFields": [
+                "protectionTargets"
+              ]
+            }
+          ],
+          "question": "6.3",
+          "default": "default",
+          "when": {
+            "field": "preferences",
+            "equals": "expanded"
+          },
+          "presentation": "setting"
+        },
+        {
+          "id": "protectionTargets",
+          "type": "text",
+          "label": {
+            "zh-CN": "需要核对的目录、文件或名称",
+            "en-US": "Directories, files or names to check"
+          },
+          "maxLength": 1200,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "preferences",
+            "equals": "expanded",
+            "and": {
+              "field": "extraProtection",
+              "equals": "custom"
+            }
+          },
+          "placeholder": {
+            "zh-CN": "目录、文件或名称",
+            "en-US": "Directory, file or name"
+          }
+        }
+      ],
+      "scene": "workspace"
+    },
+    {
+      "id": "git",
+      "title": {
+        "zh-CN": "是否用 Git 记录修改？",
+        "en-US": "Would you like to track changes with Git?"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "git",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本地 Git",
+            "en-US": "Local Git"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "yes",
+              "label": {
+                "zh-CN": "启用本地 Git",
+                "en-US": "Use local Git"
+              },
+              "number": 1,
+              "detail": {
+                "zh-CN": "用提交记录修改。GitHub 登录或推送另行决定。",
+                "en-US": "Record changes using local commits. GitHub accounts and pushes are separate choices."
+              }
+            },
+            {
+              "value": "no",
+              "label": {
+                "zh-CN": "暂不启用",
+                "en-US": "Skip Git"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "文件照常使用。修改前按实际范围准备恢复依据。",
+                "en-US": "Use your files normally. Prepare a recovery basis for the actual work."
+              }
+            }
+          ],
+          "question": "7",
+          "default": "no"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      }
+    },
+    {
+      "id": "git-branch",
+      "title": {
+        "zh-CN": "采用哪种分支方式？",
+        "en-US": "Choose a branch strategy"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "branch",
+          "type": "choice",
+          "label": {
+            "zh-CN": "分支方式",
+            "en-US": "Branch strategy"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "development",
+              "label": {
+                "zh-CN": "分支研发",
+                "en-US": "Development branches"
+              },
+              "number": 1
+            },
+            {
+              "value": "main",
+              "label": {
+                "zh-CN": "在 main 直接维护",
+                "en-US": "Work on main"
+              },
+              "number": 2
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "指定分支与收口方式",
+                "en-US": "Specify branches and completion"
+              },
+              "number": 3,
+              "inputFields": [
+                "branchRules"
+              ],
+              "detail": {
+                "zh-CN": "分支名、用途与收口规则",
+                "en-US": "Branch names, purposes and completion rules"
+              }
+            }
+          ],
+          "question": "7.2",
+          "default": "development"
+        },
+        {
+          "id": "branchRules",
+          "type": "text",
+          "label": {
+            "zh-CN": "分支名、用途和收口条件",
+            "en-US": "Branch names, purposes and completion conditions"
+          },
+          "maxLength": 500,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "branch",
+            "equals": "custom"
+          },
+          "placeholder": {
+            "zh-CN": "分支名、用途与收口规则",
+            "en-US": "Branch names, purposes and completion rules"
+          }
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "git",
+            "equals": "yes"
+          }
+        }
+      }
+    },
+    {
+      "id": "git-identity",
+      "title": {
+        "zh-CN": "本地提交用哪个署名？",
+        "en-US": "Choose a local commit identity"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "gitIdentity",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本地提交署名",
+            "en-US": "Local commit identity"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "detected",
+              "label": {
+                "zh-CN": "采用核实后的本机署名",
+                "en-US": "Review and reuse a verified identity"
+              },
+              "number": 1
+            },
+            {
+              "value": "pseudonym",
+              "label": {
+                "zh-CN": "提供本地化名",
+                "en-US": "Provide a local pseudonym"
+              },
+              "number": 2,
+              "inputFields": [
+                "gitName",
+                "gitEmail"
+              ],
+              "detail": {
+                "zh-CN": "本地提交名与邮箱形式地址",
+                "en-US": "Local name and email-shaped address"
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "指定其他署名",
+                "en-US": "Set another identity"
+              },
+              "number": 3,
+              "inputFields": [
+                "gitName",
+                "gitEmail"
+              ],
+              "detail": {
+                "zh-CN": "本地提交名与邮箱形式地址",
+                "en-US": "Local name and email-shaped address"
+              }
+            }
+          ],
+          "question": "7.3",
+          "default": "detected"
+        },
+        {
+          "id": "gitName",
+          "type": "text",
+          "label": {
+            "zh-CN": "本地提交名",
+            "en-US": "Local commit name"
+          },
+          "maxLength": 100,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "gitIdentity",
+            "notEquals": "detected"
+          },
+          "placeholder": {
+            "zh-CN": "提交署名",
+            "en-US": "Commit name"
+          }
+        },
+        {
+          "id": "gitEmail",
+          "type": "text",
+          "label": {
+            "zh-CN": "本地邮箱形式地址",
+            "en-US": "Local commit email address"
+          },
+          "maxLength": 120,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "gitIdentity",
+            "notEquals": "detected"
+          },
+          "placeholder": {
+            "zh-CN": "邮箱形式地址",
+            "en-US": "Email-shaped address"
+          }
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "git",
+            "equals": "yes"
+          }
+        }
+      }
+    },
+    {
+      "id": "options",
+      "title": {
+        "zh-CN": "资料默认怎样更新？",
+        "en-US": "How should resources update by default?"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "strategy",
+          "type": "choice",
+          "label": {
+            "zh-CN": "资料默认怎样更新？",
+            "en-US": "How should resources update by default?"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "shared-development",
+              "label": {
+                "zh-CN": "共享开发 · 跟进获准的开发内容",
+                "en-US": "Shared development · follow approved development content"
+              },
+              "number": 1
+            },
+            {
+              "value": "formal",
+              "label": {
+                "zh-CN": "正式消费 · 使用固定正式来源",
+                "en-US": "Formal use · use fixed releases"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "开发隔离按实际 Git、权限和来源核对。",
+                "en-US": "Development isolation depends on available Git, authorisation and the source."
+              }
+            }
+          ],
+          "question": "8",
+          "default": "shared-development"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      }
+    },
+    {
+      "id": "module-selection",
+      "title": {
+        "zh-CN": "要选装哪些模块？",
+        "en-US": "Choose optional modules"
+      },
+      "scene": "modules",
+      "fields": [
+        {
+          "id": "moduleSet",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本次选装方式",
+            "en-US": "Module selection"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "core",
+              "label": {
+                "zh-CN": "只采用核心和所选层的必要规则",
+                "en-US": "Core and essential layer rules only"
+              },
+              "number": 1
+            },
+            {
+              "value": "all",
+              "label": {
+                "zh-CN": "全部兼容的内置模块",
+                "en-US": "All compatible bundled modules"
+              },
+              "number": 2,
+              "detail": {
+                "zh-CN": "逐项核知识获取、跨区协作和无人值守的材料及前置。",
+                "en-US": "Verify sources and requirements for knowledge acquisition, cross-workspace collaboration and unattended work."
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "自选模块",
+                "en-US": "Choose modules"
+              },
+              "number": 3
+            }
+          ],
+          "question": "9",
+          "default": "core"
+        }
+      ],
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init"
+        }
+      }
+    },
+    {
+      "id": "module-choices",
+      "title": {
+        "zh-CN": "选装哪些模块？",
+        "en-US": "Choose modules to install"
+      },
+      "when": {
+        "field": "preset",
+        "equals": "custom",
+        "and": {
+          "field": "workflow",
+          "equals": "init",
+          "and": {
+            "field": "moduleSet",
+            "equals": "custom"
+          }
+        }
+      },
+      "scene": "modules",
+      "fields": [
+        {
+          "id": "selectedModules",
+          "type": "multi",
+          "label": {
+            "zh-CN": "本次选装",
+            "en-US": "This installation"
+          },
+          "required": false,
+          "default": [],
+          "includeEmpty": true,
+          "emptyLabel": {
+            "zh-CN": "本次不安装模块",
+            "en-US": "No modules this time"
+          },
+          "options": [
+            {
+              "value": "knowledge-acquisition",
+              "label": {
+                "zh-CN": "知识获取",
+                "en-US": "Knowledge acquisition"
+              },
+              "detail": {
+                "zh-CN": "加入资料获取、转换和索引规则。正式知识产出需要获准的知识库。安装不抓取资料。",
+                "en-US": "Adds rules for obtaining and indexing approved sources. Producing knowledge requires an approved library. Installation fetches nothing."
+              }
+            },
+            {
+              "value": "cross-workspace",
+              "label": {
+                "zh-CN": "跨工作区协作",
+                "en-US": "Cross-workspace collaboration"
+              },
+              "detail": {
+                "zh-CN": "加入契约、联络和交接规则，实际发送和派发仍需授权。",
+                "en-US": "Adds contracts, coordination and handoffs. Sending messages and dispatching work still require approval."
+              }
+            },
+            {
+              "value": "unattended",
+              "label": {
+                "zh-CN": "无人值守",
+                "en-US": "Unattended work"
+              },
+              "detail": {
+                "zh-CN": "加入持续实施与验证的规则。安装不启动任务，无 Git 时不具备需提交的连续迭代。",
+                "en-US": "Adds rules for unattended work and verification. Installation starts no task. Iteration requiring commits needs Git."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "title": {
+        "zh-CN": "谁来维护工作区？",
+        "en-US": "Who will maintain the workspace?"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "maintainer",
+          "type": "choice",
+          "label": {
+            "zh-CN": "谁负责拟稿、核对和维护规则？",
+            "en-US": "Who drafts, checks and maintains the rules?"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "agent",
+              "label": {
+                "zh-CN": "当前引导 Agent",
+                "en-US": "The agent guiding setup"
+              },
+              "detail": {
+                "zh-CN": "用户提出需求、点验成果并授权执行。",
+                "en-US": "The user sets requirements, accepts results and grants execution."
+              }
+            },
+            {
+              "value": "user",
+              "label": {
+                "zh-CN": "用户本人",
+                "en-US": "The user"
+              },
+              "detail": {
+                "zh-CN": "你负责后续维护治理和交接。",
+                "en-US": "You maintain governance and handoffs."
+              }
+            },
+            {
+              "value": "other",
+              "label": {
+                "zh-CN": "另行指定",
+                "en-US": "Specify another maintainer"
+              },
+              "inputFields": [
+                "maintainerName"
+              ],
+              "detail": {
+                "zh-CN": "名称或会话定位",
+                "en-US": "Name or conversation reference"
+              }
+            }
+          ]
+        },
+        {
+          "id": "maintainerName",
+          "type": "text",
+          "label": {
+            "zh-CN": "维护者名称或会话定位",
+            "en-US": "Maintainer name or conversation reference"
+          },
+          "maxLength": 180,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "maintainer",
+            "equals": "other"
+          },
+          "placeholder": {
+            "zh-CN": "名称或会话定位",
+            "en-US": "Name or conversation reference"
+          }
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      }
+    },
+    {
+      "id": "local-version",
+      "title": {
+        "zh-CN": "本区从哪个版本开工？",
+        "en-US": "Choose the local work version"
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "versionMode",
+          "type": "choice",
+          "label": {
+            "zh-CN": "本区要推进的版本",
+            "en-US": "Local work version"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "recommended",
+              "label": {
+                "zh-CN": "沿用已有号，新区核实 0.1.0.0 建议",
+                "en-US": "Keep the current number or review 0.1.0.0 for a new workspace"
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "zh-CN": "指定目标号",
+                "en-US": "Set a local target version"
+              },
+              "inputFields": [
+                "localVersion"
+              ],
+              "detail": {
+                "zh-CN": "例如 0.1.0.0",
+                "en-US": "Example: 0.1.0.0"
+              }
+            }
+          ],
+          "default": "recommended"
+        },
+        {
+          "id": "localVersion",
+          "type": "text",
+          "label": {
+            "zh-CN": "目标版本号",
+            "en-US": "Target version"
+          },
+          "maxLength": 40,
+          "required": true,
+          "answerDetail": true,
+          "when": {
+            "field": "versionMode",
+            "equals": "custom"
+          },
+          "placeholder": {
+            "zh-CN": "例如 0.1.0.0",
+            "en-US": "Example: 0.1.0.0"
+          }
+        }
+      ],
+      "when": {
+        "field": "workflow",
+        "equals": "init"
+      }
+    },
+    {
+      "id": "modules",
+      "title": {
+        "zh-CN": "核对模块与现场来源",
+        "en-US": "Check modules and their sources"
+      },
+      "fields": [],
+      "when": {
+        "field": "workflow",
+        "equals": "modules"
+      },
+      "scene": "modules",
+      "requestLabel": {
+        "zh-CN": "核对本区可装模块",
+        "en-US": "Check available modules"
+      },
+      "note": {
+        "zh-CN": "把只读请求交给负责本区的 Agent。核对已装模块、依赖和固定来源后，Agent 会给出现场选项或核对结果。",
+        "en-US": "Send a read-only request to your workspace agent. After checking installed modules, dependencies, and fixed sources, the agent returns the available options or an inspection result."
+      }
+    },
+    {
+      "id": "upgrade",
+      "title": {
+        "zh-CN": "核对旧版、本区定制与新版",
+        "en-US": "Compare the old release, local changes and the update"
+      },
+      "fields": [],
+      "when": {
+        "field": "workflow",
+        "equals": "upgrade"
+      },
+      "scene": "upgrade",
+      "requestLabel": {
+        "zh-CN": "检查本区升级差异",
+        "en-US": "Check upgrade differences"
+      },
+      "note": {
+        "zh-CN": "把只读请求交给负责本区的 Agent。比较旧官方、本区与新版后，Agent 会给出实际差异或核对结果。",
+        "en-US": "Send a read-only request to your workspace agent. After comparing the old release, local files, and the update, the agent returns the actual differences or an inspection result."
+      }
+    },
+    {
+      "id": "review",
+      "title": {
+        "zh-CN": "检查再交给 Agent",
+        "en-US": "Review and hand off to your agent"
+      },
+      "fields": [],
+      "view": "review",
+      "note": {
+        "zh-CN": "生成答卷后，将 JSON 交给负责本区的 Agent 核对。实施方案和授权在会话里确认。",
+        "en-US": "Prepare the answers, then give the JSON to your workspace agent for review. Confirm the implementation plan and permission in the conversation."
+      }
+    }
+  ]
+}

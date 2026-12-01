@@ -10,52 +10,52 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.0.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.1.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
-  <source media="(max-width: 720px)" srcset="cover/r4/fieldcase-banner-compact.png">
-  <img src="cover/r4/fieldcase-banner.png" alt="Fieldcase · 行匣。侧光下的银色封套和五张索引片。">
+  <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
+  <img src="public/fieldcase-banner.png" alt="Fieldcase · 行匣。侧光下的银色封套和五张索引片。">
 </picture>
 
 ## 快速开始 <a name="quick-start"></a>
 
+用同版 `guide` 的交互式 HTML 开始。Agent 先核 Harness 是否支持会话内嵌及原生整卷回交。支持时在当前会话内提交，否则使用独立页，将整份 JSON 贴回或作为文件发回原会话。
+
 ### Agent 辅助自动安装
 
-把下面整段复制给能联网和读写本地文件的 Agent。
+把下面整段交给能联网并读写本地文件的 Agent。
 
 ```text
-请带我开始使用 Fieldcase · 行匣 0.1.0.0。请先在一个独立的临时目录下载这两个文件。
+请为当前会话准备 Fieldcase · 行匣的 guide。确认固定版本，从发布页取同版 HTML。先核当前 Harness 是否支持在会话中展示页面并原生回交整份 JSON。
 
-ZIP
-https://github.com/rainydesignstudio/fieldcase/releases/download/0.1.0.0/fieldcase-0.1.0.0-zh-CN-release-01.zip
+https://github.com/rainydesignstudio/fieldcase/releases
 
-校验清单
-https://github.com/rainydesignstudio/fieldcase/releases/download/0.1.0.0/fieldcase-0.1.0.0-zh-CN-release-01-manifest.json
+复用可用的同版页面和现有窗口。支持内嵌回交时在本会话呈现。否则提供独立 HTML，由我完成后复制整卷 JSON 或保存 JSON 文件发回本会话。等实际收到并校验完整 JSON 后再开始。
 
-用清单中的 archive_sha256 校验 ZIP。校验通过后解包，读取包内 README.md，再按首用流程向我确认目标工作区和第一件小事。
+新建或复制接入时，按已核答卷取对应语种的 ZIP 和同批清单，用 archive_sha256 校验后解包到独立材料目录。选装或升级先按请求只读查实际工作区与材料。
 
-本条授权在临时目录下载和解包。写入目标工作区须在方案审定后获我另行授权。
+本条授权在临时目录获取、核对和解包材料，并打开 guide。目标写入仍等我审定方案并明确授权。
 ```
 
 ### 手动安装
 
-1. 在 [0.1.0.0 发布页](https://github.com/rainydesignstudio/fieldcase/releases/tag/0.1.0.0) 下载同一语种的 ZIP 和校验清单。
-2. 将 ZIP 的 SHA-256 与清单中的 `archive_sha256` 比对，一致后解包到独立目录。
-3. 把包内 README、目标工作区目录和一件想先做的小事交给 Agent。
+1. 从同一 [发布页](https://github.com/rainydesignstudio/fieldcase/releases) 下载 guide HTML。需要资源包时取对应语种的 ZIP 与清单，核对 `archive_sha256` 后解包到独立目录。
+2. 打开同版 guide，在 HTML 里选择任务与选项。新建或复制接入完成整份答卷，模块选装或评估升级在相应页发起只读请求。
+3. 将整份 JSON 贴回负责本区的原会话，或保存 JSON 文件后发给原会话。
 
-两种方式都需要 Agent 能读写所选本地目录。Agent 先核对目标和方案，获你授权后写入。采用 Git 时需有本地 Git。
+收到有效 JSON 后，Agent 核对现场。新建或复制接入拟章程方案，选装和升级有待选项时在 HTML 续页作答。用户审定方案并明确授权后才实施。选择本地 Git 时需具备实际 Git 能力。
 
 ## 资源包 <a name="packs"></a>
 
-正式发布后，在项目 GitHub 仓库的 **Releases** 打开 `0.1.0.0`，选取同一语种的 ZIP 和校验清单。将 ZIP 的 SHA-256 与清单中的 `archive_sha256` 比对。每种语言的包都可独立使用。
+打开项目的 [Releases](https://github.com/rainydesignstudio/fieldcase/releases)，选取同一语种的 ZIP 和校验清单。将 ZIP 的 SHA-256 与清单中的 `archive_sha256` 比对。每种语言的包都可独立使用。
 
 <details>
-<summary>核对 release-01 文件名</summary>
+<summary>核对本版文件名</summary>
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.0.0-zh-CN-release-01.zip` | `fieldcase-0.1.0.0-zh-CN-release-01-manifest.json` |
-| English | `fieldcase-0.1.0.0-en-US-release-01.zip` | `fieldcase-0.1.0.0-en-US-release-01-manifest.json` |
+| 简体中文 | `fieldcase-0.1.1.0-zh-CN.zip` | `fieldcase-0.1.1.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.1.0-en-US.zip` | `fieldcase-0.1.1.0-en-US-manifest.json` |
 
 </details>
 
@@ -69,8 +69,10 @@ https://github.com/rainydesignstudio/fieldcase/releases/download/0.1.0.0/fieldca
 
 ## 源码与实测
 
-产品源码在 [中文母版](product/zh-CN/) 和 [英文母版](product/en-US/)。
+产品源码在 [中文母版](product/zh-CN/) 和 [英文母版](product/en-US/)。guide 的构建与答卷核对参阅 [guide 的说明](guide/README.md)。
 
-首版实测覆盖空区开工、存量复制迁入、原位兼容和新会话接续。各例的具体范围见随包 README §5。Agent 从包内 README 开始，并按其中的入口找到 `AGENT-GUIDE.md` 和现行规范。
+前期候选实测覆盖浏览器 JSON 生成、会话内原生收卷、DSH JSON 校验、初始化与接续、模块采用和升级恢复。各宿主的 guide 同会话回交范围取实际发布说明。空区开工、复制迁入与原位兼容的实测范围见随包 README §5。
+
+Agent 从包内 README 定位现行规范和 `AGENT-GUIDE.md`。
 
 [MIT 许可](LICENSE) · Copyright 2026 Rainy

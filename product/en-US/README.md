@@ -4,32 +4,27 @@ fieldcase is a starting point for setting up, copying into, and taking over a wo
 
 ## 1. Where to start
 
-Start with this pack README and give the agent the target workspace and one small task you want to do there. The directory you opened for this session can be the target, and the target need not exist yet. The agent checks the target separately from the pack’s location. You do not need to fill in options or write a separate onboarding prompt.
+Unpack the pack into a separate materials directory. Start setup, copy adoption, module installation, and upgrade review in the matching guide HTML. Use an embedded page when the host can present it and return the full answer natively. Otherwise complete the standalone page and paste or attach the full JSON in the originating session.
 
-- First adoption: When you start from this README with an empty target and a small task, the agent guides first adoption unless you ask for review only or have an approved plan to resume. The same applies if the target does not exist or contains only inactive pack files or templates. The agent reads §1.1 of the guide through the entry below. If the workspace language is unconfirmed, the agent must read the text of §2.5 in the [AGENTS.md beside this README](AGENTS.md) before asking [1] in the first substantive reply. After sending it through the clarification tool, the agent waits for your actual answer. It resends the same question once only if you say it did not appear. If you still cannot see it after the retry, it offers equivalent choices in chat. With no usable clarification tool, it offers those text choices directly. If the language is confirmed, the agent asks the first unresolved required question.
-- Plan and authorization: The agent puts the small task in the full plan and presents it with the charter for your review. A task draft does not replace the first question. The agent writes files or starts work only within the scope you explicitly authorize after reviewing the plan and charter.
-- Takeover: With an active charter or an approved plan to resume, the agent takes over using the target’s actual files and authorization.
-- Review only: If you explicitly ask only to read, check, or draft in chat, the agent gives you that result without starting the adoption questions. You can still answer the first adoption questions and review the plan before authorizing any writes.
+Choose the language and task in the HTML. Setup submits the complete answer. Modules and upgrades submit their corresponding read-only request. The agent starts planning or inspecting only after the current session receives and verifies the JSON. Verify the materials root and actual target separately. A confirmed session directory or a target yet to be created can be used. Include a small task in the charter plan for setup.
 
-The agent uses the [root index](INDEX.md) to find the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). It follows the [docs entry](INDEX.md#docs) to the D index and finds the guide by `agent-guide`. See D:agent-guide §1.1 for starting, reviewing, and taking over. Resolve the actual directories and K/R/M/T references through their own indexes.
+Use the [root index](INDEX.md) to locate the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). Follow the [docs entry](INDEX.md#docs) to agent-guide in D. See §§1–2 of that guide for launching and receipt, and §1.3 here for resuming already approved work.
 
-This fieldcase 0.1.0.0 English resource pack contains 12 core files and 10 supporting files for K, R, M, and the three optional modules. The `0.1.0.0` in the configuration and the root index identifies the resource source. Extract the pack into a separate directory and start with the instructions above. See §5 for test scope, deferred checks, and licensing.
+This is the Fieldcase 0.1.1.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.1.0-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
 
-Pack batch: `fieldcase-0.1.0.0-en-US-menu-01`; pack language: `en-US`. This batch identifies the complete resource pack. The distribution index records the sources of the supporting material for K, R, M, and the modules. If you only have the extracted files, use this pack README to verify its batch.
-
-The agent host needs actual local read and write access. If you choose Git, it also needs local Git. Basic use does not require another project, an external skill, an MCP server, a dedicated runtime, or a GitHub login. If a capability is missing, explain the limitation and any manual alternative. State which checks were not run.
+Actual work requires local read and write access, and Git capability if selected. Launch and submission use the verified host integration. Implement only with explicit authorization.
 
 ### 1.1 Minimal start
 
-A useful first task is a brief entry note for the next person, with a check that one of its references works. For a minimal setup, you can choose the root files plus D and T, no Git, and only the core and any rules needed by the layers you select. Answer based on your needs; this example does not select an option for you.
+Choose “Minimal · documents and temp” in the guide and submit. A useful first task is a brief entry note for the next person with one verified reference. Minimal uses the root, D, and T, no Git, and the core and selected-layer rules.
 
 Include the small task in the plan alongside the charter. If authorization covers only writing the charter, stop at Ready to start once it is in place. If the same authorization covers the small task, use the agreed target version and verify the result. See §1.3 to hand over to a new session.
 
 ### 1.2 From resources to an approved charter
 
-1. Confirm the language and check the fixed resources for that language. Distinguish a built user pack from a source archive. Use an official download address only after verifying it.
-2. Choose whether to start from scratch or copy from an existing workspace. Choose full fieldcase governance or partial or complete local governance with private copies of the adopted originals. Do not infer the choice from previous customizations or from the presence of originals. Retain names, business facts, and settings that can be changed as the plan permits. The usual migration sequence is copy, align governance, and then initialize Git in the target if chosen. Keep the source in place; moving it needs explicit authorization.
-3. Have the agent check the source, target, identity, components, paths, configuration, and Git using the guide. Reuse reliable answers. The adopting workspace implements the chosen governance in the target and checks its actual external dependencies.
+1. After the current session verifies the complete guide JSON, confirm the language and matching fixed resources. Obtain the user pack from the verified official release and identify the pack and source archive separately.
+2. Verify the submitted setup or copy route and governance direction. The choices cover full fieldcase governance or partial or complete local governance with private copies of the adopted originals. Do not infer the choice from previous customizations or from the presence of originals. Retain names, business facts, and settings that can be changed as the plan permits. The usual migration sequence is copy, align governance, and then initialize Git in the target if chosen. Keep the source in place; moving it needs explicit authorization.
+3. Have the agent verify the source, target, identity, components, paths, config, and Git. Submit changes to choices through the guide. The adopting workspace implements the chosen governance in the target and checks its actual external dependencies.
 4. Review the full plan and draft charter in the chat and confirm the target version. Once document writing is authorized, preserve the adopted originals and write the charter and necessary files together. A newly active charter is Ready to start if concrete work has not begun. Preparation has no separate state or flag.
 5. When environment setup, dependencies, business copying, Git setup, or the small task actually starts, use In development and keep the same target version. After an interruption, do only what remains. Finishing a stage does not return the workspace to Ready to start. Releasing a version and publishing it are separate decisions.
 
@@ -64,7 +59,7 @@ D:upstream preserves exact adopted originals; a copy does not adopt it. See §4 
 
 With local T, find the optional originals through `distribution` and the fieldcase resource index. If shared T has no such category, use the fixed pack entry registered in D instead of adding a shared category. Read that index, then the adoption guide. Available resources are not enabled resources. The pack registers only D and T by default; empty layer protection targets and `modules` do not mean the user has selected the minimal setup. Check the live root INDEX and configuration for actual adoption. Apply the user's choices, compatibility checks, and approval and execution gates. Record the exact source after adoption succeeds; do not maintain a duplicate source list here.
 
-If work exposes a missing capability, check local capabilities and instructions first. Ask before going online for matching official materials. Install only a compatible module, assess a full upgrade, or keep the current setup as appropriate. There is no automatic upgrade or polling.
+After a valid guide request for modules or upgrade review, check local capabilities and instructions. Report missing compatible release materials and obtain them with permission. Present installable choices or differences in an HTML continuation. Adoption and implementation follow the actual authorization.
 
 Useful discussion modes: Discussion: Sketch for a character or Markdown structure preview; Discussion: Visualize for a visual preview in the host; Discussion: Draft to review complete text and diffs. UI remains a drawing type. The root rules govern permission and capability. A preview is neither implementation nor acceptance.
 
@@ -94,7 +89,15 @@ Field trials covered three scenarios.
 
 Earlier packs in both languages were unpacked and their entry points checked. English Minimal trials covered writing the charter and the first reread. A separate English instance also covered local Git and a one-page entry guide. These results use the status values actually written by those fixed candidates. Compatibility of the localized status labels is assessed in a focused regression for that revision.
 
-A cross-host trial covered read-only takeover of a Chinese instance. The full Visualize or HTML questionnaire, quick-diagram interaction in the host, the broader operating system and host combinations, live module operations, and official download sources still have coverage gaps.
+A separate cross-host trial covered read-only takeover of a Chinese instance.
+
+Version 0.1.1.0 added these checks.
+
+- In an ordinary browser, a user clicked copy and save for the same Chinese Minimal setup answer. Both JSON exports passed the same-batch validator and reached the planning stage.
+- A verified Codex session received a complete native initialization answer. In its fixed test case, DSH Headless received standard JSON, ran the validator, and reached the planning stage.
+- Isolated instances covered takeover after setup in an empty workspace, installation and source registration for three modules, and an upgrade that retained local customizations and installed modules and recovered failed changes against an inventory. Module trials kept business tasks unstarted.
+
+Module and upgrade delivery follows a valid initial request, read-only inspection, an HTML continuation or review result, user review, and authorized implementation. Verify native receipt and standalone whole-document return within their actual coverage. Record coverage for other host combinations, sketch interaction, live module operations, and official download entries as observed.
 
 Check shared resources and applicable parent rules in the actual adopting workspace. Optional acquisition, workspace coordination, and unattended operation require the relevant capabilities and authorization.
 

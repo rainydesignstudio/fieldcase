@@ -1,0 +1,36 @@
+{
+  "modules": [
+    "../../artwork.mjs",
+    "src/art.mjs",
+    "src/flow.mjs",
+    "src/views.mjs",
+    "src/epic-guide.mjs"
+  ],
+  "styles": {
+    "reference": "assets/reference.css",
+    "palette": "assets/palette.css",
+    "guide": "assets/guide.css"
+  },
+  "fonts": [
+    {
+      "name": "Sen Local",
+      "file": "assets/sen.ttf",
+      "includeInFragment": true
+    },
+    {
+      "name": "Noto Sans SC Local",
+      "file": "assets/noto-sans-sc.ttf",
+      "includeInFragment": false
+    }
+  ],
+  "notices": [
+    "licenses/rainy-and-tailwind-notice.txt",
+    "licenses/sen-OFL.txt",
+    "licenses/noto-sans-sc-OFL.txt"
+  ],
+  "example": "config/example.json",
+  "reference": "config/reference.json",
+  "output": "index.html",
+  "fragmentLimit": 1000000,
+  "devScript": "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"
+}

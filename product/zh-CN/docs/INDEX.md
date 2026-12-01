@@ -6,7 +6,7 @@
 
 | # | 标识 | 名称 | 类别 | 入口 | 体积 | 取用方式 |
 |---|---|---|---|---|---|---|
-| 1 | <a id="agent-guide"></a>agent-guide | Agent使用指南 | 指南 | [指南](AGENT-GUIDE.md) | 67865 B | 可整读或按章节；解释操作，不另立权限 |
+| 1 | <a id="agent-guide"></a>agent-guide | Agent使用指南 | 指南 | [指南](AGENT-GUIDE.md) | 34894 B | 按呈现接入、整卷校验及实际操作取用，权限取根治理 |
 | 2 | <a id="index-spec"></a>index-spec | 索引与读取规范 | 规范 | [索引规范](spec/index-spec.md) | 23141 B | 根启动检查通过后按生效治理重读；D／K／R／M／T、来源、保护与解析 |
 | 3 | <a id="handoff-spec"></a>handoff-spec | 交接与生命周期规范 | 规范 | [交接规范](spec/handoff-spec.md) | 34035 B | 根启动检查通过后按生效治理重读；三态、版本、事项、历史及接续 |
 | 4 | <a id="design-spec"></a>design-spec | 设计文档维护规范 | 规范 | [设计规范](spec/design-spec.md) | 7975 B | 根启动检查通过后按生效治理重读；DESIGN职责、分流与维护，不附具体风格 |

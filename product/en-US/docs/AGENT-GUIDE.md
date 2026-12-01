@@ -1,388 +1,83 @@
 ---
 id: agent-guide
-updated: "2026-11-25"
-recheck: Changes to governance adoption, setup or copy migration, shared access, questions, pacing, answer carrier, design work, resource layout, Git, modules, upgrades, or recovery
+updated: "2026-12-01"
+recheck: Changes to guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
 # Agent Guide
 
 ## 1. Where to start
 
-From the docs entry in root INDEX, use `agent-guide` in D. Root governance defines identity, modes, and authorization. D:index-spec defines indexing and protection. D:handoff-spec defines states, work, versions, and history. D:design-spec defines design guidance and maintenance. The guide explains operations without replacing those authorities.
+Follow the docs entry in the root INDEX to the D index and open `agent-guide`. Root rules govern identity, modes, and authorization. D:index-spec, D:handoff-spec, and D:design-spec govern indexing, handoff, and design. Read the sections the task requires.
 
-Confirm what the user actually opened and the fixed fieldcase resource root. Read its rules, INDEX, config, and HANDOFF. A migration source may be a non-fieldcase workspace with none of these fields. Check it separately from target adoption. Do not use an unset root to find a pack or assume the target's facts from an ancestor repository, a source marker, or an example identity.
+### 1.1 First-use entry
 
-This guide accompanies the English resource pack. Use §1.1 to distinguish review from trial. “Pack README” means the README.md in the fixed resources; it describes the materials and test scope. Before charter adoption, use the selected resource root. Afterwards, find the actual same-language original and precise version or batch through D:upstream. The instance root README is the local entry in §5.2.2. Report a missing original or cited section.
+Setup, copy migration, module installation, and upgrade review all start in the matching interactive guide HTML. At deployment, check the fixed page, host presentation and native return capability, and the originating session. Provide the page under §2.1 and wait. Opening, presets, and a local save leave the agent waiting. Start the corresponding work after the originating session receives and verifies the complete JSON.
 
-For a fresh setup, place fixed materials in the authorized target. For an existing workspace, §7.1 normally recommends copying, aligning governance, then creating Git locally in the target if chosen. Preserve the source. Choose governance direction explicitly on either route and check shared adoption under D:index-spec#paths. The target may already contain current resources and authorized copies from this task. Do not overwrite the source or infer autonomy from its old rules.
+After receipt, verify the session directory, materials root, source, and target separately. Check their applicable rules, INDEX, config, and HANDOFF. Interpret placeholders, parent repositories, and source state in their actual scope. Run root §1.3 protection before reading protected contents. Follow root §1.4 for triggered rereads. Use the specified fixed originals in the correct language. For active instances, use D:upstream for adopted originals and §5.2.2 for the instance homepage. Report the impact of missing files or anchors.
 
-### 1.1 Distinguish the situation
+Complete local materials support offline work. Verify local read and write access and selected Git capabilities under root §1.5. See §§7–8 for interrupted and ordinary authorized work. Return read-only reviews within their granted scope. Use §4 for the full plan, charter, and small-task criteria, then §5 for authorized implementation.
 
-Use the table to determine the task. Starting with the pack README, a target and a small goal is sufficient for first adoption. For explicit review or chat-only drafting, do the requested work. A chat-only trial may include questions and a plan. Clarify only unclear intent. Candidate files, examples, and paths do not grant authority.
+## 2. guide deployment and answer receipt
 
-When given the pack README, locate materials from its path and use their indexes. Verify the explicitly named target separately. Distinguish session working directory, material root, and workspace target. A nonexistent target is normal for first use. Report bad config, protection, or live files under root rules rather than treating them as an empty target.
+### 2.1 Minimal deployment check
 
-| Verified situation | Responsibility and next step |
+Reuse applicable host evidence, the existing window, and a matching page. If the current host supports both embedded HTML and native return of the whole answer, present the guide in the originating chat. Otherwise use the matching standalone HTML in a suitable existing browser window. The user pastes the complete JSON or sends the saved JSON file in the originating session.
+
+Check only the presentation and submission method used for this launch. Open the page through the available host capabilities. If the standalone page cannot be opened automatically, give the matching HTML to the user to open. The guide presents choices, presets, explanations, conditions, and custom values.
+
+### 2.2 Wait and start work on receipt
+
+| guide submission | What the originating session starts after validation |
 |---|---|
-| Target absent, empty, or containing only candidate materials or inactive templates; no approved plan to resume | Guide first adoption with the actual clarification below. Add the small goal to the work plan |
-| Approved plan with writing or setup interrupted in this task | Read plan, actual files, and handoff. Verify remaining steps and authority under §7, then resume only what remains |
-| Active charter and no concrete work | Ready to start. Take current items and confirmed scope from target handoff and check execution authority |
-| Concrete work for this version has started | In development. Check results and remaining work against target handoff, plan, and files. Verify authority under §7 or §8 before continuing |
-| Current version actually released | Keep Released until an approved next charter takes effect and work is not started. Do not rerun first-use questions |
-| Old workspace or copies already made in this authorized task | Use [11] and §7.1 to distinguish source, target, and completed steps. Do not overwrite the source or create an empty base repository first |
-| Identity, root, config, source, or files do not agree | Report the gap. Do not infer completion, rebuilding, or autonomy from missing fields, old `initialized`, or an ancestor repository |
+| Complete setup or copy adoption answer | Verify the target, fixed source, and actual choices, then draft the plan under §4. |
+| “Check available modules” request JSON | Inspect installed, available, and unavailable modules and reasons in read-only mode under §10. |
+| “Check upgrade differences” request JSON | Inspect the old official source, local state, new source, and recovery basis in read-only mode under §§11–12. |
 
-When choices are reliably confirmed, identify the case here. Verify answers and inventory against the same fixed source. Plan from the selected §2.2 profile and §4. Read and ask only unresolved applicable questions. Use §5.1, §5.2 and §5.4 for the charter, §5.3 for Git and §7.1 for migration when applicable. Consult distribution support only for selected layers and modules.
+Once the page is ready, the agent waits and can become idle. Submit the complete JSON natively from the embedded page. From standalone HTML, paste the full answer or send the saved JSON file in the originating session. Record receipt once it arrives and passes §2.3.1. Verify plan approval and implementation authorization separately.
 
-Apply root §1.3 before reading protected text. For tool checks of the inventory, byte counts, membership and fixed sources, return only the scope, results and discrepancies. Reuse complete, unchanged passages from the same source when drafting, writing or checking. If output is truncated, retrieve only the missing text from that source. Each triggered full reread follows root §1.4.
+### 2.3 Site continuations and return
 
-Verify the entry and target for first adoption. When required questions remain, start clarification in the first substantive reply. Before sending an unconfirmed language question [1], actually read §2.5 of AGENTS.md in the pack's own root, then follow §2.1 and §3.1. Reuse reliable answers and ask only the first unresolved required item. A process summary or task draft cannot replace the question.
+After a valid module or upgrade request, verify config, indexes, fixed core and module sources, local changes, and recovery basis. When decisions remain, use a matching HTML continuation and return its answer through the available embedded or standalone mode in the originating session. With no choices, return the inspection result. Report missing sources or requirements. Keep site pages and answers with their owning workspace.
 
-After sending [1], follow pack AGENTS.md §2.5 for waiting for a real answer, retry and text fallback. Until fallback applies, text about the question only records that it is sent and awaiting an answer.
+#### 2.3.1 Validate the answer
 
-Present the plan and charter in chat under §4, with the small goal, files and pass conditions. The user must approve both and authorize execution before directory creation, copying or writing under §5.2. Document-only authority stops at Ready to start. Start the task only within existing authority. First-use guidance does not assign root maintenance.
+1. In the originating session, verify the complete JSON the user actually returned, the fixed version, batch, and page. Use the same release's `guide/answers.mjs` and the site sheet used to build the page, or read the `example` config in the verified HTML's `epic-guide-data` as data. Stop if the source cannot be established.
+2. Parse `schemaVersion`, `guideId`, `locale`, and `answers`. Check the workflow, required values, duplicate keys, valid options, conflicts, and hidden fields. For setup and copy adoption, `answers.interfaceLanguage` matches `locale` and sets the document language. For an existing instance, use its verified document language. For a site continuation, check fingerprint, files, and selected IDs.
+3. Report any invalid submission. Corrections go through the same guide as a complete JSON submission. Reuse the result for an identical verified answer and avoid repeated implementation. For differing answers, confirm the latest explicit submission. When changes affect the plan, submit the choices in HTML and have the revised plan reviewed.
+4. Record actual inventory, differences, proposed action, and required authorization. Interface actions or a single submission establish inputs for planning or inspection. Implementation requires separate explicit authorization.
 
-Complete local materials support offline setup. Check actual host read and write access and chosen Git capability under root §1.5. Keep the initial preparation in chat, without adding a lifecycle state.
+## 3. Answer meanings and legacy records
 
-## 2. Clarification and quick presets
+Use the fixed configuration that built the page for field names, option values, presets, and conditions. Use the validated values to select the operational chapters.
 
-### 2.1 Shared rules
+### 3.1 Language, route, and workspace
 
-- Language is the first required clarification. The pack or system language indicates a resource or recommendation, not the user's answer.
-- Reuse confirmed answers that can be recovered reliably. Do not repeat items covered by an accepted complete preset. A preselected default is not submission.
-- Offer all defaults or expanding each group. State all its defaults in one sentence first. Confirm setup or migration separately from governance direction, and reuse an explicit decision. Do not answer from a preset, old customization, or retained originals. Present choices under root rules §2.5.
-- For the default carrier, follow root rules §2.5 for sending, display, answer return, and text fallback. Use §2.3 for test carriers. Ask only for required module parameters described in actual module instructions.
-- Do not create directories while clarifying. After the full plan is approved and execution is explicit, preserve originals, copy authorized content, and implement. Complete governance alignment before creating the target repository in migration.
-- The user explicitly designates the root maintainer under root rules §1.1. Use §3.6 to verify who will take the role and propose the setup session title.
-
-### 2.2 Three pacing options
-
-| Method | Use |
-|---|---|
-| Guided groups, default | Confirm the following groups in order. Use all presented defaults or expand each group |
-| Standard quick | Show and confirm the complete standard preset. Fill missing language, route, governance, name and identity, commit identity, conflicts, and permission |
-| All-modules quick | Show the complete compatible preset for the same release and the actual module list. Do not omit missing material or unknown dependencies silently |
-
-Standard preset: professional with local D and K/R/M/T. Confirm the adoption route first and use §3.2 to recommend the project area. The other local defaults are docs, knowledge, references, materials, and temp. Local Git. Confirm actual repository roots and tracking scope in the plan. Maintain D in this workspace. Branch development; standard explanations, table review, and shared development consumption. Always protect the three D core specs and directory, derive data protection from actual governance and specs, enable enforcement, and use `ask` for restoration prompts. No additional protected objects. Core and selected-layer rules only, without the three modules or project skills. Confirm language, root maintainer, actual name and paths, and any missing author identity.
-
-Those local layer paths are defaults for an independent new instance, not answers for governance or migration. For shared parent layers, describe entry, permission, protocol, and repository differences per layer. Migration still follows copy, align, then Git at the target. Do not impose an incompatible preset.
-
-All-modules quick adds compatible knowledge acquisition, collaboration, unattended work, and any actual supplied project wrappers. Present each actual module, dependency, and supporting change. Do not claim that missing skills or undownloaded material is present. Check compatible sources for each of the three modules separately.
-
-Presets reduce questions only. Keep source checks, full plan, execution permission, and final verification. If the user does not adopt a preset, use guided groups. Handle a conflict such as no Git or direct main in its group rather than assembling a plan that cannot run.
-
-In the README §1.1 minimal route, use guided groups and confirm [4] Minimal, [7] No Git and [9] Core plus selected-layer rules. Reuse explicit decisions and skip inactive layer and Git questions. Verify language, maintainer, source, target root, version, inventory and authority under §4.
-
-### 2.3 Optional answer carriers
-
-Carrier is where answers are entered; pacing is whether to confirm in groups or select a preset. Choose them separately. For the default carrier and text fallback, follow root rules §2.5. Ask original language [1] first and only then optionally offer a test carrier. Skipping it keeps the default. Use the same active question IDs, options, and meanings across carriers. Retain all 30 original IDs, with [7.1] reserved for earlier answer sheets. For an earlier answer sheet, check its source version or batch and user intent. Do not infer that former “minimal K + T” now removes K. Reconcile in the full plan without adding numbers or clearing choices silently.
-
-| Carrier | Conditions and return of answers |
-|---|---|
-| Clarification tool or text, default | Follow root rules §2.5 for display, retry, and text fallback. Keep existing questions and presets and verify actual answers |
-| Codex Visualize, test | Verify actual session capability. Have the user submit and confirm if the host requires it. Validate the complete answers once they actually arrive in this session |
-| HTML in other harnesses, test | Verify it can display a page. Use an actual message bridge if supported, or let the user copy or save JSON and return it. Do not assume all hosts bridge |
-
-Copy and saved JSON use the same answer set, IDs, and semantics. Use string keys for [3.1] and [3.2]. Return the K/R/M selections with [4] option 3. Keep separate answers for [9.1]–[9.4] under their existing IDs. When the user accepts the listed paths in [5] or the recommended path in [5.1], retain the actual project-area path with the answer. Interpret older path choices using their fixed source and the options shown at the time. Follow up only if the path cannot be recovered. Ask about required selections missing in older carriers rather than guessing. Actual submission is required even for defaults. UI presets and saved widget state are not answers. A download or success display is not evidence the agent received it.
-
-After a message or explicitly identified result file arrives, verify question IDs, option bounds, necessary free values, and that it matches the actual submission. Combine questions for missing values, invalid JSON, unknown questions, or conflicts. Do not guess or write config. Repeated identical input does not repeat execution. If inputs differ, verify the latest explicit user submission.
-
-Receiving answers, approving the full plan, and authorizing execution are separate. Ordinary answers do not initialize anything. Treat an actual explicitly selected [12] execution option under the original rules only after showing the complete plan and verifying the intent to authorize within that workflow. UI presets, test fixtures, or generated fields such as `authorized=true` do not replace the answer.
-
-Selecting a test carrier does not authorize creating UI files, starting a service, or sending elsewhere. Candidate rules and a minimal test plan do not prove production readiness. Use the default if capability is unavailable. If a test is blocked, preserve the agreed candidate direction, explain the impact, and consolidate the decision on keeping or deferring it. Do not remove it independently.
-
-## 3. Complete initialization questions
-
-### 3.1 Language, method, and workspace
-
-```text
-[1] Which language should the workspace use from setup onward?
-1. Chinese (zh-CN)
-2. English (en-US)
-Note: Recommend from available environment signals, but the user confirms. There is no routine language switch after setup.
-```
-
-```text
-[2] How should the agent guide setup?
-1. Guided groups (default): use all defaults or expand each group
-2. Standard quick: confirm the full standard preset for the agent to apply
-3. All-modules quick: confirm the complete same-version preset and compatible modules for the agent to apply
-Note: All three are guided by the agent and executed with permission. Quick modes reduce repeated questions, not authorization or verification.
-```
-
-```text
-[3] What is the workspace name?
-1. Use the current directory name (suggested default)
-2. Enter a name
-Note: Show the detected absolute root as well. The workspace name need not match the folder name.
-```
-
-```text
-[3.1] How will this workspace be established?
-1. Start from scratch
-2. Copy from an existing workspace
-Note: Verify source and independent target first. Normally copy, align governance, then create Git in the target as applicable. Preserve the source. For an explicit required move, separately state source disposition and recovery scope.
-```
-
-```text
-[3.2] Which governance direction should apply?
-1. Follow fieldcase governance in full
-2. Keep private adopted originals and implement local governance in part or in full
-Note: Do not choose a default for the user. Reuse an explicit choice. Keeping originals does not authorize autonomy. Direction 1 retains all management requirements; direction 2 defines adoption scope, implementation, and maintainer.
-```
-
-If the selected language resource is absent, do not only change `locale`. Use question 10 to check the complete resource. Record the name and root only in HANDOFF and verify user-designated root authority separately.
+Use the submitted language, adoption route, and governance direction for setup and copy adoption. Verify the actual name, root, maintainer, and target version and record them in HANDOFF within the actual authority. Direction 1 implements full requirements. Direction 2 verifies the private adoption scope and local implementation. Treat old customizations and retained originals according to their actual role.
 
 ### 3.2 Layers and paths
 
-When presenting the [4] layout question for the first time or after the user returns to change their choice, follow root rules §2.5. Explain the layer names, their uses, and what each layout includes in the conversation before showing the original question and choices. Give the same explanation before offering the equivalent text menu. Keep the wording concise while giving a first-time user enough information to choose.
+Read `resourceLayers` for custom K/R/M. An empty array records that the user selected none. Use `changedDirectories` for changed D/R/T paths and exclude disabled drafts. Verify that local paths stay within the root and that shared R or T uses actual approved entries and fixed sources. D keeps its actual local spec directory, resolved through the root docs entry.
 
-| Layer | What it is for |
-|---|---|
-| D (Docs) | Workspace documents and current specifications. Maintain it with the root, without a separate repository or layer version. |
-| T (Temp) | Caches, material awaiting placement, intermediate work products, audit evidence, and backups. Follow the active T index. |
-| K (Knowledge) | Build and search a reusable knowledge base. Use a local library, an existing shared library, or an approved import as needed. |
-| R (References) | Reference material, snapshots, and evidence to consult when checking facts. |
-| M (Materials) | Drafts, templates, and assets that you store and maintain while producing work. |
-
-The root files, D, and T are the foundation for all three layouts. Professional adds K, R, and M. Minimal uses the foundation alone. Custom lets you decide whether to add each of K, R, and M. Include the selected layer entries in the plan and confirm their actual sources and paths later. Adopting data layers does not create new agents.
-
-```text
-[4] Which documentation and data layout?
-1. Professional (default): use local D along with K, R, M, and T, with entries for all three data layers.
-2. Minimal: use only the root files, D, and T, without K, R, or M for now.
-3. Custom: keep D and T and select whether to adopt each of K, R, and M.
-```
-
-For [4] option 3, explain what each available layer does under root rules §2.5. If the clarification tool accepts one answer per question, use the table to ask a separate Adopt / Do not adopt question for each available layer in the same group, so the user can submit the answers together.
-
-| Question and effect | Adopt | Do not adopt |
-|---|---|---|
-| [4] Adopt K, the knowledge base? This adds an entry for searchable knowledge. Set up a local library, reuse an actual shared library, or import an approved inventory. | Adopt K | Do not adopt K |
-| [4] Adopt R, references and evidence? This adds an entry for references and evidence within the registered scope. | Adopt R | Do not adopt R |
-| [4] Adopt M, production materials? This adds an entry for storing, maintaining, and using production materials. | Adopt M | Do not adopt M |
-
-Before sending these single-choice questions, check that the tool request passes each row's two answers as separate options (the `options` field in Codex). Add any missing options before sending; do not ask the user to type the layer names. Follow root rules §2.5 for retries and text fallback when a question does not appear. If the user explicitly chooses a test carrier, follow §2.3.
-
-Once all answers arrive, record them under [4] option 3 without adding question IDs. An unselected layer is left out of this adoption; existing content is kept. Record none only when the user submits Do not adopt for every offered layer. Follow up only on unanswered items.
-
-After confirming the adoption route, establish both the projects the workspace will hold and their governance boundaries before proposing paths in [5] or a quick preset. Reuse confirmed paths and child-workspace arrangements. For migration, check actual entries and dependencies and list any path or ownership changes in the plan. Ask only when missing information affects layout or maintenance.
-
-| Confirmed use | Suggested project area |
-|---|---|
-| One project maintained in this workspace | Recommend `project/` and put the work files directly in it. This workspace manages its own rules and handoff. |
-| Several projects maintained together | Recommend `projects/`, with a directory for each project and shared workspace governance and handoff. |
-| A project requires independent maintenance, authorization, or handoff | Set up a child workspace within the project area as needed. Confirm its maintainer, duties, and handoff scope under the applicable rules. |
-
-Determine which parent rules apply from the actual workspace affiliation and reread the active specifications. Verify ownership of T under [5.6]. When reusing a parent's T, point the local T entry to the actual shared index and put temporary artifacts within the authorized allocation.
-
-```text
-[5] Use default directories or set them individually?
-1. Use all defaults
-2. Expand 5.1–5.6
-Note: First show the recommended or confirmed project-area path and the actual defaults or shared entries for each selected layer. Option 1 uses the paths shown for this question. The local layer defaults are docs/, knowledge/, references/, materials/, and temp/. New local paths stay in the approved root. Reuse an existing parent share through the shared adoption rules and leave its root under its current owner.
-```
-
-```text
-[5.1] Where should work projects go?
-1. Use <actual recommended project-area path>
-2. Enter a root-relative path
-Note: Ask only when expanding the path group and the project-area path is unconfirmed. Show the actual path in option 1, for example project/.
-```
-
-```text
-[5.2] Where should documentation go?
-1. docs/ (default)
-2. Enter a root-relative path
-Note: Local specs use the spec subdirectory of D. D is not outsourced as a shared layer. The D index locates the guide, originals, history, and actual recovery snapshots; no duplicate path config.
-```
-
-```text
-[5.3] Where should knowledge layer K go?
-1. knowledge/ (default)
-2. Enter a root-relative path
-3. Reuse a parent share and verify its index, ownership, and approval scope
-Note: Ask only if K is selected and paths are expanded. Do not pre-create an empty unselected layer. Import approved library files with their structure where appropriate. Retain actual entry and protocol without editing the shared source.
-```
-
-```text
-[5.4] Where should reference layer R go?
-1. references/ (default)
-2. Enter a root-relative path
-3. Reuse a parent share and verify its index, ownership, and approval scope
-Note: Ask only if R is selected and paths are expanded.
-```
-
-```text
-[5.5] Where should materials layer M go?
-1. materials/ (default)
-2. Enter a root-relative path
-3. Reuse a parent share and verify its index, ownership, and approval scope
-Note: Ask only if M is selected and paths are expanded.
-```
-
-```text
-[5.6] Where should temporary layer T go?
-1. temp/ (default)
-2. Enter a root-relative path
-3. Reuse a parent share and verify its index, ownership, and approval scope
-Note: Temporary artifacts are not tracked in the base repository. T's overall INDEX is a governance file.
-```
-
-When there is content to organize, offer a category suggestion under D:index-spec#local. For example, images in M can go under `media/images/` and be grouped further by use as needed. Let the workspace user choose the names and depth that suit their work.
-
-Summarize actual local and reused entries, maintainers, and applicable rules. In the root INDEX, point `projects` to the confirmed project-area path and register the approved entry for each layer. Create only under the root or a specifically authorized shared owner path. Verify actual shared objects and fixed sources under D:index-spec#paths. Providers own their indexes. Direction 1 uses local D and root governance. Record impact and conditions to resume for missing keys, permissions, or sources; handle parent-rule conflicts under root §1.6.
+Check project count and governance boundaries separately. Recommend `project/` for one locally maintained project, or `projects/` for projects managed together. Set up separate units only where independent maintenance, authorization, or handoff is needed, using their actual roles and paths. Use existing approved arrangements. See D:index-spec#paths for shared ownership and sources and #local for legitimate categories.
 
 ### 3.3 Configuration preferences and protection
 
-```text
-[6] Use all configuration defaults or adjust them individually?
-1. Use all defaults
-2. Expand 6.1–6.3
-Note: Defaults are standard explanations, tables for manual review, enforced checks, and restore prompt ask. Always check D core and its entire specification directory. Data protection covers actual adopted governance, specs, and directories only. It may be empty with no data layers. Do not add extra objects by default.
-```
-
-```text
-[6.1] Which explanation style should Help use?
-1. Standard (default)
-2. Plain language
-Note: This changes expression only. All needed modes and permission limits still apply.
-```
-
-```text
-[6.2] Which layout should manual review use?
-1. Table (default)
-2. List
-Note: Item numbers, order, entries, actions, pass conditions, and gaps remain.
-```
-
-```text
-[6.3] What else should be protected?
-1. Keep the default scope without additions
-2. Enter additional directories, files, or name patterns
-Note: Register and resolve them through the indexes. Do not drop required objects to bypass protection.
-```
-
-Disabling enforcement and `never-ask` are root repair settings, not casual setup toggles. Record only the actual selected layers; do not mark missing R/M as enabled. Do not store another `paths` map.
+Apply explanation, review, and protection settings from the validated answer and verified config. Verify the complete D spec directory. Protect data layers according to actual adopted rules and specs. Resolve extra targets through the actual INDEX. Use root rules for config, indexing, and permission to repair.
 
 ### 3.4 Git, repositories, branches, and author identity
 
-```text
-[7] Enable local Git for this setup?
-1. Enable local Git
-2. Do not enable it now
-Note: Without Git, skip Git-specific branch and author questions. There is no GitHub login requirement.
-```
-
-[7.1] is reserved for the previous repository layout question. Interpret earlier answers using their original batch. Verify actual repository roots, tracking scope, and Git actions against the approved plan.
-
-```text
-[7.2] Which branch method?
-1. Branch development (default): dev for development, pre for preview, close as authorized
-2. Direct main without a second branch or a fast-forward step
-3. Provide branch names, purposes, and closure rules
-Note: Convert custom descriptions into explicit rules. Create branches only for approved work. First setup uses the same target number as the first version, not a separate initialization version. Include Git work in the authorization.
-```
-
-```text
-[7.3] What author identity should local commits use?
-1. Reuse suitable detected identity
-2. Choose or enter a local pseudonym and email-shaped address
-3. Enter the author details
-Note: Ask only when missing or when a change is needed. Change repository-level config by default. Quick modes do not invent an unapproved anonymous preset.
-```
-
-A pseudonym and email-shaped address are local commit metadata, not account authentication. The address need not receive mail. Do not infer a real identity from a name. Show any proposed values before selection or retain a free-entry field if there is no approved preset.
-
-When checking Git, verify the actual repository root. An old or ancestor repository does not count. Choosing no Git does not install it, configure an author, or invent commits.
+Use the valid submission and actual authorization for local Git, branches, and author identity. Verify real repository roots, tracking, the user's chosen author, and host capability. See §§5.3 and 7.1 for Git after copy adoption.
 
 ### 3.5 Consumption and modules
 
-```text
-[8] How should data layers consume updates by default?
-1. Shared development (default): use approved committed development contents
-2. Formal consumption: use a formal version by default, with development worktrees in T
-Note: Check the chosen Git and branch capability. Do not claim branch isolation without it; send conflicts back to the relevant question.
-```
+Verify consumption strategy against the actual repositories, sources, and branches. `selectedModules` records actual submitted IDs. Distinguish an empty selection from missing data. See §10 for compatibility and support. Available choices reflect the materials actually supplied.
 
-```text
-[9] Which optional module set?
-1. Core plus required rules of selected layers only (standard default): add no optional modules or project skills in this adoption.
-2. All compatible built-in modules at the same version: install the compatible built-in modules actually supplied in the fixed resources.
-3. Expand 9.1–9.4: decide which to install, asking only applicable questions.
-Note: Before the user selects all, explain each actual module, its purpose, and its limits. Handle missing materials under [10].
-```
+### 3.6 Site gaps, identity, and authority
 
-For [9] option 3, group the applicable questions from [9.1]–[9.3] and offer a choice for each under root rules §2.5. If using a multi-select control, first explain that leaving an item unchecked means Not now. After the full group is submitted, record option 2 for selected items and option 1 for displayed items left unchecked, under each original question. Leave outstanding items unconfirmed if the submission is missing or incomplete. Ask [9.4] only if a selected module has a compatible wrapper available.
+Interpret legacy `workspaceLanguage`, older Minimal K/T, custom project paths, and the reserved old repository-layout ID through the original fixed page and batch. Historical numbers identify their original records. Report the impact of missing sources, materials, or site facts. Verify actual authorization for acquiring resources or changing scope. Changes to settings go through the same HTML submission.
 
-```text
-[9.1] Install knowledge acquisition?
-1. Not now (standard preset): do not adopt the knowledge acquisition rules in this setup.
-2. Install: add rules for acquisition, conversion, indexing, and optional verification. Formal knowledge output also needs an approved K target.
-Note: No business library is included, and installing the module does not start acquisition.
-```
-
-```text
-[9.2] Install cross-workspace collaboration?
-1. Not now (standard preset): do not adopt the collaboration rules in this setup.
-2. Install: add contracts, contact, and dispatch rules. Sending or dispatching still requires explicit authorization.
-```
-
-```text
-[9.3] Install unattended work?
-1. Not now (standard preset): do not adopt the unattended work rules in this setup.
-2. Install: add rules for unattended work, continuous iteration, and pending-review closure. This does not start work or create recurring tasks. Without Git, continuous iteration that requires commits is unavailable.
-```
-
-```text
-[9.4] Install project skills for the selected modules?
-1. Not now (standard preset): keep the selected modules' rules without adding wrappers.
-2. Install compatible wrappers supplied by this release: use them only in this instance, with the same specifications and no required global installation of external skills.
-```
-
-Without a local repository, do not claim local commits. Use a reliable commit or fixed copy at an external source if it exists; otherwise state actual guarantees. Stable formal directories and development worktrees in T require Git, common history, branch support, and authorization from the owner. The user can revise the Git or branch selection or explicitly approve a limited local approach. Do not combine incompatible choices in an executable plan.
-
-### 3.6 Missing resources, old workspaces, and final authorization
-
-```text
-[10] A selected language or module is missing locally. May the agent obtain it online?
-1. Allow retrieval of the listed compatible release materials
-2. Choose an available option or a complete local pack
-3. Defer setup
-Note: Ask only for a real resource gap. Show source version, exact materials, and supporting requirements first. Do not silently choose the latest or drop a selection.
-```
-
-```text
-[11] An old workspace or ambiguous setup was found. What should happen?
-1. Confirm source and independent target and draft a copy migration
-2. Preserve the state and pause for inspection
-Note: Ask when the old material's purpose is unclear. If copying is confirmed, continue the approved [3.1] and §7.1 path rather than requiring a new empty directory. On interruption resume what remains. An explicitly required move needs separate verification of source disposition.
-```
-
-Confirm the root maintainer before presenting the full plan for [12], then confirm the target version. Reuse an existing explicit designation.
-
-Explain the responsibilities before asking. The user sets goals, approves rules and results, and authorizes work. The root maintainer drafts and checks changes, then maintains the root rules and handoff when authorized.
-
-Use the confirmed workspace name to propose a title for the setup session in the form `<workspace name> · <role>`. The setup agent chooses a role phrase that describes its actual duties, such as `demo-work · Root Maintenance` or `demo-work · Setup Guide`. Show the verified current title or a way to identify the session, together with the proposed title. If the host does not expose the title, identify the specific setup session in the message and show the proposed title. Use the same identification in the choice card and explain the duties for each option.
-
-```text
-Who will maintain the root of <workspace name>?
-1. Current setup agent (<identifiable session title or reference>) (recommended) | Drafts, checks, and maintains the rules and handoff with user authorization
-2. The user | Takes on ongoing governance maintenance
-3. Another person or agent | The person or agent you designate takes on maintenance
-```
-
-Recommend option 1 when the current setup agent can continue as maintainer. List other known candidates by name. Ask for a name and any necessary reference only for a candidate outside that list. Use explicit names or roles in the options and record the user's actual choice. If another maintainer is designated, title the current session for its setup duties.
-
-```text
-[12] Is the complete plan accurate, and is this adoption authorized for execution?
-1. Execution: Complete adoption under the stated route and inventory
-2. Revise specified options
-3. Do not execute now
-Note: Show source, language, adoption route, governance direction, source and target, copy scope, layers, paths, configuration, modules, target version, draft charter, Git order and first commit, exceptions, and pass conditions. State whether documents alone or concrete work are authorized. Do not request complete permission already given.
-```
-
-Report resources as ready only after selecting resources actually present or obtaining what is missing. Report unverified official entries, versions, and compatibility. Do not assemble from a moving branch or edit a version field to conceal the gap.
+Verify identity and session title from the maintainer and responsibility the user actually designated. Use a recognizable workspace name and role if proposing a title. See §5.2 for authorization to change it. Use §4 for the plan and verify review and execution separately.
 
 ## 4. Full plan and before implementation
 
@@ -412,70 +107,52 @@ An unapproved plan stays in discussion; temporary or private directories do not 
 
 ### 5.1 Retain adopted originals
 
-D:upstream points to actual adopted or comparison originals, by default at `docs/upstream/fieldcase/<exact-version-or-candidate>/`. The D index records the real entry, language, and scope. Obtain the necessary files from a fixed source and preserve pack-relative structure. Do not write user customizations back to originals or copy upstream repository history for this.
+Keep the adopted core, selected modules, and necessary INDEX and ADOPTION files from fixed sources. Preserve their relative paths and original bytes. Register the actual entry, language, and scope in D:upstream, normally under `docs/upstream/fieldcase/<exact-version-or-batch>/`. Preserve originals before editing working files. Customizations stay in the instance. Retain originals for the actual adoption scope.
 
-Retain unmodified originals before changing working files. Save the core, selected modules, and needed INDEX or ADOPTION support for comparison. Distinguish source archives, official user packs, and unpublished candidates. Do not assemble from floating main or latest. For an unpublished candidate, explicitly approve the trial and use a fixed complete inventory and unique batch. Same-numbered content does not overwrite earlier originals or justify inventing a release tag.
+Verify the pack batch and language in its README §1 against the matching inventory. If only extracted files are available, identify the adoption source with the pack README and actual member list and retain them together. A supporting-material batch identifies that material. For older packs without a batch ID, use an unambiguous original inventory or official release record. Distinguish source archives, official user packs, and unpublished candidates. A candidate needs trial approval and a fixed complete inventory. Stop dependent adoption or upgrade work if the source is insufficient.
 
-Use §1 of the pack README at the same fixed resource root for the pack batch and language. Check them against any supplied fixed inventory. If you only have extracted files, record the batch using that README and the actual file inventory, and keep both with the originals. The distribution index identifies supporting material sources only. Do not infer a pack batch from them, the directory name, or a shared version number. For an older pack without a batch marker, verify a unique original fixed inventory or formal release record. If sources disagree or cannot be uniquely verified, report the gap and pause adoption or upgrades that depend on them.
+Match config versions and D:upstream to the exact adopted originals. Getting another batch with the same version adds comparison material. Update the adopted source under §12.2 after verifying actual adoption. For an older instance without an entry, identify the originals from the old record and inventory, then register them with authorization. Retrieve missing originals from the same selected batch. Verify any inference from a version, directory, floating branch, or tag against a fixed source.
 
-Where adoption is already recorded, use the core and module source versions in config to locate actual originals through D:upstream. Confirm fixed batch, language, and scope separately. If candidates A and B both say 0.1.0.0 and the adoption entry points to A, receiving B only supplies comparison material. Switch only after adopting and verifying B under §12.2.
-
-If an old instance has no active pointer, determine a unique original from the original adoption records and fixed inventory and include it in an approved index change. A missing original can be retrieved only from the same selected fixed version or batch. Report unavailable or ambiguous comparison sources and hold dependent changes until they are established.
-
-Originals are comparison evidence, kept unchanged. They are not rules in force or a routine full reread target. Git state and user snapshots recover the actual instance before each change. The two uses are separate, with different cleanup authority. Do not pre-create an empty originals directory or invent an entry without a real D:upstream source.
+Use adopted originals for three-way comparison. Use §12 to verify actual Git history or snapshots for prior-state recovery. Follow the applicable protection, read, and cleanup authorization for each. Register the entry when actual originals exist.
 
 ### 5.2 Write the charter and start work
 
-Agree on the complete plan and charter in chat, without a separate initialization-stage document. After approval, write them under document authority; the first live state is Ready to start. Create directories and place originals, governance, config, and indexes under the plan. This does not establish environment, migration, or Git completion. Retain old source rules as evidence and do not overwrite the approved target charter.
+Review the full plan and draft charter in the chat. When document writing is authorized, write the necessary files together and use Ready to start at first activation. Preserve source governance as original material. The target adopts the approved charter. Use In development when concrete work begins and keep the agreed target version and dependencies.
 
-Handle the setup session title under §3.6. When authorized and supported by the host, set it during setup and verify the result. The full plan can include this authorization. If the title already matches, verify it. Report the actual title and any limitation if changing or verifying it is unavailable, and continue the remaining approved work. Apply this only to the current setup session. Record the user-designated maintainer in the existing handoff identity section, with a session reference when available.
+Use §3.6 to record the maintainer appointed by the user and any available session locator. Verify an already matching title. Change only the current guiding session and only with host support and explicit authorization, which may be part of the full plan. If the title cannot be changed or verified, report the actual status and continue independent authorized work.
 
-1. Save originals under §5.1 and fill actual identity, root, target version, requirements, and needed basis. A charter alone is Ready to start; if concrete work has already begun, keep In development even when completing the documents. Do not prefill a branch or tag without a real object, or use `initialized`. When filling the charter, replace both Git and branch placeholders in root AGENTS §4.2 with the approved choices. Before repository creation record choices as planned, without claiming a branch or commit. With no Git, branching is not applicable.
-2. Install the three local core specs in the dedicated D spec directory, normally docs/spec, whether K is local, external, or unused. Root docs locates D. Do not add configuration paths or a D repository or version.
-3. Register the actual spec type, entry, and B for index-spec, handoff-spec, and design-spec in D. Use D references rather than root `rule-*` aliases. Same-named provider specs retain their authority and do not replace the complete local model.
-4. With D and T in place, register selected K/R/M only. K may be local, shared, or imported by inventory; no unselected layer is pre-created. Establish actual protocol, owners, locale, governance, data protection, and consumption. D core is independent of data arrays. Do not copy shared roots, set up their Git, edit their indexes, or create a second T.
-5. Selected module rules may be installed with authorized charter and support. Verify their clauses and specs in the same task. Retrieval, communication, and unattended work retain separate execution permissions.
-6. Verify how parent rules, the three states, and first repository setup apply. Add `shared_layer` and `root_governance` when required. Do not guess missing values or rights or exempt yourself. A new layer without a reliable stable baseline uses `development` and `stable_ref=null`; maintain it from actual approval and reference.
-7. Check D spec entries, actual bytes and full directory membership under root §1.3, then reread all active rules and specs under root §1.4. Use passages read in full in this reread to check clauses and prepare its record. Verify same-source fixed data separately. Once the support adopted for the core and any modules passes verification, synchronize the source versions and D:upstream entry under root §6 and read them back. Report incomplete writes with exact gaps. Status does not prove verification.
-8. For document-only approval, stop at Ready to start. If the same authority includes engineering, move to In development when concrete work starts and continue. Environment, dependencies, business copying, Git setup, and commits are concrete work. For migration, copy → align governance and entries → create Git at the target if selected. Do not create an empty repository before the import. Fresh setup follows approved dependencies.
+1. Retain originals under §5.1 and fill actual identity, `root`, target `version`, requirements, and supporting facts. Complete the two Git and branch rows in root AGENTS §4.2 from approved choices. Before creating a repository, record the choice and use actual facts for branches and commits. For no Git, record that they do not apply. Use D:handoff-spec#state for the lifecycle and target version. Handle old `initialized` fields under §11.
+2. Install the three core specs in the actual local D/spec directory. Register type, entry, and bytes in the D index reached through the root docs entry. Maintain D with the workspace. Same-named specs from data sources retain their actual authority and scope. See §5.2.1 for adoption details.
+3. Set the actual D, T, K/R/M entries, ownership, protocol, language, governance direction, protection, and consumption according to the choices. Shared layers follow approved entries and maintenance rights. Keep unadopted content as material. Register real sources, support files, and protection for each layer and module.
+4. Module rules may be written with the charter. Acquisition, communication, and automatic tasks each require authorization. Check applicable parent governance and actual `shared_layer` and `root_governance` values. Report necessary source gaps first. For a new layer with no reliable fixed baseline, use `development` and `stable_ref=null`.
+5. Under root §1.3, check D entries, bytes, and complete membership of the spec directory. Under §1.4, reread all active governance and specs in scope. Check data against its own fixed source. After verifying the adopted supporting files, synchronize config, the root INDEX, and D:upstream under root §6. Verify actual versions, entries, and originals.
+6. Stop at Ready to start with document-only authorization. If the scope includes environment setup, dependencies, copying business files, Git creation or commits, or the small task, move to In development when that work begins. Follow §7.1 for migration and actual task dependencies for a fresh setup. Adding documents after work begins uses the actual state. Report present files, completed and remaining steps, and the actual outcome across repositories.
 
-Resume only work remaining in the same valid authorization. Record actual progress in existing handoff. After a pause or return to discussion, require explicit execution to resume. Changes across files and repositories are not atomic; do not claim unfinished steps.
+After interruption, resume the remaining work under §7. Restart after an explicit pause or return to discussion only when the user gives a new execution instruction.
 
 ### 5.2.1 Unified adoption of D and shared data
 
-Local D owns all three core specs through root docs and D INDEX. K/R/M choices affect data entries, protocols, sources and maintenance rights.
+Root docs → D index → local specs. The three core specs belong to the workspace. D has no separate repo, layer version, or duplicate path configuration. K/R/M → the owning index → fixed material. T → registered categories and authorized ownership. Apply active parent rules in their actual scope.
 
-```text
-Type: relationship | Local documents and data sources
-root docs → D index → complete local specs
-root K/R/M → actual owning index → fixed data
-root T → registered temporary categories and approved ownership
-Parent rules already in force retain their actual scope
-```
+For each layer verify type, columns, ownership, and entries under D:index-spec#local and #paths. Check same-source membership and protection under #source, #targets, and #checks. Use `file` for an individual governance or design document. For a directory target, verify the actual membership. Keep D protected and explain an empty data protection scope from actual facts. Providers maintain shared roots, repos, and indexes. Register the actual entry and approved scope locally. State the coverage of any fixed protected subset.
 
-Check the actual external index columns, including category, under D:index-spec#local and D:index-spec#paths. Use D:index-spec#targets and D:index-spec#checks for protection, with file for individual governance or design files. Explain any empty protection scope. D checks always apply.
+Direction 1 implements local D. For either direction check external applicability, and handle missing source or ownership under root §1.6. Verify local D's independent entry when there is no shared dependency. With approved shared T, use its actual index and assigned ownership.
 
-Use D:index-spec#source to verify INDEX, members and body are from one fixed source. Otherwise record the reliable fixed subset or actual local guarantees. A copy does not make a second layer. Partial trees do not pass complete-directory checks.
-
-Direction 1 adopts the local D model. External rules retain their authorized source and scope. Put ownership, source or applicability blockers in the plan and follow root §1.6. With no shared dependency, verify the independent D path.
-
-For upgrades, compare old originals, local customization, and new originals. List active specs moving to D, references to update, and required directory protection. Retain old originals, history, and commits at their previous locations. Do not silently reinterpret old “minimal K + T” to remove K. Keep an existing K with knowledge, references, or independent repository history by default. Removing it requires a complete separate plan and permission. Do not delete libraries, move .git, alter tags, or automatically combine repositories. K rules and the K index become local active files only for a selected local K; external K follows its protocol.
+For older instances compare original, installed, and new material to verify D migration and reference updates. Retain originals, history, commits, and tags in their existing structure. For older Minimal K+T layouts, check actual knowledge, references, and repository history before removing K under a separately approved plan. Use local KGov and K INDEX only for a locally created K. Shared K follows its own protocol.
 
 ### 5.2.2 Instance root README
 
-Write the instance root README under the approved plan with its actual workspace name. Use “Start here” in the first view to direct readers to root INDEX, current handoff, and the Agent Guide in D. Verify the links from current indexes; a custom D still resolves through root docs.
+Write a one-page entry under the approved plan. Title it with the actual workspace name and point the user and new sessions to the root INDEX, HANDOFF, and D guide. Resolve a custom D path from the root docs entry. Add the workspace purpose or site facts needed for takeover as useful. Version, progress, and authorization live in HANDOFF. Retain valid business text and links in an existing workspace, and preserve the pack README as an original. Implementation and the small task follow their respective permissions under §5.2.
 
-Add a short local purpose or fact only if it helps using or resuming the workspace. Get current version, progress, and authorization from handoff; this page is navigation. Keep the pack README unchanged at D:upstream under §5.1 rather than repeating it. For an existing workspace, add approved links while retaining useful business guidance and references. Decide charter and small-task permission separately under §5.2.
-
-```markdown
+~~~markdown
 # <Actual workspace name>
 
 ## Start here
 
-- Find files: open the [workspace index](INDEX.md).
-- Continue work: read the [current handoff](HANDOFF.md).
-- Find procedures: use the [docs entry](INDEX.md#docs), then open the Agent Guide in D.
-```
+- Find files in the [workspace index](INDEX.md).
+- Continue with the [current handoff](HANDOFF.md).
+- Open the [documentation entry](INDEX.md#docs), then find the Agent Guide in the D index.
+~~~
 
 ### 5.3 Selected Git actions
 
@@ -504,194 +181,111 @@ No account, remote, or network is required. If a command fails, record the repos
 
 ### 5.4 Fixed references and closure
 
-Check the approved §4 inventory, including choices, source and language, entries, B and membership, copies and adaptations, actual repository, branch and selected commits. Record progress and gaps in the active handoff, without initialized or an initialization tag. Verify actual files; discussion or self-check does not revert In development.
+Check files, choices, sources, entries, bytes, members, copies, actual repository roots, and branches under §4. Report source and target, version, state, and deliverables. Record progress, remaining work, and review evidence in the current handoff. Determine status from actual files and work started, and use the actual stage when resuming or discussing.
 
-A commit cannot contain its own not-yet-generated ID. If consumption needs a fixed tag or copy reference, include it in the plan. Create and check it with permission once the complete object exists. Do not record a missing or unverified reference as existing. Fixed tags stay in place.
-
-Record actual adopted sources and resume the same fixed source. Use stable_ref=null without reliable placement; an initial commit is not a consumption baseline. Distinguish local and source Git and external guarantees under D:index-spec#source.
-
-Report source, target, version, status, files, repositories, completed and remaining work, evidence and review entry. Close at the actual state. Follow root governance for separate release and publication permissions. Continue the same task within authority or return to discussion.
+Record adoption sources once in the handoff's data table. Verify INDEX and contents against the same fixed source. Use `stable_ref=null` until there is a reliable location. A first commit does not establish a consumption baseline on its own. A commit ID can be fixed after the commit exists. Create and verify tags or copies only under the approved plan and retain existing fixed tags. Release and publication follow root rules and their actual authorizations separately.
 
 ## 6. Verify initial setup and handoff
 
-| Scenario | What to verify |
+| Scenario | Checks specific to the scenario |
 |---|---|
-| Minimal layout | Root plus D and T. Create K/R/M only when selected. Check complete D core coverage. Data arrays may be empty. With Git, track only the locally owned T index within T |
-| No Git | Files and entries are complete. Explicitly record no repository or commits; no invented branch or fixed tag |
-| Independent minimal no-Git handoff | Use pack README §1.1 for charter and a small document task. Check instance navigation, packaged example location, D protection, absence of shared dependencies, actual work and source. Have a new session recover facts, results, and necessary basis from files and continue within authority |
-| Custom paths | Local directories and approved shares match index. Guide, originals, and ignores follow actual locations |
-| D resolution | With or without local or external K, use root docs, D entries, and local specs. Check all three core specs and full directory. Do not use originals or history as current rules |
-| Derived directories | Real directory IDs or named file `#./`, correct boundaries, same-source membership, and B. Missing identity or files cannot pass |
-| Optional knowledge base | Without K, local docs and methods still work. Formal output needs approved K, raw acquisition may use T, and installation does not create K |
-| Both governance directions | Direction 1 fully aligns with fieldcase. Direction 2 records actual autonomy and retained originals; previous customizations or originals do not establish the choice |
-| Copy migration | Keep the source, verify the full approved copy, align governance, then create Git at the target if selected. Source .git and ancestor Git do not count. Where layouts differ, verify classification, placement, and the affected entries, references, and tasks |
-| Parent shared adoption | Verify actual shared protocol, fixed source, keys, membership, protection, and ownership. Confirm local management and applicable parent rules can both be followed. Record actual site result |
-| Root maintainer and session title | Before answering, the user can identify who will assume the role and what it entails. Verify the user's designation and, when authorized and supported, the actual title. Record host limitations under §5.2 |
-| Three states and document preparation | Discussion creates no state. Writing enters Ready to start, actual work enters In development. A stage does not release or revert. No `initialized` dependency |
-| Target version and first commit | Set the version at charter approval, reuse it across first-version work, use common start and dev correctly, and do not add an initialization version or automatic stable tag |
-| Interruption | Preserve actual results and commits, reuse reliable choices, resume remaining work only. Verify authority after pause |
+| Minimal, no Git, and new-session takeover | Root, D, and T work independently. Adoption records and data protection can be empty for unselected layers. With no Git, verify files, entries, and actual repository status. In an empty target, complete the charter and small task under the pack README §1.1 and verify entry points, D protection, actual items, and sources. A new session finds results and pending work from instance files and resumes with valid authorization. |
+| D, custom paths, and protection | The root docs entry leads to D's entries and spec members. The guide, originals, and ignore rules follow actual paths, including when K is reused. Resolve `#./` on a named file by its actual ID and verify same-source scope, directory membership, and bytes. |
+| Optional layers, directions, and shared sources | A workspace without K can still write documents and install methods. Formal knowledge output needs an approved K destination. Check full Fieldcase governance for direction 1 and the adoption record and actual autonomy for direction 2. For shared objects, check protocol, section anchors, source, membership, protection, ownership, and applicable parent rules. |
+| Copy, version, and Git | Verify that the source stays in place, the approved copy is complete, and items with no matching target structure land in the right location with updated references. After alignment, verify Git at the target, its actual root, initial commit, and same-version branch. Track only the locally owned T index in T. |
+| Identity, state, and interruption | Verify the user's explicit appointment of the maintainer and actual title and authorization. Check status under root rules and D:handoff-spec#state. Preserve completed material and resume only remaining authorized work. |
 
-After opening an empty workspace, start with one real task under §8. Add modules under §10 or upgrade and recover under §11–§12 as actual needs arise. Record the results of the steps exercised.
-
-Do not exhaust all combinations. Run declared cases in the actual host and record them. Mark untested systems and harnesses. Distinguish static checks, actual setup, and user acceptance. Old five-state evidence does not verify the current three states.
+After an empty workspace starts, follow §8 for a real task. See §§10–12 for modules and upgrades. Use the selected host for actual checks and record static checks, implementation, and human acceptance separately. Keep legacy states and candidate evidence in their original scopes and list untested systems or combinations.
 
 ## 7. Interruptions, failures, and moves
 
-| Situation | Action |
-|---|---|
-| Discussion answers only | Reuse only reliable recovered answers. Do not treat lost answers as facts; ask about gaps if necessary |
-| Some files written with valid authority | Compare each with the plan. Preserve matching results and repair within scope |
-| Some repositories or commits made | Verify actual roots, branches, and commits. Continue remaining actions without recreating repositories or commits |
-| A state or old flag claims completion but a file or commit is missing | Record actual remaining work and repair only as authorized. Do not claim completion or rebuild from scratch. Keep In development once work started |
-| User paused, returned to discussion, or canceled | Do not resume automatically. Report actual state and wait for explicit execution |
-| Target involves an old workspace | Use [11] if migration is not planned. If approved, resume §7.1 without overwriting the source |
-| User explicitly requires moving the original | Verify source disposition and recovery scope, then update actual root and physical config. Do not replace default copying or redo valid documents, copies, or repositories |
+Resume from the verified guide answer and approved plan. Record missing evidence or authority and stop affected work. With an approved plan and valid authorization, continue the remaining work against actual paths, repository roots, branches, and commits. Record missing files, commits, or protection evidence accurately. Once work has started, use In development. If the user pauses, cancels, or returns to discussion, report the current state and wait for an explicit instruction to resume.
 
-Repair and reverify when possible within the original scope. Explain and clarify new scope, missing permission or evidence, or conflicts first. No-Git recovery uses actual originals, snapshots, and path inventories, not Git rollback.
+Repair and recheck within the original scope. Report expanded scope, permission conflicts, or missing recovery evidence and stop affected work. Without Git, recover from actual files, adopted originals or snapshots, and the path list. For an old workspace, verify actual use and permission and use §7.1 for a permitted copy. For an explicit move, verify source disposition, actual root, physical config, and recovery scope separately.
 
 ### 7.1 Copy from an existing workspace
 
-The recommended default is copy, align governance, then create the target repository locally. This applies to both governance directions. For an explicitly required move, separately specify source disposition, authorization, recovery, and verification. Do not use moving as the default or delete the source under a copy plan.
+The default sequence is copy into a separate target, align governance and entries, then handle the Git option at the target. It applies to both directions.
 
-```text
-Type: process | Copy migration
-┌ Fix sources and copy approved content; keep the source
-│ → Align governance and actual entries for the chosen direction
-│ → Create and verify Git at the target if selected
-└ → Continue trials and acceptance; session moves need separate authority
-```
-
-1. Verify duties, source, and independent target. Confirm route and governance, reusing explicit choices. Inventory actual source files, uncommitted and untracked changes, deletions, necessary history, and dependencies. Git HEAD is not the current business tree.
-2. Show the complete copy list, batch, and target. Distinguish unchanged items from path adaptations and identify the originals, business files, and recovery inputs. Keep the source. Where layouts differ, classify by purpose, ownership, and actual dependencies. List the original and proposed locations and references to update. Keep originals and mark unclear, conflicting, or unforeseen items for a decision before processing them. Resolve unknown target contents or Git before overwriting anything.
-3. After authorization, preserve fixed fieldcase originals and evidence of the source, then copy approved contents. Batch by dependencies if needed. Do not silently omit attachments, decisions, pending work, or history, and do not overwrite the target with source .git. Preserve the original repository or a read-only history copy if authorized and needed.
-4. Compare unchanged copies to source evidence and record exclusions, source changes, and remaining dependencies. Keep recovery or original-structure copies read-only; run writing tools only in separately approved working copies. Do not force overwrite after source or target changes.
-5. After copying, align under `governance_adoption`. Direction 1 creates live files from the approved complete fieldcase template and shared adoption rules. Prior management is migration evidence. Direction 2 implements approved local governance, adopted scope, and maintainer. Keep business rules, facts, decisions, and needed history in their new authorized locations. Do not erase them on replacing governance or substitute business rules for common governance.
-6. Update current target entries, config, and HANDOFF. Verify shared layers, actual spec references, protection, and completion conditions. Do not infer completion from source root, state, repository, or `initialized`. Verify copying and adaptation separately. Do not rewrite source history in bulk.
-7. After copying and alignment, create the target's own repository under §5.3 if selected. Preserve source and share repositories and keep source business version separate from target version. With no Git, record the actual capability boundary.
-8. Verify resource list, lifecycle, actual Git roots and selected commits under §5.4. Record copy, alignment, Git setup, self-check, and user acceptance separately. Completing work does not revert to Ready to start. On interruption finish outstanding steps without re-creating Git or overwriting work already done.
-9. Before any separate session directory change, deliver migration results and quick-review material. After agreed confirmation and explicit authority, verify affected project sessions and change only approved objects. Recheck original session, project, primary and secondary directories, actual cwd, and continuation. File migration does not establish a session move. Do not create a new session in place of moving the chosen one.
+1. Verify responsibility, governance direction, source, and target. Inspect actual files, uncommitted or untracked material, deletions, required history, and dependencies at the source. Git HEAD proves its own contents. Verify unknown files or repositories at the target and pause the affected copy.
+2. Present the batch, copy list, originals, and recovery basis. Separate exact copies from adaptations. For items without an equivalent destination, list the original location, proposed placement, references, and decisions needed based on purpose, ownership, and dependencies. Preserve originals where ownership is unresolved.
+3. After approval, save adopted fieldcase originals and the source evidence before copying approved items. Check attachments, decisions, pending work, and required history against the list. Exclude the source `.git`. Retain the original repository or a read-only copy if history is needed and authorized. Run scripts that write only in an approved working copy.
+4. Verify copies and adaptations separately. Compare exact copies with source evidence path by path. Record exclusions, source changes, and remaining dependencies. Retain the recovery copy. If the target has later edits, verify scope and authority before reconciling them.
+5. For direction 1, implement the complete governance at the target and use old governance as migration evidence. For direction 2, implement the approved autonomous arrangement and adoption record. Preserve business rules, decisions, facts, and necessary history. Update target entries, config, and HANDOFF. Verify actual root, shared rules, specs, and protection.
+6. After alignment, create Git at the target under §5.3 if selected. Preserve the source and shared repositories. Record target version separately from the business version at the source. With no Git, document actual guarantees. Under §5.4 report files, state, remaining work, setup checks, and user acceptance.
+7. For a session directory switch, separately verify authorized sessions, project ownership, primary and secondary directories, and actual `cwd`. Change only authorized existing sessions and verify takeover afterward. Record file migration and session switching separately.
 
 ## 8. Normal takeover and a small task
 
-1. Reread all applicable rules and specs under root governance. Verify actual workspace, version, branch, state, and original dependencies. A child uses its own handoff. Reading governance is not authorization. Use actual D entries for the approved local rules; a data pin does not replace them. Reread other applicable parent specs in full from their actual sources.
-2. Resume from the active charter, items, and actual state. Interpret lifecycle and item labels under the specification adopted by the instance. Use D:handoff-spec#state and D:handoff-spec#status. Ask only about missing goal, scope, or completion conditions. A missing `initialized` or Ready to start does not require the questionnaire again.
-3. Put the goal, sources, limits, necessary resources, and acceptance in current E as authorized. Draft in chat if writing is not authorized.
-4. After explicit execution, do the small document task in scope, for example organize a requested note and check its links. Do not invent business tasks or content.
-5. Fix K or other sources as needed and restore the same source on resume. Distinguish business facts, governance authorities, and proposals.
-6. Verify actual documents, entries, and agreed outcomes. Give review paths, actions, and pass conditions. Record results, gaps, and no-commit or not-published status. Return to discussion or continue within existing authorization.
+Under root §§1.3–1.4, verify the actual instance and reread applicable active rules. Use a child workspace's own handoff. Check version, branch, sources, tasks, and actual progress. Read Ready to start, In development, and Released under D:handoff-spec#state. Read applicable parent specs from their actual sources and keep existing data pins. Resume approved items from the active charter and actual files, filling only task-specific gaps.
 
-Ordinary execution starts directly. If the user requests preflight, collect necessary permissions together and use the exchange limits and closure rules in root governance. Preflight choice does not waive verification or acceptance. On version change, use D:handoff-spec#size for handoff measurements. An alert does not replace complete records or approval.
-
-Do actual work with the target version and branch arrangement confirmed in the charter. Setup does not consume a separate initialization version. Determine new versions by real scope and approval. Follow actual repository and authorization boundaries. Without Git, a document task can still complete, with history limits stated.
+Record the small task's goal, materials, limits, and acceptance in section E. After execution authorization, write the user-specified entry note or verify a reference. Separate business facts, normative sources, and candidate opinions. Verify sources, actual files, and effects. Give a reviewable path and pass conditions, and record the outcome, gaps, and commit and publication state. Follow root rules and D:handoff-spec#size for ordinary execution, preflight, and handoff size when starting a new version. Use the agreed version and branch and record actual history guarantees without Git.
 
 ### 8.1 Start or continue design work
 
-Use D:design-spec#scope and D:design-spec#use to establish design object, scenarios, and relevant constraints. Ordinary document work with no design task proceeds without an empty DESIGN. Reading the spec is not permission to create or implement.
+Use D:design-spec#scope and #use to identify the design object. Find active specs through the actual INDEX, keeping their scope and the authority for parameters and assets. When a new document is needed, propose its location within the workspace root, self-contained content, scope, and registration, then follow existing review and execution authority.
 
-When brand, project, or domain design guidance exists, use its actual approved entry and retain its scope, parameter authority, and assets. If no suitable file exists and the task needs one, propose an exact path in the root, a self-contained body, scope, and registration. Create it through existing approval and execution gates. Do not add a required setup question, config switch, or optional design module.
-
-For later design work, read the scope and applicable guidance before relevant assets or implementation. Distill from authorized current rules, verified practices, problems, and fixes. Separate facts and decisions. One success or failure is not a workspace-wide rule. Read necessary historical matches rather than all history or source.
-
-Use D:design-spec#split for guidance, parameters, problems, and task facts. Propose amendments for new criteria, contrary evidence, limits, or changed premises. Check the original user decisions plus additions and exclusions. After approval update necessary files and active links. Distinguish documentation checks, artifact or implementation checks, and user acceptance; do not pass untested work.
-
-Suggest reusable guidance to the user first. The user decides sharing and actual entry. Local DESIGN work does not require the cross-workspace module. Do not install it or send messages automatically to propose sharing.
+For follow-on work, use the applicable design and asset entries. Sort proven approaches, problems, evidence, and user decisions under #split. Derive rules within the evidence's actual scope. Draft corrections first and verify the original decision, applicable boundaries, and actual links. Record document review, result checks, and human acceptance separately. The user decides cross-workspace reuse. Local design uses the approved procedure and actual authorization.
 
 ## 9. Consumption, protection, and configuration issues
 
 ### 9.1 Fix data sources
 
-Read the default in config. In one HANDOFF dependency table record actual layer, adoption mode, content version, and fixed reference. Use a concrete commit for development and a verified fixed baseline for stable use. INDEX, membership, and body come from one source for the entire task.
+Read default consumption from config. Record actual adoption method, layer, version, and fixed location in the current handoff's dependency table. Use approved commits for development and verified fixed baselines for formal consumption. Read INDEX, members, and contents from the same source. Keep the pin on takeover, interruption, or compaction. Switch for a new task or explicitly adopted update. Record comparisons and trials separately and retain the formal dependency. After a trial, restore the previous dependency or adopt the approved baseline. Switch only the approved layer. Other data and root governance follow their own effective sources.
 
-Switch at a new task or explicit update. Do not follow changes after another session, compaction, or interruption. Read each INDEX, its members, and content from the actual owning repository or fixed copy. Verify the version of each source. Do not switch the maintainer's worktree. Expand actual files in T only for manual review when needed.
-
-Comparing a candidate does not change a pin. For an actual trial, record scope and prior formal dependency in the same place. Selecting K does not also change R, M, root governance, or the global formal entry or start following dev. End a trial by restoring the previous dependency or adopting an approved baseline.
-
-Keep formal consumption stable with a same-repository T worktree for development and common history. Close root and layer work under their branch methods. Explain limits of no Git or direct main in the plan rather than inventing snapshots or isolation.
+Read fixed objects directly. Place necessary authorized working copies under the appropriate T ownership. A worktree for formal consumption shares history with its source repo. Close work at the root or layer under its actual branches and permissions. Record actual guarantees and limits when Git is absent, work stays directly on main, or the source has no reliable fixed location.
 
 ### 9.2 Protection checks and mismatch reports
 
-Start with root startup checks. For instance specs, check the root docs entry, actual D rows, and dedicated spec directory. For data separately resolve `file`, `pattern`, and `directory` at its fixed source. `#./` only selects a named file's parent for a directory target; it is not a section or guessed path. Check full membership and per-file B without cross-source or cross-purpose deduplication, directory totals, or hashes.
+Under root startup rules, verify the docs entry, D entries, dedicated spec directory, and bytes for the instance. For data, verify `file`, `pattern`, and `directory` targets and membership against the fixed source. `#./` resolves a named file's parent to a directory target. Verify complete membership and per-file bytes from the same source for each purpose. Directory aggregate size and hashes serve other checks.
 
-Example report:
-
-```text
-Code: INDEX_BYTES_MISMATCH
-Layer / ID: K:<actual-id>
-Fixed source: <selected commit or verified local state>
-Actual entry: <resolved from the owning index>
-Registered / actual: <B> / <B>
-Impact: <stopped task>
-Recommendation: Have the authorized maintainer investigate content and index, repair within permission, then explicitly adopt and recheck the repair source.
-```
-
-A consumer does not change a recorded size to silence an error or use an old INDEX for a new file. Same B is not evidence of unchanged text. If an authorized content change leaves registration unchanged, do not add meaningless fields to force an index diff.
+A mismatch report gives the code, such as `INDEX_BYTES_MISMATCH`, layer and ID, fixed source, actual entry, registered and measured bytes, blocked task, and suggested repair by the maintainer. An authorized owner verifies the index and contents. Adopt the repaired source explicitly, then recheck. A matching byte count establishes size. After authorized edits, use the actual value for registration.
 
 ### 9.3 Configuration exceptions and repair
 
-Use the root field and exception tables to check syntax and duplicate keys, exact sources, active locale, protection and consumption types and values, actual scope, module sources, presentation preferences, and unknown keys.
+Use root configuration and exception rules to check syntax, duplicate keys, types, source, instance language, protection and consumption, module sources, preferences, and unknown fields. Stop dependent work for missing or mistyped required values. Follow root rules when temporarily using `standard` or `table` for display and review. Look for approved local meanings for unknown keys, retaining and reporting those you cannot resolve. A change to `locale` requires a separate check of actual language and existing records.
 
-Do not guess key values. For a display preference you may explain and temporarily use `standard` or `table` for this turn. Check approved local definitions for unknown fields. Preserve and report unexplained keys without assigning meaning or writing them back.
-
-For example, report string `false` for `enforce` as a type error and stop dependent work. Do not fix `enfoce` as if the user intended disabling protection. Changing `locale` does not translate documents or history.
-
-Only root can remove enforced stops for existing index mismatches within explicit user-authorized repair. Keep light checking and report actual gaps. `restore_prompt=never-ask` only suppresses the restoration prompt. Do not restore automatically or repeatedly ask; act if the user explicitly asks for restoration.
+The root maintainer handles enforced blockers within explicit repair authorization. Actual gaps and lightweight checks still apply. `restore_prompt=never-ask` suppresses restoration reminders. After repair, keep the approved setting and restore enforcement under the user's authorization.
 
 ## 10. Discover and adopt modules as needed
 
 ### 10.1 Check locally first, then ask about network access
 
-For a real capability gap, check installed features and then the pack README and actual resource index. If compatible material is missing, show the official source, needed contents, and supporting requirements before asking about network access.
+After receiving a valid module request, verify installed capabilities against config and actual files, then read the pack and distribution index. With a local T, use T:distribution to find `fieldcase/INDEX.md`. If shared T lacks that category, use the registered D:distribution entry and its fixed originals. Register an actual entry under approval when needed. Verify sources and ADOPTION support using the current index.
 
-Get the exact fixed pack and necessary instructions. The user can adopt a compatible module, evaluate a full upgrade, or keep the current setup. A new release does not block current work or cause polling. Do not assemble from latest or floating main silently.
-
-For local T, enter fieldcase/INDEX.md through the root T distribution entry. If reusing a parent T without that category, register the real fixed-pack entry in D and reuse retained originals where possible. Do not create a shared category or second T. Check provenance and inventory, then read `adoption`. It gives actual R/M and module targets, complete supporting changes, combinations, and checks. It is not active governance or proof of installation.
+When compatible material is missing, list the exact official source, required files, and supporting changes. Obtain explicit authorization before retrieval. Present available choices in a verified HTML continuation. Report missing required sources and stop affected work. See §2.3 for presenting choices or an empty result.
 
 ### 10.2 Integration steps
 
-1. Verify module ID, exact version, compatible core baseline, layer and module prerequisites, supporting files and clauses, and necessary parameters from the resource index.
-2. Check actual installation. Config, files, and behavior support must agree. A download or one skill is not installation.
-3. Present proposed edits, directories, retained originals, configuration, index, and checks for user approval and explicit execution. Show full supporting governance text first.
-4. Save selected originals and install method specs in local D/spec, with real entries and B in D and no root aliases. Acquisition methods may be installed first. Raw-only tasks can use T; formal output needs a K target first. Do not edit shared K governance or use an unauthorized shared T contract entry. Report missing dependencies instead of making a second T or overwriting the upstream index. Record inheritance separately; explicitly register adopted modes. Record the source only after support verifies.
-5. Verify behavior, protection, and necessary entries. Then synchronize the actual `modules.<id>.source_version` and D:upstream entry under §12.2. Retain the core source.
-6. Record actual results, gaps, adopted material, and later discovery entry in handoff. Return to discussion rather than pushing unselected modules.
+1. Verify the module ID, exact version, core compatibility, required layers or modules, required files and clauses, and necessary parameters. Config, files, and supporting behavior together establish installation.
+2. Present originals, paths, governance text, config, indexes, and acceptance for review. After authorization, combine changes to the same file according to ADOPTION. Preserve originals, install selected specs in local D/spec, register bytes, and verify protection, entries, and actual ownership.
+3. Install acquisition methods as needed. T can hold raw material, and formal knowledge output requires an approved K destination. For collaboration, apply the dedicated contract index and protocol exception through the actual T contract entry. Record inherited rules separately from local installation and register new modes in active governance. Unattended installation adds the rules. Tasks, heartbeat, Goal, continuous iteration, and retry extensions depend on actual authorization and host capability.
+4. After verifying the full supporting changes, update `modules.<id>.source_version` and D:upstream under §12.2. A single-module install keeps the adopted core source. Report actual results and unfinished work, and leave unselected items available for later use.
+5. For removal, check actual rules, dependencies, entries, and customizations. Update the approved inventory and verify source and protection together.
 
-Merge edits to the same file using the adoption guide and register only selected active content. Collaboration requires its dedicated contract index and exception to generic indexes. Unattended adoption adds only approved modes; it does not start a task. Keep existing questions and presets. More resources do not change user choices; no project skill wrapper is supplied in this pack.
-
-A module can provide unattended preflight choice, thread heartbeat, continuous iteration, and separately enabled retry extension. Actual capabilities follow fixed compatible materials and definitions incorporated in root AGENTS. Installation only establishes rules. Execute only with explicit task and mode. State missing Goal, heartbeat, or communication capability and its impact rather than counting automation as passed.
-
-A module can consist only of edits to existing files, without a new spec for form alone. Skill wraps, parameters, and directories follow compatibility and user choice, without predetermined quantities or mandatory global install.
-
-Uninstalling also reviews actual rules, entries, dependencies, and customizations. Deleting a config row does not complete it. Installing a module alone does not change `fieldcase_version`; a core upgrade does not update every module source automatically.
+A module can consist of changes to existing files. This pack ships the module rules without stand-alone project-local Skill wrappers. When a compatible wrapper is available, follow the actual choices in the guide and verify its supporting materials. Obtain separate authority for installation, acquisition, communication, and starting tasks.
 
 ## 11. Compare official updates and user customizations
 
-Read governance direction from config first. Direction 1 keeps all applicable management requirements; direction 2 uses its approved scope and implementation. Investigate a missing direction without inferring it from older customization or switching it during an upgrade. Check D's actual active specs and entries. A provider's same-named file or new layer version does not upgrade local rules. Moving files alone does not change source version.
+After receiving a valid upgrade request, check governance direction, active D specs, and ownership. Direction 1 checks the complete fieldcase requirements. Direction 2 follows the approved scope and autonomous implementation. Resolve an unknown direction first. Preserve the chosen direction, parent relationships, formal sources, and actual version. Verify path changes against the material's own source and ownership.
 
 ### 11.1 Three materials
 
-Use §5.1 to locate exact adopted core and relevant module originals in D:upstream. Resolve current local files through current indexes and prepare new fixed originals as authorized. Verify all three independently. Report a missing old original under §5.1.
+Under §5.1 find the older core and module originals in D:upstream, resolve local files from the current INDEX, and obtain the approved new originals. Verify each source separately. Compare the old official source with the instance for local changes and with the new official source for upstream changes. Use both comparisons to decide treatment. Stop the affected comparison if originals are missing under §5.1.
 
-| Comparison | Shows |
-|---|---|
-| Old official ↔ current instance | Local customizations |
-| Old official ↔ new official | Upstream additions, edits, and removals |
-| Both comparisons | What to keep, adopt, combine, or defer |
-
-Match objects by stable ID first. Retain name, root, local paths, language, repositories, and preferences under existing choices. They are not automatically governance conflicts. Preserve necessary facts, work, and history in HANDOFF.
-
-For a three-state upgrade, use the approved current work, tasks actually started, and real release evidence. Do not derive it directly from an old label or `initialized`. Preserve previous initialization baseline, fixed tags, evidence, and history. Do not retroactively record a release, redo finished work, or reset local version. Ask the user to confirm ambiguous mappings from old uninitialized, initializing, or Ready to start. Remove old fieldcase flags only from the approved current files. Autonomous custom fields retain their own authority.
+Match objects by stable ID. Preserve the name, root, paths, language, repository, preferences, and current items according to existing choices. Map legacy states from approved work, actual work started, and release evidence. Report ambiguity and hold dependent work for the user's decision. Update only current legacy markers on the approved inventory. Keep past evidence, initialization baselines, fixed tags, and history under their original record.
 
 ### 11.2 Decide item by item
 
-| Case | Suggested handling |
+| Situation | Treatment to propose |
 |---|---|
-| Only upstream changed | Explain impact and propose adoption, subject to applicability |
-| Only local changed | Keep business and supported settings. For direction 1 explain management differences and align with fieldcase or wait for decision. In direction 2 evaluate retention under approved local rules |
-| Both changed the same rule | Give location, intentions, conflict, proposed outcome, and impact for user decision |
-| New dependency or required field | Include all supporting changes in the same plan without enabling an entry in isolation |
-| Upstream removed something still in local use | Explain affected references and behavior, then decide retention or migration |
+| Official change only | Explain its impact and verify applicability before proposing adoption. |
+| Local change only | Preserve business content and open settings. Under direction 1 list governance deviations for alignment or a decision. Under direction 2 evaluate them under the approved scope. |
+| Both changed | Present locations, both intentions, conflict, proposed result, and impact for the user's decision. |
+| New dependency or required field | Check compatible files, paths, and rules in the same plan. |
+| Removed upstream but still used locally | List affected entries and behavior and decide whether to retain or migrate them. |
 
-Do not replace user decisions with automatic scoring. For complex governance merges, advise reasoning settings under root §2.2 before starting the next round. For governance drafting advise at least `xhigh` only after verifying availability. If the user directly asks for execution, use current settings and mode. Advise changes for later stages, using actual host confirmation. Do not change models or expand scope because of a level.
+Use the actual comparison to offer retain, adopt, merge, or defer through the guide. The user decides. If nothing needs a decision, return a review table. Reasoning-effort recommendations for complex governance drafts follow root §2.2, including timing and authority.
 
 ## 12. Matching backups, applying changes, and targeted recovery
 
@@ -736,15 +330,9 @@ After recovery, check actual entries, protection, B, and necessary content. For 
 
 ## 13. Manual review and delivery
 
-Use Discussion: Sketch for structure, paths, or process; keep the design concise with key relationships intact. Use Discussion: Visualize for host-rendered preview and Discussion: Draft for full text and differences. None of them grants project writes or implementation; follow root rules.
+Use the root rules for sketches, visual previews, and full drafts. At delivery state actual objects, status, reachable entries, steps, pass conditions, known gaps, and any agent support needed. Give common prerequisites once, follow item order, and state coverage.
 
-At delivery, state the actual objects and status. In source-item order give entries, actions, pass conditions, gaps, and agent help needed. State shared prerequisites once, and explain coverage of reused results. Mark unverified locations.
-
-For documents verify intended content, necessary clauses, index resolution, config, and unfilled placeholders. For setup verify actual files and selected repositories. For recovery verify the inventory and restored content. Static consistency does not establish successful operation.
-
-Temporary execution reports changed files and absence of commits and backups. Normal release follows D:handoff-spec and public publication is separately authorized. Candidate ZIPs, drafts, or a completed setup do not trigger either.
-
-This guide does not install background processes. State missing host capabilities, untested platforms, unconfirmed copyright, and unverified official entries. Theoretical support does not establish acceptance.
+For documents verify clauses, resolution, config, and placeholders. For setup verify actual files and selected repositories. For recovery compare restored files with the prior basis path by path. Record static, actual, and human checks separately. For temporary execution report changed files and the commit and backup state. Follow D:handoff-spec for formal release and obtain separate publication authorization. Report actual host limits, untested platforms, licensing gaps, and unverified official entry points.
 
 ## 14. Authority and review
 

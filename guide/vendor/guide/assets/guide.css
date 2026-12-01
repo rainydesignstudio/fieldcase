@@ -1,0 +1,379 @@
+/* Standalone-only surfaces. The guide layout uses the fixed Tailwind output. */
+.epic-root [hidden] { display: none !important; }
+.epic-root[data-motion="off"] *, .epic-root[data-motion="off"] *::before, .epic-root[data-motion="off"] *::after {
+  animation-duration: 0.01ms;
+  animation-delay: 0ms;
+  transition-duration: 0ms;
+  transition-delay: 0ms;
+}
+/* The original collapsed paper stack, with presentation only. */
+.epic-root .epic-paper-stack {
+  position: absolute;
+  left: 23.5%;
+  top: 12%;
+  width: 57%;
+  height: 72%;
+  pointer-events: none;
+  transition: left 500ms cubic-bezier(.22,1,.36,1), top 650ms cubic-bezier(.22,1,.36,1), width 500ms cubic-bezier(.22,1,.36,1), height 500ms cubic-bezier(.22,1,.36,1);
+}
+.epic-root .epic-paper-stack > i {
+  position: absolute;
+  inset: 0;
+  border-radius: .9rem;
+  border: 1px solid var(--paper-dark-line);
+  background: var(--paper-dark);
+  box-shadow: 0 12px 25px color-mix(in srgb, var(--color-canvas) 35%, transparent);
+  transform: translate(var(--paper-x), var(--paper-y)) rotate(var(--paper-angle));
+  transition: transform 650ms cubic-bezier(.22,1,.36,1);
+}
+.epic-root[data-appearance="light"] .epic-paper-stack > i { background: var(--paper-light); border-color: var(--paper-light-line); }
+@media (prefers-color-scheme: light) {
+  .epic-root:not([data-appearance="dark"]) .epic-paper-stack > i { background: var(--paper-light); border-color: var(--paper-light-line); }
+}
+.epic-root [data-packed="true"] .epic-paper-stack { left: 28.96%; top: 20.21%; width: 46.67%; height: 63.75%; }
+.epic-root [data-packed="true"] .epic-paper-stack > i { border-radius: .5rem; transform: none; }
+.epic-root .epic-paper-stack > i:nth-child(1) { --paper-x: 3.486%; --paper-y: 2.414%; --paper-angle: 5.00deg; --paper-dark: #262626; --paper-dark-line: #404040; --paper-light: #ffffff; --paper-light-line: #e5e5e5; }
+.epic-root .epic-paper-stack > i:nth-child(2) { --paper-x: 3.137%; --paper-y: 2.173%; --paper-angle: 3.60deg; --paper-dark: #262626; --paper-dark-line: #404040; --paper-light: #ffffff; --paper-light-line: #e5e5e5; }
+.epic-root .epic-paper-stack > i:nth-child(3) { --paper-x: 2.789%; --paper-y: 1.931%; --paper-angle: 2.20deg; --paper-dark: #262626; --paper-dark-line: #404040; --paper-light: #ffffff; --paper-light-line: #e5e5e5; }
+.epic-root .epic-paper-stack > i:nth-child(4) { --paper-x: 2.440%; --paper-y: 1.690%; --paper-angle: 0.80deg; --paper-dark: #262626; --paper-dark-line: #404040; --paper-light: #ffffff; --paper-light-line: #e5e5e5; }
+.epic-root .epic-paper-stack > i:nth-child(5) { --paper-x: 2.092%; --paper-y: 1.448%; --paper-angle: -0.60deg; --paper-dark: #262626; --paper-dark-line: #404040; --paper-light: #ffffff; --paper-light-line: #e5e5e5; }
+.epic-root .epic-paper-stack > i:nth-child(6) { --paper-x: 1.743%; --paper-y: 1.207%; --paper-angle: -2.00deg; --paper-dark: #463947; --paper-dark-line: #594c5b; --paper-light: #ffffff; --paper-light-line: #fccee8; }
+.epic-root .epic-paper-stack > i:nth-child(7) { --paper-x: 1.394%; --paper-y: 0.966%; --paper-angle: -3.40deg; --paper-dark: #48365e; --paper-dark-line: #634b7e; --paper-light: #fffefe; --paper-light-line: #e3d8f1; }
+.epic-root .epic-paper-stack > i:nth-child(8) { --paper-x: 1.046%; --paper-y: 0.724%; --paper-angle: -4.80deg; --paper-dark: #30435f; --paper-dark-line: #455b7b; --paper-light: #ffffff; --paper-light-line: #d9e2ee; }
+.epic-root .epic-paper-stack > i:nth-child(9) { --paper-x: 0.697%; --paper-y: 0.483%; --paper-angle: -6.20deg; --paper-dark: #39433d; --paper-dark-line: #46534a; --paper-light: #ffffff; --paper-light-line: #e2e0d9; }
+.epic-root .epic-paper-stack > i:nth-child(10) { --paper-x: 0.349%; --paper-y: 0.241%; --paper-angle: -7.60deg; --paper-dark: #294246; --paper-dark-line: #40595d; --paper-light: #ffffff; --paper-light-line: #dbe6e7; }
+.epic-root .epic-paper-stack > i:nth-child(11) { --paper-x: 0.000%; --paper-y: 0.000%; --paper-angle: -9.00deg; --paper-dark: #0f172b; --paper-dark-line: #1d293d; --paper-light: #f8fafc; --paper-light-line: #e2e8f0; }
+.epic-root .guide-scene svg text { user-select: none; }
+.epic-root [data-step-slot] { transition: width 200ms ease-in-out; }
+.epic-root [data-step-slot][data-departing="true"] { width: 0; }
+.epic-root [data-step-slot][data-departing="true"] [data-step-dot] { opacity: 0; scale: .5; }
+.epic-root [data-rail][inert] .epic-rail-label { visibility: hidden; }
+.epic-root [data-step-slot][data-arriving="true"] { position: absolute; width: 0; }
+.epic-root [data-in-transit="true"] [data-step-dot] { visibility: hidden; }
+.epic-root [data-return-landing], .epic-root [data-flight-origin] { color: transparent; caret-color: transparent; }
+@media (prefers-reduced-motion: reduce) {
+  .epic-root [data-step-slot] { transition: none; }
+}
+.epic-root .epic-rail-label {
+  position: absolute;
+  top: 100%;
+  padding: .38rem .58rem;
+  border-radius: .48rem;
+  background: var(--color-panel);
+  border: 1px solid var(--color-line);
+  color: var(--color-primary);
+  font-size: .8rem;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-.2rem);
+  transition: opacity 150ms ease, transform 180ms ease;
+}
+.epic-root [data-step-slot]:hover .epic-rail-label, .epic-root [data-step-slot]:focus-within .epic-rail-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+.epic-root .epic-switch {
+  display: flex;
+  align-items: center;
+  width: 2.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  padding: .125rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-canvas);
+}
+.epic-root .epic-switch i {
+  width: .875rem;
+  height: .875rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  transition: translate 220ms ease;
+}
+.epic-root [role="switch"][aria-checked="true"] .epic-switch { background: var(--color-accent); }
+.epic-root [role="switch"][aria-checked="true"] .epic-switch i { translate: 1rem 0; background: var(--color-on-accent); }
+.epic-root .epic-flight { animation: var(--animate-guide-collect); }
+.epic-root .epic-flight[data-reverse="true"] { animation-direction: reverse; }
+.epic-root .epic-flight[data-wrapped="true"] {
+  align-items: flex-start;
+  justify-content: flex-start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.epic-root [data-guide-panel] dt { max-width: 55%; overflow-wrap: anywhere; }
+.epic-root [data-scroll] { overscroll-behavior: contain; }
+@supports (scrollbar-width: thin) and (scrollbar-color: auto) {
+  :where(.epic-root, .epic-root *) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
+  }
+}
+@supports not ((scrollbar-width: thin) and (scrollbar-color: auto)) {
+  :where(.epic-root, .epic-root *)::-webkit-scrollbar {
+    width: .625rem;
+    height: .625rem;
+  }
+  :where(.epic-root, .epic-root *)::-webkit-scrollbar-track,
+  :where(.epic-root, .epic-root *)::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+  :where(.epic-root, .epic-root *)::-webkit-scrollbar-thumb {
+    background-color: var(--color-line);
+    border-radius: 999px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .epic-root .epic-paper-stack, .epic-root .epic-paper-stack > i, .epic-root .epic-rail-label, .epic-root .epic-switch i { transition: none; }
+}
+
+.epic-root .fieldcase-field-title {
+  margin-block: 0 0.5rem;
+  color: var(--color-primary);
+  font-weight: 600;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.epic-root [data-question-title] {
+  margin-block: calc(var(--spacing) * 7) 0;
+}
+.epic-root .fieldcase-context {
+  margin: 0 0 1rem;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.epic-root .fieldcase-fields > * + * { margin-top: 0.5rem; }
+
+.epic-root .fieldcase-language-note {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.epic-root [data-guide-typed] {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.epic-root [data-art-locale] { display: none; }
+.epic-root [data-art-locale="zh-CN"]:lang(zh-CN),
+.epic-root [data-art-locale="en-US"]:lang(en-US) { display: inline; }
+.epic-root [data-rail] {
+  height: auto;
+  min-height: 4.5rem;
+  max-width: 100%;
+  align-content: center;
+  flex-wrap: wrap;
+}
+.epic-root .guide-rail-measure {
+  position: absolute;
+  inset-inline: 0;
+  width: max-content;
+  visibility: hidden;
+  pointer-events: none;
+}
+.epic-root .guide-result-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* A read-only request can have a status before its result page mounts. */
+@starting-style {
+  .epic-root [data-result-status][data-open="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+.epic-root .guide-result-exports {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  gap: 0.75rem;
+}
+.epic-root .guide-result-exports > button {
+  min-inline-size: 0;
+  min-block-size: calc(var(--spacing) * 13);
+  justify-content: center;
+  padding-inline: 0.875rem;
+  text-align: center;
+  white-space: normal;
+}
+.epic-root[data-embedded] {
+  position: relative;
+  inset: auto;
+  /* The host sizes its frame from content. Keep this independent of that frame's height. */
+  height: 40rem;
+}
+.epic-root[data-embedded] [data-layout] {
+  padding-block: calc(var(--spacing) * 4) calc(var(--spacing) * 8);
+}
+.epic-root[data-embedded] [data-pane]:has([data-scroll]) { align-self: stretch; }
+.epic-root[data-embedded] [data-guide-panel]:has([data-scroll]),
+.epic-root[data-embedded] [data-guide-panel] > form:has(> [data-scroll]),
+.epic-root[data-embedded] [data-result] { flex: 1; }
+.epic-root[data-embedded] form:has(> [data-scroll]) > header { margin-block-start: auto; }
+.epic-root[data-embedded] form:has(> [data-scroll]) > footer {
+  margin-block-start: auto;
+  padding-block-start: calc(var(--spacing) * 7);
+}
+.epic-root[data-embedded] [data-result] { padding-block: 0; }
+.epic-root[data-embedded] [data-result] [data-scroll] { flex: 1; gap: 0; }
+.epic-root[data-embedded] [data-result] [data-answer] { flex: 1; }
+.epic-root[data-embedded] [data-result-footer] {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  width: 100%;
+  max-width: 27rem;
+  margin-inline: auto;
+  padding-block-start: 1rem;
+}
+.epic-root[data-embedded] .guide-result-exports { min-inline-size: 0; }
+.epic-root .epic-rail-label {
+  inline-size: max-content;
+  max-inline-size: min(14rem, calc(100vw - 1rem));
+  translate: var(--rail-label-offset, 0px) 0;
+  z-index: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+@media (min-width: 48rem) {
+  .epic-root [data-rail] { min-height: 5.5rem; }
+}
+
+.epic-root .fieldcase-inline-choice { position: relative; }
+.epic-root .fieldcase-choice-hit { position: absolute; inset: 0; z-index: 1; cursor: inherit; }
+.epic-root .fieldcase-card-line {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 1.5em;
+}
+.epic-root .fieldcase-card-hint { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.epic-root .fieldcase-card-controls {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+}
+.epic-root .fieldcase-input-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+}
+.epic-root .fieldcase-input-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--color-canvas);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+  opacity: 0;
+  transform: scale(.97);
+  transition: opacity .2s ease, transform .26s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+.epic-root .fieldcase-input-shell:focus-within::before { opacity: 1; transform: scale(1); }
+.epic-root .fieldcase-input-shell:has([aria-invalid="true"])::before {
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+  opacity: 1;
+}
+.epic-root .fieldcase-card-input {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: inherit;
+  transition: padding .2s ease;
+}
+.epic-root .fieldcase-card-input:focus { padding-inline: .6rem; }
+.epic-root .fieldcase-card-input::placeholder { color: var(--color-muted); opacity: 1; }
+.epic-root .fieldcase-list-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .28rem;
+  max-width: 100%;
+  min-width: 0;
+  padding: .18rem .55rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 999px;
+  color: var(--color-primary);
+  background: var(--color-panel);
+  cursor: pointer;
+  font: inherit;
+}
+.epic-root .fieldcase-list-trigger > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.epic-root .fieldcase-list-trigger > svg { width: .8rem; height: .8rem; rotate: 90deg; }
+.epic-root .fieldcase-list-trigger[aria-expanded="true"], .epic-root .fieldcase-list-trigger:hover {
+  background: var(--color-hover);
+  border-color: var(--color-accent-line);
+}
+.epic-root .fieldcase-card-source { max-width: 55%; height: 100%; }
+.epic-root .fieldcase-card-source:only-child { max-width: 100%; }
+.epic-root .fieldcase-choice-list {
+  position: fixed;
+  z-index: 70;
+  width: max-content;
+  overflow: auto;
+  padding: .3rem;
+  border: 1px solid var(--color-accent-line);
+  border-radius: .85rem;
+  background: var(--color-panel);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-popup);
+}
+.epic-root .fieldcase-list-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+  width: 100%;
+  min-height: 2rem;
+  padding: .35rem .55rem;
+  color: var(--color-primary);
+  border-radius: .55rem;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.epic-root .fieldcase-list-option > span { min-width: 0; overflow-wrap: anywhere; }
+.epic-root .fieldcase-list-option:is(:hover,:focus-visible,[aria-selected="true"]) { background: var(--color-accent-soft); }
+.epic-root .fieldcase-list-trigger:focus-visible, .epic-root .fieldcase-list-option:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.epic-root .fieldcase-setting-card { min-height: 5.5rem; cursor: default; }
+.epic-root .fieldcase-setting-source { flex-shrink: 0; max-width: 45%; }
+.epic-root .fieldcase-setting-card[data-revealing="true"] .fieldcase-setting-title {
+  animation: fieldcase-setting-rise .26s cubic-bezier(.22, 1, .36, 1) both;
+}
+.epic-root .fieldcase-setting-card[data-revealing="true"] .fieldcase-setting-input {
+  animation: fieldcase-setting-reveal .24s ease-out both;
+}
+@keyframes fieldcase-setting-rise {
+  from { transform: translateY(.75rem); }
+  to { transform: translateY(0); }
+}
+@keyframes fieldcase-setting-reveal {
+  from { transform: translateY(-.25rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .epic-root .fieldcase-input-shell::before, .epic-root .fieldcase-card-input { transition: none; }
+}
