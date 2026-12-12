@@ -10,7 +10,7 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.1.1</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.2.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ https://github.com/rainydesignstudio/fieldcase/releases
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.1.1-zh-CN.zip` | `fieldcase-0.1.1.1-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.1.1-en-US.zip` | `fieldcase-0.1.1.1-en-US-manifest.json` |
+| 简体中文 | `fieldcase-0.1.2.0-zh-CN.zip` | `fieldcase-0.1.2.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.2.0-en-US.zip` | `fieldcase-0.1.2.0-en-US-manifest.json` |
 
 </details>
 
@@ -67,9 +67,13 @@ https://github.com/rainydesignstudio/fieldcase/releases
 | **📦 复制迁入** | 保留原工作区，到独立目标对齐目录、规则和入口。 |
 | **🤝 接手已有工作区** | 给新会话实例目录，从实际交接找回规则、授权和未尽事项。 |
 
+已有生效区 DESIGN 的工作区可按次审查实际视觉产物，也可将审查设为默认。需要多会话协作时，选装跨区协作模块，拟定契约，再由一个主会话汇总获授权的联络。
+
 ## 源码与实测
 
 产品源码在 [中文母版](product/zh-CN/) 和 [英文母版](product/en-US/)。guide 的构建与答卷核对参阅 [guide 的说明](guide/README.md)。
+
+0.1.2.0 的隔离实测覆盖双语新建与选装、三轮实际会话联络、区 DESIGN 重读与视觉审查，以及从 0.1.1.1 升级和定向恢复。
 
 前期候选实测覆盖浏览器 JSON 生成、会话内原生收卷、DSH JSON 校验、初始化与接续、模块采用和升级恢复。各宿主的 guide 同会话回交范围取实际发布说明。空区开工、复制迁入与原位兼容的实测范围见随包 README §5。
 

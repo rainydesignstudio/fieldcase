@@ -10,7 +10,7 @@
   <a href="#packs">Packs</a>
 </p>
 
-<p align="center"><code>0.1.1.1</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.2.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 
 | Language | ZIP | Verification manifest |
 |---|---|---|
-| Simplified Chinese | `fieldcase-0.1.1.1-zh-CN.zip` | `fieldcase-0.1.1.1-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.1.1-en-US.zip` | `fieldcase-0.1.1.1-en-US-manifest.json` |
+| Simplified Chinese | `fieldcase-0.1.2.0-zh-CN.zip` | `fieldcase-0.1.2.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.2.0-en-US.zip` | `fieldcase-0.1.2.0-en-US-manifest.json` |
 
 </details>
 
@@ -67,9 +67,13 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 | **📦 Copy into a new workspace** | Keep the source and align directories, rules, and entry points in a separate target. |
 | **🤝 Take over an existing workspace** | Give a new session the instance directory. Use the current handoff to recover rules, authorization, and remaining work. |
 
+Workspaces with an active DESIGN can review actual visual output against its rules for one task or by default. The optional cross-workspace module lets you draft a contract and have one lead session coordinate the communication you authorize.
+
 ## Source and test coverage
 
 Product sources are available in [Chinese](product/zh-CN/) and [English](product/en-US/). For guide builds and answer validation, see [the guide documentation](guide/README.md).
+
+Isolated tests for 0.1.2.0 covered setup and module adoption in both languages, three live rounds of cross-session communication, DESIGN rereading and visual review, and an upgrade from 0.1.1.1 with targeted recovery.
 
 Earlier candidates tested browser JSON output, native receipt in a chat, DSH JSON validation, setup and takeover, module adoption, and upgrade recovery. See the actual release notes for the supported same-session return modes. The pack README §5 covers empty setup, copy migration, and in-place trials.
 

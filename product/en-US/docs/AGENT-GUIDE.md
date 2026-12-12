@@ -1,6 +1,6 @@
 ---
 id: agent-guide
-updated: "2026-12-01"
+updated: "2026-12-12"
 recheck: Changes to guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
@@ -225,6 +225,8 @@ Record the small task's goal, materials, limits, and acceptance in section E. Af
 
 Use D:design-spec#scope and #use to identify the design object. Find active specs through the actual INDEX, keeping their scope and the authority for parameters and assets. When a new document is needed, propose its location within the workspace root, self-contained content, scope, and registration, then follow existing review and execution authority.
 
+If a local DESIGN is in force, include it in the takeover reread and check the list of files read under root §1.4. Before work, check the per-task review choice or active default under D:design-spec#visual-review. Before user review, obtain the actual visual output and evidence for each applicable rule.
+
 For follow-on work, use the applicable design and asset entries. Sort proven approaches, problems, evidence, and user decisions under #split. Derive rules within the evidence's actual scope. Draft corrections first and verify the original decision, applicable boundaries, and actual links. Record document review, result checks, and human acceptance separately. The user decides cross-workspace reuse. Local design uses the approved procedure and actual authorization.
 
 ## 9. Consumption, protection, and configuration issues
@@ -263,6 +265,8 @@ When compatible material is missing, list the exact official source, required fi
 4. After verifying the full supporting changes, update `modules.<id>.source_version` and D:upstream under §12.2. A single-module install keeps the adopted core source. Report actual results and unfinished work, and leave unselected items available for later use.
 5. For removal, check actual rules, dependencies, entries, and customizations. Update the approved inventory and verify source and protection together.
 
+For cross-workspace collaboration, use ADOPTION §4.2 from the fixed source to check which commands are registered in the active root rules. This revision adds Discussion: Contract and Execution: Coordinate. Verify whether each was adopted under the approved changes. Verify communication against actual authorization, delivery, and replies.
+
 A module can consist of changes to existing files. This pack ships the module rules without stand-alone project-local Skill wrappers. When a compatible wrapper is available, follow the actual choices in the guide and verify its supporting materials. Obtain separate authority for installation, acquisition, communication, and starting tasks.
 
 ## 11. Compare official updates and user customizations
@@ -274,6 +278,8 @@ After receiving a valid upgrade request, check governance direction, active D sp
 Under §5.1 find the older core and module originals in D:upstream, resolve local files from the current INDEX, and obtain the approved new originals. Verify each source separately. Compare the old official source with the instance for local changes and with the new official source for upstream changes. Use both comparisons to decide treatment. Stop the affected comparison if originals are missing under §5.1.
 
 Match objects by stable ID. Preserve the name, root, paths, language, repository, preferences, and current items according to existing choices. Map legacy states from approved work, actual work started, and release evidence. Report ambiguity and hold dependent work for the user's decision. Update only current legacy markers on the approved inventory. Keep past evidence, initialization baselines, fixed tags, and history under their original record.
+
+When updating design methods, preserve the local DESIGN visual review default according to the workspace's approved choice. When updating an installed collaboration module, compare old supporting material, active mode registration, and new material. Preserve actual T:contract bodies, states, and index.
 
 ### 11.2 Decide item by item
 

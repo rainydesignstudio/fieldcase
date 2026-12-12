@@ -112,6 +112,7 @@ In root §2.1 after Discussion: Reply, add:
 
 ```markdown
 | Discussion: Contact | Under §2.4.1 only, send an introduction or non-execution reply to a target the user names, without writes or task dispatch |
+| Discussion: Contract | Draft a self-contained contract from agreed decisions under D:contract-spec#body and prepare task allocation under §2.3. Keep the draft in chat, list open decisions, and authorize writes and sends separately |
 ```
 
 In the §2.2 execution table add:
@@ -120,12 +121,13 @@ In the §2.2 execution table add:
 | Execution: Dispatch | Under §2.4.2, send this self-contained task to a specified existing session; do not take over its work |
 | Execution: Dispatch to a new session | Under §2.4.3, create the specified new session and deliver this task. Other creation rights are separate |
 | Multi-session execution | Switch explicitly and verify actual capability under §2.4.4; dispatch within named roles and scope |
+| Execution: Coordinate | With user authorization, keep in contact among the named sessions under §2.4.5, with one lead session consolidating results |
 ```
 
 At the end of §2.3 Manual dispatch, add:
 
 ```markdown
-Manual dispatch suspends automatic dispatch, replies across sessions, redispatch, and waiting. Explicit contact or dispatch permits only the communication in §2.4. Full multi-session coordination requires an explicit switch; one dispatch does not imply it.
+Manual dispatch suspends automatic dispatch, replies across sessions, redispatch, and waiting. Explicit contact or dispatch permits only the communication in §2.4. Explicitly authorized coordination follows §2.4.5. Full multi-session dispatch still requires an explicit switch under §2.4.4.
 ```
 
 At the end of §1.4 Taking over and rereading, add:
@@ -163,6 +165,12 @@ Keep the shared limits in §2.4 and append this text before §2.5:
 - Automatic dispatch, cross-session replies, redispatch, and necessary waits only operate within explicit coordination scope. Recipients verify original user authorization; reply requirements do not authorize sending. Other tasks, sessions, and new ongoing schedules are not automatically permitted.
 - When no mechanism exists, keep the mode disabled and provide a manual task package. Do not invent dispatch or results. Switching to ordinary execution or manual dispatch stops automatic coordination. Close remaining tasks and execution units under user authorization.
 
+#### 2.4.5 Execution: Coordinate
+
+- The user explicitly authorizes coordination, names existing participants and one lead session, and sets the task, completion condition, and information that may be exchanged. Participants verify traceable user authorization and actual communication capability before contacting, replying to, and following up with one another within scope.
+- Send progress, open decisions, blockers, and evidence to the lead session. The lead verifies delivery, replies, and actual results and reports to the user. Close at goal completion, a user stop, or the end of authorization. If permission or tooling is missing, suspend affected contact and report the gap with text the user can forward.
+- Coordinate can accompany discussion, execution, or manual dispatch. Its authorization covers only the agreed communication. Dispatch, redispatch, session creation, periodic scheduling, and writes keep their own authorization. Apply the one-writer handover rule in §2.4.4.
+
 Authority: this file §2.4 for permission. Review when communication or dispatch, target binding, authorization interface, or roles change. D:contract-spec governs contracts and their lifecycle; a contract does not authorize execution.
 ```
 
@@ -171,6 +179,8 @@ The §2.1 combination rules still apply. Reply plus Contact permits sending only
 ### 4.3 Checks
 
 Check actual adopted mode names, entries, and definitions, preserving manual dispatch and ordinary execution limits. Check actual D:contract-spec and D:index-spec entries, sizes, full spec membership, and authorized T:contract. Inherited modes keep their original definitions; they do not prove local installation. Authorize communication, new sessions, subagents, and cross-workspace writes separately. Installation is not evidence the tools ran.
+
+For an installed module upgrade, compare old supporting material, current registration, and new material. Merge approved mode changes and preserve actual T:contract bodies, states, and index. Check contract drafting, repeated authorized coordination, and lead-session closure under the existing send and dispatch permissions.
 
 Actual communication tests require a scoped authorization, target, original task, and reply boundary. Mark them untested otherwise. Do not message existing chats merely to test, and do not record relay text as delivered.
 
@@ -253,7 +263,7 @@ After completing and verifying files and supporting changes, record actual sourc
 ```json
 {
   "knowledge-acquisition": {"source_version": "0.1.0.0"},
-  "cross-workspace": {"source_version": "0.1.0.0"},
+  "cross-workspace": {"source_version": "0.1.2.0"},
   "unattended": {"source_version": "0.1.0.0"}
 }
 ```

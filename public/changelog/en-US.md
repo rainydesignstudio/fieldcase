@@ -2,6 +2,15 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.2.0
+
+- The cross-workspace module adds `Discussion: Contract` and `Execution: Coordinate`. Turn agreed decisions into a task package and let one lead session consolidate and close authorized communication.
+- Workspaces include their active DESIGN in governance rereads so a new session can recover the applicable design rules.
+- Run visual review once, set it as a default in DESIGN, or turn the default off. Check actual visual output against each applicable rule before delivery, then fix and retest failures.
+- Tested an upgrade from `0.1.1.1` and targeted recovery from a file checklist. Existing contract bodies, statuses, the contract index, and local DESIGN customizations were preserved.
+
+[Release notes](https://github.com/rainydesignstudio/fieldcase/releases/tag/0.1.2.0)
+
 ## 0.1.1.1
 
 - Selecting a card with a text input puts the cursor in the first editable field.

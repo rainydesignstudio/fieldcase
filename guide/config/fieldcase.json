@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fieldcase",
-  "release": "0.1.1.1",
+  "release": "0.1.2.0",
   "title": {
     "zh-CN": "Fieldcase · 行匣",
     "en-US": "Fieldcase · 行匣"
@@ -65,8 +65,8 @@
         "en-US": "Cross-workspace collaboration"
       },
       "detail": {
-        "zh-CN": "加入契约、联络和交接规则，实际发送和派发仍需授权。",
-        "en-US": "Adds contracts, coordination and handoffs. Sending messages and dispatching work still require approval."
+        "zh-CN": "可拟协作契约，并在获授权后由指定会话持续协办。发送和派发仍按用户授权。",
+        "en-US": "Draft a collaboration contract and coordinate across named sessions with approval. Sending and dispatch still follow the user's authorization."
       },
       "question": "9.2"
     },
@@ -1739,8 +1739,8 @@
                 "en-US": "Cross-workspace collaboration"
               },
               "detail": {
-                "zh-CN": "加入契约、联络和交接规则，实际发送和派发仍需授权。",
-                "en-US": "Adds contracts, coordination and handoffs. Sending messages and dispatching work still require approval."
+                "zh-CN": "可拟协作契约，并在获授权后由指定会话持续协办。发送和派发仍按用户授权。",
+                "en-US": "Draft a collaboration contract and coordinate across named sessions with approval. Sending and dispatch still follow the user's authorization."
               }
             },
             {

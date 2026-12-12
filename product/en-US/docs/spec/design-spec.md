@@ -1,6 +1,6 @@
 ---
 id: design-spec
-updated: "2026-11-19"
+updated: "2026-12-12"
 recheck: Changes to design scope, distillation and use, placement or parameter authority, verification, or ownership
 ---
 
@@ -53,5 +53,15 @@ Use the workspace's approved files and entries. Approve any new location or move
 - Choose checks for the task stage, design object, and target scenario. Observe real visual output. For interfaces, inspect the applicable states, operations, and responsive relationships. Code, algorithms, and measurements support judgment but cannot replace observations. Separate documentation checks, implementation or artifact checks, and user acceptance. State missing conditions and untested cases.
 - Suggest promoting reusable DESIGN guidance when it helps another workspace. The instance user decides whether to make it shared, who reviews it, and its entry. K:design is not required. If cross-workspace collaboration has been adopted and sending is authorized, use the root rules. Otherwise give the user text to forward. Local approval is not shared approval.
 - The owning workspace maintains DESIGN under user authorization. Revise this specification through root documentation approval and adoption boundaries. Cross-workspace feedback can address distillation, organization, applicability, or verification. A specific local design rule does not automatically enter this specification. Adopt actual versions explicitly; new shared drafts do not silently change local rules or pins.
+
+### 4.1 Visual review against each rule <a name="visual-review"></a>
+
+- For a design task with visual deliverables and an active local DESIGN, an active default enables review directly. When neither the default nor an explicit per-task decision applies, ask at kickoff. `Execution: Visual review` enables it for one task. After a one-off review, mention the ` - Default on` option.
+- `Execution: Visual review - Default on` has the authorized local maintainer add the clause below to the active DESIGN acceptance rules. A review needs an active local DESIGN. If absent, report the missing criteria and approve the actual document under #use before proceeding. Reuse the same clause on a repeated command.
+
+> <a id="visual-review-default"></a> Local design work with visual deliverables defaults to reviewing each rule against actual output under D:design-spec#visual-review. This is the highest-priority local design delivery gate.
+
+- `Execution: Visual review - Off` or an explicit request to remove the clause directs the authorized local maintainer to remove it and return to per-task decisions. Keep any explicit choice for the current task. These direct commands authorize only the corresponding single-clause change and necessary index updates.
+- Once enabled, review each rule against the actual final rendered, running, or exported output before delivery. Exercise interactions and motion. Record each result and its evidence. Explain inapplicable rules, mark unobserved cases as unverified, and retest failures after correction. All applicable rules must pass before user review, even when preflight is skipped. Use an existing local evidence location and record user acceptance separately.
 
 Authority: D:design-spec. The D index records the file and actual bytes. Review triggers are in the metadata.

@@ -3,7 +3,7 @@
 Build the standalone page with Node.js and its standard library.
 
 ```sh
-node guide/build.mjs --output fieldcase-0.1.1.1-guide.html
+node guide/build.mjs --output fieldcase-0.1.2.0-guide.html
 node guide/answers.mjs returned-answers.json
 ```
 
@@ -20,7 +20,7 @@ The agent waits once the page is ready. In an embedded page, the host callback s
 The embedded build uses the native callback exposed by the host. Standalone pages use copy and save. Opening a standalone file in an in-app browser tab uses the standalone controls. Held evidence covers native receipt in an earlier embedded candidate and standalone export and validation in a separate candidate. Check each actual return path separately.
 
 ```sh
-node guide/build.mjs --fragment --output fieldcase-0.1.1.1-guide-inline.html
+node guide/build.mjs --fragment --output fieldcase-0.1.2.0-guide-inline.html
 node guide/build.mjs --site reviewed-site.json --output workspace-guide.html
 node guide/build.mjs --site reviewed-site.json --fragment --output workspace-guide-inline.html
 node guide/answers.mjs --site reviewed-site.json returned-answers.json

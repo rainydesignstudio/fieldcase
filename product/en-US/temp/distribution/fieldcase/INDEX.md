@@ -1,7 +1,7 @@
 # fieldcase distribution materials index
 
 Paths are relative to this index. In a local T, enter fieldcase through T:distribution. If a shared T has no such category, use the registered D:distribution entry. Do not add a parent category.
-Materials version: 0.1.0.0. The English materials derive from `fieldcase-zh-dt-04`. The English contract specification includes localized status labels. Use §1 and §5 of the README at the same fixed resource root for the pack batch and test coverage. Use the fixed inventory for exact material revisions.
+The supporting material baseline is 0.1.0.0, derived from `fieldcase-zh-dt-04`. The cross-workspace module in this batch has source version 0.1.2.0. The English contract specification includes localized status labels. Use the fixed inventory for exact materials and §§1 and 5 of the pack README for the batch and test coverage.
 
 The pack contains 12 core files and 10 files for K, R, M, and modules, 22 in all. D specifications live in the local `docs/spec`; K is optional for knowledge needs. A shared version number does not establish compatibility with an older K/T core or `rule-*` entries. Verify the exact source, language, and retained scope; the version number alone cannot fix the content.
 
@@ -15,7 +15,7 @@ K, R, and M are optional data layers and do not go in `config.modules`. The thre
 
 | # | ID | Name | Type | Entry | Size | How to use it |
 |---|---|---|---|---|---|---|
-| 1 | <a id="adoption"></a>adoption | Layer and module adoption | Guide | [Adoption](ADOPTION.md) | 30654 B | May read in full; covers D/T core, data layers, modules, and upgrade boundaries |
+| 1 | <a id="adoption"></a>adoption | Layer and module adoption | Guide | [Adoption](ADOPTION.md) | 32397 B | May read in full; covers D/T core, data layers, modules, and upgrade boundaries |
 | 2 | <a id="knowledge-governance"></a>knowledge-governance | K governance original | Template | [K rules](layers/knowledge/AGENTS.md) | 6273 B | Applies after local K adoption; a shared library retains its own rules |
 | 3 | <a id="knowledge-index"></a>knowledge-index | K index original | Template | [K index](layers/knowledge/INDEX.md) | 2070 B | For local K only. Do not replicate local management rules into K |
 | 4 | <a id="r-index"></a>r-index | R index original | Template | [R index](layers/references/INDEX.md) | 3037 B | Use after selecting R. No reference business content included |
@@ -35,7 +35,7 @@ This is an inventory of originals and actual bytes, not installed state. Use D r
 | references | R references and evidence | Root plus D and T; choose R | adoption §2; r-index |
 | materials | M production materials | Root plus D and T; choose M | adoption §2; m-governance and m-index |
 | knowledge-acquisition | Fetch, convert, index, and optional verify | D and T can host the method; choose the K target before producing formal knowledge | adoption §3; cache-spec |
-| cross-workspace | Contracts, contact, and dispatch | D, T, and an authorized contract entry; verify communication capability and authorization separately | adoption §4; contract-spec and contract-index |
+| cross-workspace | Contract drafting, contact, dispatch, and coordination | D, T, and an authorized contract entry; verify communication capability and authorization separately | adoption §4; contract-spec and contract-index |
 | unattended | Unattended work, continuous iteration, and optional retry extension | D and T; check host capability, scope, and completion conditions | adoption §5; no new permanent file |
 
 Write the module source in `config.modules` only after completing and checking all supporting changes. An inherited mode is not a local module installation, and not installing it does not remove the parent rules already in force. Project skills are not supplied; the all-modules preset does not imply a wrapper exists.

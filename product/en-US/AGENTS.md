@@ -1,6 +1,6 @@
 ---
 id: workspace-governance
-updated: "2026-11-25"
+updated: "2026-12-12"
 recheck: Changes to user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
 ---
 
@@ -57,6 +57,7 @@ See D:index-spec#bindings, D:index-spec#core-guard, and D:index-spec#guard for d
 ### 1.4 Taking over and rereading
 
 - Reread on a new session, host compaction or replacement, or user request. Read in full the applicable parent and local rules, current HANDOFF metadata and §3, root and owning indexes, and all registered specs actually in force. Use the authoritative sources and this reread to resume. The local D list and module choices do not narrow applicable parent rules. Task relevance does not filter active governance.
+- If a local DESIGN is in force, locate it through approved local rules or its owning index. Reread it in full under the existing source and protection rules and list it among the files read.
 - Reuse reliable confirmed answers. Resume recorded sources from current HANDOFF, config and indexes; explicitly adopt any update. Read guides, README and originals for first use, actual operations or a specific verification gap, outside the routine governance reread.
 - Split the reread by actual files or sections as needed. If tool output is truncated, read the missing ranges at the same source and reuse ranges already read in full.
 - The first reply after rereading lists actual files, fixed sources and gaps as evidence for future determination. Follow the history overview, index and matching volume sections. Open originals, backups and old volumes as needed.
@@ -67,7 +68,7 @@ See D:index-spec#bindings, D:index-spec#core-guard, and D:index-spec#guard for d
 
 - Provide a complete draft for changes to governance files, handoff structure, specifications, and contracts. Show each HANDOFF change as a diff. Write only after the user reviews the draft and grants corresponding execution authorization. Filling fields, changing states, or recording facts under an approved charter and plan follows its explicit write permissions and still-valid authorization. Draft any new rule, requirement, scope, permission, exception, or version number. Do not ask again for explicit approvals already given.
 - Distinguish facts, requirements, permission, and suggestions. Do not record an undecided proposal as accepted. Use D:handoff-spec#snapshot and D:handoff-spec#cleanup for current work, history, deferred entries, and pitfalls, and D:design-spec#split for design. Propose long-term responsibilities, permissions, limits and work methods for the rules; procedures refer to the owning spec or guide. Reuse existing files. If none fits, propose its exact path and purpose and seek approval before creating it. Do not create empty containers.
-- Before design work, read D:design-spec and the applicable local DESIGN scope and guidance, if approved. Use D:design-spec#use to create, distill, reuse, and maintain guidance. Propose new criteria or corrections first. The user admits design sources. Do not create an empty DESIGN or require a stack, style, design pack, or unused collaboration module.
+- Before design work, read D:design-spec and the applicable local DESIGN scope and guidance, if approved. For visual review prompts, defaults, and delivery gates, see D:design-spec#visual-review. Use D:design-spec#use to create, distill, reuse, and maintain guidance. Propose new criteria or corrections first. The user admits design sources. Do not create an empty DESIGN or require a stack, style, design pack, or unused collaboration module.
 - Specify and authorize a directory before creating it. Use directories explicitly included in an approved setup or work plan without asking again. Tool-created dependency or build directories must also belong to approved work.
 - Find paths through owning indexes and give users unambiguous entries. Declare the base for document-relative paths and pass resolved paths to tools. Avoid a second scattered path map.
 - Put temporary artifacts only in the approved owner path for the task within T. A category parent is not generally writable. Access to another project's temporary files does not grant write permission.
@@ -139,6 +140,8 @@ The user must explicitly declare execution and specify the task. Approval alone,
 | Execution: Amend | Verify the actual local version and stop for a question if it differs. Otherwise update the cumulative same-version commit and backup under D:handoff-spec#release, preserving fixed consumption references |
 | Execution: Temporary / Temporary execution | Files may change within scope, with no commit or backup. Report changed files and absence of commit and backup. Writing permission ends with this turn; further persistence follows a later execution instruction |
 | Execution: Update documents | Approve and write only shown, still-current drafts in scope. Combine accumulated drafts using latest decisions. Synchronize necessary dates, indexes, and facts without adding governance or starting business work |
+| Execution: Visual review | Under D:design-spec#visual-review, check the current or specified actual visual output against each applicable rule |
+| Execution: Visual review - Default on / Execution: Visual review - Off | Under D:design-spec#visual-review, the authorized local maintainer adds or removes the default review clause in DESIGN. An explicit request to remove it also applies |
 
 When document update interpretations conflict, stop the entire update and return to discussion. State the location, interpretations, impact, actual write or commit state, and alternatives. Resume only on explicit user instruction after clarification. Where Git is enabled and commits are not forbidden, commit by exact authorized paths. Otherwise report no commit. Do not create a repository to complete document updates.
 
