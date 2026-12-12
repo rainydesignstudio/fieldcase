@@ -75,6 +75,6 @@ https://github.com/rainydesignstudio/fieldcase/releases
 
 Agent 从包内 README 定位现行规范和 `AGENT-GUIDE.md`。
 
-在[更新日志](public/update-log/zh-CN.md)中按版本查看新增功能、问题修复和对应的发布说明。
+在[更新日志](public/changelog/zh-CN.md)中按版本查看新增功能、问题修复和对应的发布说明。
 
 [MIT 许可](LICENSE) · Copyright 2026 Rainy

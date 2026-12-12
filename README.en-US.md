@@ -75,6 +75,6 @@ Earlier candidates tested browser JSON output, native receipt in a chat, DSH JSO
 
 The agent uses the pack README to find the active specifications and `AGENT-GUIDE.md`.
 
-See the [changelog](public/update-log/en-US.md) for new features, fixes, and release notes by version.
+See the [changelog](public/changelog/en-US.md) for new features, fixes, and release notes by version.
 
 [MIT License](LICENSE) · Copyright 2026 Rainy
