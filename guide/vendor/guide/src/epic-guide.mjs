@@ -1,4 +1,4 @@
-import { isRelativePath, validateConfig, localized, evaluateFlow, validStep, answerText, createAnswer, matches } from "./flow.mjs";
+import { fieldError, validateConfig, localized, evaluateFlow, validStep, answerText, createAnswer, matches } from "./flow.mjs";
 import { uiText, choiceListMarkup, shellMarkup, drawRail, appendPendingSlot, welcomeMarkup, stepMarkup, reviewMarkup, resultMarkup, resultFooterMarkup, updateScene } from "./views.mjs";
 
 let mountedCount = 0;
@@ -22,6 +22,8 @@ export function mountEpicGuide(container, configuration, options = {}) {
   const receiver = () => options.onSubmit ?? (options.nativeSubmit === false ? null : codexSubmit(options.codex ?? window.openai));
   const edits = new Map();
   const confirmed = new Set();
+  const rejectedEmptyFields = new Set();
+  let rejectionAnimations = [];
   let flow = evaluateFlow(config, edits);
   let current = flow.active[0].id;
   let locale = options.locale ?? config.defaultLocale ?? "zh-CN";
@@ -57,6 +59,33 @@ export function mountEpicGuide(container, configuration, options = {}) {
   const heading = () => panel.querySelector("h1");
   const step = () => flow.active.find(item => item.id === current);
   const delay = (callback, ms) => window.setTimeout(callback, ms);
+  const nextButton = () => panel.querySelector('[data-action="next"], [data-action="prepare"]');
+  const textInputs = () => Array.from(panel.querySelectorAll('input[type="text"][data-field]'));
+
+  function inputError(input) {
+    const id = input.dataset.field;
+    const field = flow.available.get(id);
+    return field ? fieldError(field, flow.values.get(id)) : null;
+  }
+
+  function optionEditorId(id, value) {
+    const option = flow.available.get(id)?.options.find(item => item.value === value);
+    const editor = option?.inputFields?.find(fieldId => {
+      const field = flow.available.get(fieldId);
+      return field?.type === "text" && !field.disabled;
+    });
+    return editor ? instance + "-" + editor : "";
+  }
+
+  function focusInput(input) {
+    input.focus({ preventScroll: true });
+    const scroll = input.closest("[data-scroll]");
+    if (!scroll) return;
+    const field = input.getBoundingClientRect();
+    const bounds = scroll.getBoundingClientRect();
+    if (field.top < bounds.top) scroll.scrollTop -= bounds.top - field.top;
+    else if (field.bottom > bounds.bottom) scroll.scrollTop += field.bottom - bounds.bottom;
+  }
 
   function syncFlow() {
     const previous = flow;
@@ -168,19 +197,64 @@ export function mountEpicGuide(container, configuration, options = {}) {
     const scroll = panel.querySelector("[data-scroll]");
     if (scrollTop && scroll) scroll.scrollTop = scrollTop;
     const restore = restoreId ? Array.from(panel.querySelectorAll("[id]")).find(node => node.id === restoreId) : null;
-    if (restore) restore.focus({ preventScroll: true });
+    if (restore?.matches('input[type="text"]')) focusInput(restore);
+    else if (restore) restore.focus({ preventScroll: true });
     else if (focus) heading()?.focus({ preventScroll: true });
     container.lang = locale;
     syncNextButton();
   }
 
   function syncNextButton() {
-    const button = panel.querySelector('[data-action="next"], [data-action="prepare"]');
+    const button = nextButton();
     if (!button) return;
-    const ready = !changing && !collecting && !returning && !sending
+    const invalidFields = new Set();
+    let emptyField = false;
+    for (const input of textInputs()) {
+      const id = input.dataset.field;
+      const error = inputError(input);
+      if (error) invalidFields.add(id);
+      if (error === "required") emptyField = true;
+      if (error && (error !== "required" || rejectedEmptyFields.has(id))) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+    for (const id of rejectedEmptyFields) {
+      if (!invalidFields.has(id)) rejectedEmptyFields.delete(id);
+    }
+    const idle = !changing && !collecting && !returning && !sending;
+    const ready = idle
       && (step().view === "review" ? !preview : validStep(step(), flow.values));
-    button.disabled = !ready;
+    const incomplete = idle && button.dataset.action === "next" && emptyField;
+    button.disabled = !ready && !incomplete;
+    button.toggleAttribute("data-missing-fields", incomplete);
+    const label = button.querySelector(".guide-nav-label > span");
+    if (label) {
+      const t = uiText(locale);
+      label.textContent = incomplete ? t.requiredEmpty : t.next;
+      if (incomplete) button.setAttribute("aria-description", t.requiredEmpty);
+      else button.removeAttribute("aria-description");
+    }
+    if (incomplete) button.setAttribute("aria-disabled", "true");
+    else button.removeAttribute("aria-disabled");
     if ("ready" in button.dataset) button.dataset.ready = String(ready);
+  }
+
+  function showMissingInputs() {
+    const missing = textInputs().filter(input => inputError(input) === "required");
+    if (!missing.length) return;
+    for (const input of missing) rejectedEmptyFields.add(input.dataset.field);
+    syncNextButton();
+    focusInput(missing[0]);
+    for (const animation of rejectionAnimations) animation.cancel();
+    rejectionAnimations = [];
+    if (!motion()) return;
+    const shake = ["0 0", "-4px 0", "4px 0", "-2px 0", "0 0"].map(translate => ({ translate }));
+    const bounce = ["0 0", "0 -4px", "0 0"].map(translate => ({ translate }));
+    const next = nextButton();
+    if (next) rejectionAnimations.push(next.animate(shake, { duration: 230, easing: "ease-out" }));
+    for (const input of missing) {
+      const shell = input.closest(".fieldcase-input-shell");
+      if (shell) rejectionAnimations.push(shell.animate(bounce, { duration: 230, easing: "ease-out" }));
+    }
   }
 
   function finishIntro() {
@@ -474,14 +548,13 @@ export function mountEpicGuide(container, configuration, options = {}) {
     if (flow.available.get(id)?.type === "language") locale = flow.values.get(id) ?? config.defaultLocale ?? "zh-CN";
     const newSignature = step().fields.map(f => f.id + ":" + f.options.map(o => o.value)).join("|");
     if (target?.type === "text" && oldSignature === newSignature && oldLocale === locale) {
-      if (flow.available.get(id)?.relativePath) {
-        target.setAttribute("aria-invalid", String(Boolean(value.trim()) && !isRelativePath(value.trim())));
-      }
       syncNextButton();
       updateScene(root, step(), flow, temporaryScene);
       return;
     }
-    draw(false, target?.id, panel.querySelector("[data-scroll]")?.scrollTop);
+    const optionValue = target?.matches('input:checked') ? target.value : target?.dataset.action === "open-list" ? value : "";
+    const editorId = optionValue ? optionEditorId(id, optionValue) : "";
+    draw(false, editorId || target?.id, panel.querySelector("[data-scroll]")?.scrollTop);
     if (target?.dataset.action === "language") {
       Array.from(panel.querySelectorAll('[data-action="language"]')).find(button => button.dataset.value === value)?.focus({ preventScroll: true });
     }
@@ -489,7 +562,11 @@ export function mountEpicGuide(container, configuration, options = {}) {
 
   function nextStep() {
     const item = step();
-    if (!validStep(item, flow.values) || changing || collecting || returning) return;
+    if (changing || collecting || returning || sending) return;
+    if (!validStep(item, flow.values)) {
+      showMissingInputs();
+      return;
+    }
     const index = flow.active.indexOf(item);
     const next = flow.active[index + 1];
     if (!next) return;
@@ -596,6 +673,12 @@ export function mountEpicGuide(container, configuration, options = {}) {
   }
 
   root.addEventListener("click", event => {
+    const control = event.target;
+    if (control.matches('input[type="radio"][data-field]:checked') && flow.values.get(control.dataset.field) === control.value) {
+      const editorId = optionEditorId(control.dataset.field, control.value);
+      const editor = editorId && panel.querySelector("#" + editorId);
+      if (editor) focusInput(editor);
+    }
     const action = event.target.closest("[data-action]");
     if (choiceTrigger && action !== choiceTrigger && !choiceList.contains(event.target)) closeChoiceList();
     if (!action || action.disabled || changing) return;
@@ -729,6 +812,7 @@ export function mountEpicGuide(container, configuration, options = {}) {
     destroy() {
       finishReturn();
       finishCollect();
+      for (const animation of rejectionAnimations) animation.cancel();
       listeners.abort();
       window.clearTimeout(timer);
       root.remove();

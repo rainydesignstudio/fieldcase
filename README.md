@@ -10,7 +10,7 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.1.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.1.1</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ https://github.com/rainydesignstudio/fieldcase/releases
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.1.0-zh-CN.zip` | `fieldcase-0.1.1.0-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.1.0-en-US.zip` | `fieldcase-0.1.1.0-en-US-manifest.json` |
+| 简体中文 | `fieldcase-0.1.1.1-zh-CN.zip` | `fieldcase-0.1.1.1-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.1.1-en-US.zip` | `fieldcase-0.1.1.1-en-US-manifest.json` |
 
 </details>
 
@@ -74,5 +74,7 @@ https://github.com/rainydesignstudio/fieldcase/releases
 前期候选实测覆盖浏览器 JSON 生成、会话内原生收卷、DSH JSON 校验、初始化与接续、模块采用和升级恢复。各宿主的 guide 同会话回交范围取实际发布说明。空区开工、复制迁入与原位兼容的实测范围见随包 README §5。
 
 Agent 从包内 README 定位现行规范和 `AGENT-GUIDE.md`。
+
+在[更新日志](public/update-log/zh-CN.md)中按版本查看新增功能、问题修复和对应的发布说明。
 
 [MIT 许可](LICENSE) · Copyright 2026 Rainy

@@ -10,7 +10,7 @@
   <a href="#packs">Packs</a>
 </p>
 
-<p align="center"><code>0.1.1.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.1.1</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 
 | Language | ZIP | Verification manifest |
 |---|---|---|
-| Simplified Chinese | `fieldcase-0.1.1.0-zh-CN.zip` | `fieldcase-0.1.1.0-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.1.0-en-US.zip` | `fieldcase-0.1.1.0-en-US-manifest.json` |
+| Simplified Chinese | `fieldcase-0.1.1.1-zh-CN.zip` | `fieldcase-0.1.1.1-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.1.1-en-US.zip` | `fieldcase-0.1.1.1-en-US-manifest.json` |
 
 </details>
 
@@ -74,5 +74,7 @@ Product sources are available in [Chinese](product/zh-CN/) and [English](product
 Earlier candidates tested browser JSON output, native receipt in a chat, DSH JSON validation, setup and takeover, module adoption, and upgrade recovery. See the actual release notes for the supported same-session return modes. The pack README §5 covers empty setup, copy migration, and in-place trials.
 
 The agent uses the pack README to find the active specifications and `AGENT-GUIDE.md`.
+
+See the [changelog](public/update-log/en-US.md) for new features, fixes, and release notes by version.
 
 [MIT License](LICENSE) · Copyright 2026 Rainy

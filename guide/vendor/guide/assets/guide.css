@@ -279,14 +279,19 @@
   box-shadow: inset 0 0 0 1px var(--color-accent);
   opacity: 0;
   transform: scale(.97);
-  transition: opacity .2s ease, transform .26s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .2s ease, box-shadow .2s ease, transform .26s cubic-bezier(.22, 1, .36, 1);
   pointer-events: none;
 }
 .epic-root .fieldcase-input-shell:focus-within::before { opacity: 1; transform: scale(1); }
 .epic-root .fieldcase-input-shell:has([aria-invalid="true"])::before {
   box-shadow: inset 0 0 0 1px var(--color-danger);
   opacity: 1;
+  transform: scale(1);
 }
+@media (prefers-reduced-motion: reduce) {
+  .epic-root .fieldcase-input-shell::before { transition: none; }
+}
+.epic-root .guide-next[data-missing-fields]:not(:hover, :focus-visible) { opacity: .65; }
 .epic-root .fieldcase-card-input {
   position: relative;
   flex: 1;
@@ -301,7 +306,7 @@
   font: inherit;
   transition: padding .2s ease;
 }
-.epic-root .fieldcase-card-input:focus { padding-inline: .6rem; }
+.epic-root .fieldcase-card-input:is(:focus, [aria-invalid="true"]) { padding-inline: .6rem; }
 .epic-root .fieldcase-card-input::placeholder { color: var(--color-muted); opacity: 1; }
 .epic-root .fieldcase-list-trigger {
   display: inline-flex;

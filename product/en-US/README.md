@@ -10,7 +10,7 @@ Choose the language and task in the HTML. Setup submits the complete answer. Mod
 
 Use the [root index](INDEX.md) to locate the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). Follow the [docs entry](INDEX.md#docs) to agent-guide in D. See §§1–2 of that guide for launching and receipt, and §1.3 here for resuming already approved work.
 
-This is the Fieldcase 0.1.1.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.1.0-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
+This is the Fieldcase 0.1.1.1 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.1.1-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
 
 Actual work requires local read and write access, and Git capability if selected. Launch and submission use the verified host integration. Implement only with explicit authorization.
 

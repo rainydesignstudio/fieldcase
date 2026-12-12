@@ -1,4 +1,4 @@
-import { isRelativePath, answerText, localized, matches, hasValue } from "./flow.mjs";
+import { fieldError, answerText, localized, matches, hasValue } from "./flow.mjs";
 import { ambienceMarkup, iconPaths } from "./art.mjs";
 import { fieldcaseBrandMarkup, fieldcaseSceneMarkup } from "../../../artwork.mjs";
 
@@ -11,7 +11,7 @@ const ui = {
     copied: "已复制完整答卷。", copyError: "复制未完成，请选择上方答卷后手动复制。", saved: "已请求保存 JSON。",
     sendPending: "正在提交到当前会话…", sent: "已请求提交，请在当前会话核对。", sendError: "提交未完成，可重试或复制 JSON。",
     preview: "回去补齐选项后即可生成答卷。", reset: "重新开始", empty: "尚无已确认的选项。",
-    invalid: "请填写有效内容。", invalidConfig: "配置无法载入。", select: "未选择",
+    invalid: "请填写有效内容。", invalidConfig: "配置无法载入。", select: "未选择", requiredEmpty: "表单未填写",
   },
   "en-US": {
     back: "Back", next: "Continue", skip: "Skip the logo introduction", journey: "Your journey", change: "Return to ",
@@ -21,7 +21,7 @@ const ui = {
     copied: "Copied the full answer.", copyError: "Copy failed. Select and copy the answer above.", saved: "JSON download requested.",
     sendPending: "Submitting to this chat…", sent: "Submission requested. Check this chat.", sendError: "Submission did not complete. Retry or copy the JSON.",
     preview: "Complete the selections before submitting.", reset: "Start over", empty: "No selections confirmed.",
-    invalid: "Enter a valid value.", invalidConfig: "The configuration could not be opened.", select: "Not selected",
+    invalid: "Enter a valid value.", invalidConfig: "The configuration could not be opened.", select: "Not selected", requiredEmpty: "Required fields are empty",
   },
 };
 
@@ -166,7 +166,7 @@ function switchCard(field, value, values, locale, instance) {
 }
 
 function textInput(field, value, locale, id) {
-  const invalid = field.relativePath && value?.trim() && !isRelativePath(value.trim());
+  const invalid = fieldError(field, value) === "path";
   return `<span class="fieldcase-input-shell"><input class="fieldcase-card-input" id="${id}" data-field="${field.id}" type="text" autocomplete="off" maxlength="${Number.isSafeInteger(field.maxLength) ? field.maxLength : 240}" value="${escapeText(value)}" placeholder="${escapeText(localized(field.placeholder, locale))}" aria-label="${escapeText(localized(field.label, locale))}"${field.required ? " required" : ""}${invalid ? ' aria-invalid="true"' : ""} /></span>`;
 }
 

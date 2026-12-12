@@ -118,18 +118,19 @@ export function isRelativePath(value) {
     && !/[\u0000-\u001f]/.test(value);
 }
 
+export function fieldError(field, value) {
+  if (field.disabled) return null;
+  if (field.type === "text" && typeof value === "string") {
+    const text = value.trim();
+    if (field.maxLength && value.length > field.maxLength) return "length";
+    if (text && field.relativePath && !isRelativePath(text)) return "path";
+    return field.required && !text ? "required" : null;
+  }
+  return field.required && !hasValue(value) ? "required" : null;
+}
+
 export function validStep(step, values) {
-  return step.fields.every(field => {
-    if (field.disabled) return true;
-    const value = values.get(field.id);
-    if (typeof value === "string" && field.type === "text") {
-      const text = value.trim();
-      if (field.maxLength && value.length > field.maxLength) return false;
-      if (text && field.relativePath && !isRelativePath(text)) return false;
-      return !field.required || text.length > 0;
-    }
-    return !field.required || hasValue(value);
-  });
+  return step.fields.every(field => !fieldError(field, values.get(field.id)));
 }
 
 export function answerText(field, value, locale, strings) {
