@@ -20,8 +20,21 @@ export function fieldcaseBrandMarkup(id) {
   </svg>`;
 }
 
-// The original card and stack stay in place while these three drawings change.
 const frontCardContent = `
+<g data-artwork="settings" data-active="false" class="transform-[translateY(8px)] opacity-0 transition-[opacity,transform] duration-600 ease-[ease] data-[active=true]:transform-[translateY(0)] data-[active=true]:opacity-100 motion-reduce:transition-none">
+  <g stroke="var(--color-accent-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M180 191h142M180 239h142M180 287h142"/>
+    <circle cx="211" cy="191" r="10" fill="var(--color-panel)"/>
+    <circle cx="285" cy="239" r="10" fill="var(--color-panel)"/>
+    <circle cx="240" cy="287" r="10" fill="var(--color-panel)"/>
+  </g>
+</g>
+<g data-artwork="repair" data-active="false" class="transform-[translateY(8px)] opacity-0 transition-[opacity,transform] duration-600 ease-[ease] data-[active=true]:transform-[translateY(0)] data-[active=true]:opacity-100 motion-reduce:transition-none">
+  <g stroke="var(--color-accent-text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M251 160l64 23v49q0 51-64 83-64-32-64-83v-49z"/>
+    <circle cx="245" cy="227" r="25"/><path d="M264 246l19 19"/>
+  </g>
+</g>
 <g data-artwork="workspace" data-active="false" class="transform-[translateY(8px)] opacity-0 transition-[opacity,transform] duration-600 ease-[ease] data-[active=true]:transform-[translateY(0)] data-[active=true]:opacity-100 motion-reduce:transition-none">
   <path d="M165 167a8 8 0 0 1 8-8h43l8 8h104a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H173a8 8 0 0 1-8-8Z"
     fill="var(--color-accent-soft)" stroke="var(--color-accent-line)" stroke-width="1.3"/>

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fieldcase",
-  "release": "0.1.2.0",
+  "release": "0.1.3.0",
   "title": {
     "zh-CN": "Fieldcase · 行匣",
     "en-US": "Fieldcase · 行匣"
@@ -175,6 +175,30 @@
                 "en-US": "Compare upstream changes with local customisations."
               },
               "scene": "upgrade"
+            },
+            {
+              "value": "settings",
+              "label": {
+                "zh-CN": "调整工作区设置",
+                "en-US": "Adjust workspace settings"
+              },
+              "detail": {
+                "zh-CN": "更改讲解方式和点验布局，保留其他设置。",
+                "en-US": "Change help style and review layout. Keep other settings."
+              },
+              "scene": "settings"
+            },
+            {
+              "value": "repair",
+              "label": {
+                "zh-CN": "排查索引保护",
+                "en-US": "Troubleshoot index protection"
+              },
+              "detail": {
+                "zh-CN": "核对阻断、恢复强制检查或调整恢复提醒。",
+                "en-US": "Check a block, restore enforcement or change reminders."
+              },
+              "scene": "repair"
             }
           ]
         }
@@ -1574,6 +1598,22 @@
             "equals": "yes"
           }
         }
+      },
+      "supplementWhen": {
+        "field": "workflow",
+        "equals": "init",
+        "and": {
+          "any": [
+            {
+              "field": "preset",
+              "equals": "professional"
+            },
+            {
+              "field": "preset",
+              "equals": "full"
+            }
+          ]
+        }
       }
     },
     {
@@ -1944,6 +1984,48 @@
       "note": {
         "zh-CN": "把只读请求交给负责本区的 Agent。比较旧官方、本区与新版后，Agent 会给出实际差异或核对结果。",
         "en-US": "Send a read-only request to your workspace agent. After comparing the old release, local files, and the update, the agent returns the actual differences or an inspection result."
+      }
+    },
+    {
+      "id": "settings",
+      "title": {
+        "zh-CN": "调整工作区设置",
+        "en-US": "Adjust workspace settings"
+      },
+      "fields": [],
+      "when": {
+        "field": "workflow",
+        "equals": "settings"
+      },
+      "scene": "settings",
+      "requestLabel": {
+        "zh-CN": "核对当前设置",
+        "en-US": "Check current settings"
+      },
+      "note": {
+        "zh-CN": "先请 Agent 读取现有偏好。确认要改的项目后，再提交整份答卷。",
+        "en-US": "Ask the agent to check your current preferences, then review the changes and return a complete answer."
+      }
+    },
+    {
+      "id": "repair",
+      "title": {
+        "zh-CN": "排查索引保护",
+        "en-US": "Troubleshoot index protection"
+      },
+      "fields": [],
+      "when": {
+        "field": "workflow",
+        "equals": "repair"
+      },
+      "scene": "repair",
+      "requestLabel": {
+        "zh-CN": "核对保护状态",
+        "en-US": "Check protection"
+      },
+      "note": {
+        "zh-CN": "先核对当前保护和必要的错误信息。这一步不会解除保护，也不会恢复原任务。",
+        "en-US": "Check the current protection and essential error facts. This does not lift protection or resume the blocked task."
       }
     },
     {

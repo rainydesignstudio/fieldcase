@@ -1,7 +1,7 @@
 # fieldcase distribution materials index
 
 Paths are relative to this index. In a local T, enter fieldcase through T:distribution. If a shared T has no such category, use the registered D:distribution entry. Do not add a parent category.
-The supporting material baseline is 0.1.0.0, derived from `fieldcase-zh-dt-04`. The cross-workspace module in this batch has source version 0.1.2.0. The English contract specification includes localized status labels. Use the fixed inventory for exact materials and §§1 and 5 of the pack README for the batch and test coverage.
+The supporting material baseline is 0.1.0.0, derived from `fieldcase-zh-dt-04`. The cross-workspace module in this batch has source version 0.1.3.0. The English contract specification includes localized status labels. Use the fixed inventory for exact materials and §§1 and 5 of the pack README for the batch and test coverage.
 
 The pack contains 12 core files and 10 files for K, R, M, and modules, 22 in all. D specifications live in the local `docs/spec`; K is optional for knowledge needs. A shared version number does not establish compatibility with an older K/T core or `rule-*` entries. Verify the exact source, language, and retained scope; the version number alone cannot fix the content.
 
@@ -15,7 +15,7 @@ K, R, and M are optional data layers and do not go in `config.modules`. The thre
 
 | # | ID | Name | Type | Entry | Size | How to use it |
 |---|---|---|---|---|---|---|
-| 1 | <a id="adoption"></a>adoption | Layer and module adoption | Guide | [Adoption](ADOPTION.md) | 32397 B | May read in full; covers D/T core, data layers, modules, and upgrade boundaries |
+| 1 | <a id="adoption"></a>adoption | Layer and module adoption | Guide | [Adoption](ADOPTION.md) | 32649 B | May read in full; covers D/T core, data layers, modules, and upgrade boundaries |
 | 2 | <a id="knowledge-governance"></a>knowledge-governance | K governance original | Template | [K rules](layers/knowledge/AGENTS.md) | 6273 B | Applies after local K adoption; a shared library retains its own rules |
 | 3 | <a id="knowledge-index"></a>knowledge-index | K index original | Template | [K index](layers/knowledge/INDEX.md) | 2070 B | For local K only. Do not replicate local management rules into K |
 | 4 | <a id="r-index"></a>r-index | R index original | Template | [R index](layers/references/INDEX.md) | 3037 B | Use after selecting R. No reference business content included |

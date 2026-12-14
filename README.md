@@ -10,7 +10,7 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.2.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.3.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -32,7 +32,7 @@ https://github.com/rainydesignstudio/fieldcase/releases
 
 复用可用的同版页面和现有窗口。支持内嵌回交时在本会话呈现。否则提供独立 HTML，由我完成后复制整卷 JSON 或保存 JSON 文件发回本会话。等实际收到并校验完整 JSON 后再开始。
 
-新建或复制接入时，按已核答卷取对应语种的 ZIP 和同批清单，用 archive_sha256 校验后解包到独立材料目录。选装或升级先按请求只读查实际工作区与材料。
+新建或复制接入时，按已核答卷取对应语种的 ZIP 和同批清单，用 archive_sha256 校验后解包到独立材料目录。其他任务按请求只读核对。排障只查必要事实，受阻任务保持停止。
 
 本条授权在临时目录获取、核对和解包材料，并打开 guide。目标写入仍等我审定方案并明确授权。
 ```
@@ -40,10 +40,10 @@ https://github.com/rainydesignstudio/fieldcase/releases
 ### 手动安装
 
 1. 从同一 [发布页](https://github.com/rainydesignstudio/fieldcase/releases) 下载 guide HTML。需要资源包时取对应语种的 ZIP 与清单，核对 `archive_sha256` 后解包到独立目录。
-2. 打开同版 guide，在 HTML 里选择任务与选项。新建或复制接入完成整份答卷，模块选装或评估升级在相应页发起只读请求。
+2. 在 Guide 里选择任务。新建或复制接入提交完整答卷。选装模块、评估升级、调整工作区设置或排查索引保护，先提交只读请求。
 3. 将整份 JSON 贴回负责本区的原会话，或保存 JSON 文件后发给原会话。
 
-收到有效 JSON 后，Agent 核对现场。新建或复制接入拟章程方案，选装和升级有待选项时在 HTML 续页作答。用户审定方案并明确授权后才实施。选择本地 Git 时需具备实际 Git 能力。
+Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区设置只改讲解方式和点验布局；排障由有权的根维护者办理。方案经你审定并明确授权后才实施。用 Git 时需本机支持，快速预设缺署名可从结果页补填并重交。
 
 ## 资源包 <a name="packs"></a>
 
@@ -54,8 +54,8 @@ https://github.com/rainydesignstudio/fieldcase/releases
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.2.0-zh-CN.zip` | `fieldcase-0.1.2.0-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.2.0-en-US.zip` | `fieldcase-0.1.2.0-en-US-manifest.json` |
+| 简体中文 | `fieldcase-0.1.3.0-zh-CN.zip` | `fieldcase-0.1.3.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.3.0-en-US.zip` | `fieldcase-0.1.3.0-en-US-manifest.json` |
 
 </details>
 
@@ -72,6 +72,8 @@ https://github.com/rainydesignstudio/fieldcase/releases
 ## 源码与实测
 
 产品源码在 [中文母版](product/zh-CN/) 和 [英文母版](product/en-US/)。guide 的构建与答卷核对参阅 [guide 的说明](guide/README.md)。
+
+0.1.3.0 在 Codex 内嵌 Guide 中实测了极简新建、设置与排障续页，以及专业预设补充 Git 署名前后的提交。原会话收到 5 份完整答卷，均通过同版校验。设置和排障使用隔离实例，交卷本身不改配置。
 
 0.1.2.0 的隔离实测覆盖双语新建与选装、三轮实际会话联络、区 DESIGN 重读与视觉审查，以及从 0.1.1.1 升级和定向恢复。
 

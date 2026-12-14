@@ -50,14 +50,81 @@ function inspectionReview(config, page, title, summary) {
   config.steps.splice(config.steps.indexOf(page), 1);
 }
 
+function exactKeys(value, keys) {
+  return object(value) && Object.keys(value).length === keys.length
+    && keys.every(key => Object.hasOwn(value, key));
+}
+
+function preferenceChoices(current, template) {
+  requireThat(exactKeys(current, ["helpStyle", "reviewLayout"]), "Unexpected preference fields");
+  return template.fields.filter(field => Object.hasOwn(current, field.id)).map(({ id, label: title, options }) => {
+    const original = options.find(option => option.value === current[id]);
+    requireThat(original || current[id] === null, "Invalid stored value for " + id);
+    const shown = original?.label ?? label("缺失或无效", "Missing or invalid");
+    const keep = label("保留 · " + shown["zh-CN"], "Keep · " + shown["en-US"]);
+    return {
+      id, label: title, type: "choice", presentation: "setting", required: true,
+      default: "keep", options: [{ value: "keep", label: keep }, ...options],
+    };
+  });
+}
+
+function protectionChoices(current, workspace) {
+  const { stage, enforce, restorePrompt, code } = current;
+  const blocked = stage === "blocked";
+  const keys = ["stage", "enforce", "restorePrompt"];
+  if (blocked) keys.push("code");
+  requireThat(exactKeys(current, keys) && typeof enforce === "boolean"
+    && ["ask", "never-ask"].includes(restorePrompt) && ["blocked", "verified", "reminder"].includes(stage),
+    "Invalid protection facts");
+  requireThat(!blocked || (enforce && ["INDEX_ENTRY_MISMATCH", "INDEX_BYTES_MISMATCH"].includes(code)),
+    "Cannot propose suspension for this source or protection state");
+  requireThat(stage !== "verified" || !enforce, "Cannot restore active enforcement");
+
+  const fields = [];
+  if (stage !== "reminder") {
+    const action = blocked
+      ? { value: "suspend", label: label("临时解除", "Suspend temporarily") }
+      : { value: "restore", label: label("恢复强制检查", "Restore enforcement") };
+    fields.push({
+      id: "guardAction", type: "choice", presentation: "setting", required: true,
+      label: label("强制检查", "Enforcement"), default: "keep",
+      options: [{ value: "keep", label: label("保持不变", "Keep current") }, action],
+    });
+  }
+  fields.push({
+    id: "restorePrompt", type: "choice", presentation: "setting", required: true,
+    label: label("修复后提醒", "After repair"), default: restorePrompt,
+    options: [
+      { value: "ask", label: label("提醒恢复", "Suggest restoring") },
+      { value: "never-ask", label: label("不再提醒", "Do not remind me") },
+    ],
+  });
+  const state = enforce ? label("强制检查已开启", "Enforcement on") : label("强制检查已解除", "Enforcement off");
+  const cause = code === "INDEX_BYTES_MISMATCH"
+    ? label("文件大小与索引登记不符。", "The file size differs from the index.")
+    : label("索引条目与实际对象不符。", "The index entry differs from the actual item.");
+  const note = blocked
+    ? label("临时解除影响整个工作区。仍做轻量检查，不会自动恢复。",
+      "Suspension affects the whole workspace. Light checks continue. Restoration is not automatic.")
+    : label("提醒偏好不改变强制检查状态。", "Reminders do not change enforcement.");
+  return {
+    fields,
+    note: Object.fromEntries(locales.map(locale => [
+      locale, workspace + " · " + state[locale] + "\n" + (blocked ? cause[locale] + " " : "") + note[locale],
+    ])),
+  };
+}
+
 function siteOptions(config, site) {
-  requireThat(object(site) && site.schemaVersion === 1 && ["modules", "upgrade"].includes(site.workflow),
+  requireThat(object(site) && site.schemaVersion === 1 && ["modules", "upgrade", "settings", "repair"].includes(site.workflow),
     "Choose a recognised Fieldcase site sheet");
   requireThat(typeof site.workspace === "string" && site.workspace.trim() && locales.includes(site.language)
     && source(site.core) && typeof site.fingerprint === "string" && /^[a-f0-9]{64}$/.test(site.fingerprint),
     "The site needs a workspace, language, fixed core and current file fingerprint");
 
   const modulePicker = config.steps.find(step => step.id === "module-choices").fields[0];
+  const preferences = config.steps.find(step => step.id === "preferences-details");
   const choose = config.steps.find(step => step.id === "choose-work").fields[0];
   choose.options = choose.options.filter(option => option.value === site.workflow);
   const activeIds = new Set(["welcome", "choose-work", site.workflow, "review"]);
@@ -65,6 +132,19 @@ function siteOptions(config, site) {
   const page = config.steps.find(step => step.id === site.workflow);
   delete page.requestLabel;
   const workspace = { label: label("工作区", "Workspace"), text: site.workspace + " · " + site.core.version };
+  if (site.workflow === "settings" || site.workflow === "repair") {
+    requireThat(site.core.version === config.release && object(site.current), "Check the matching site");
+    requireThat(exactKeys(site, ["schemaVersion", "workflow", "workspace", "language", "core", "fingerprint", "current"])
+      && exactKeys(site.core, ["version", "batch", "sha256"]), "Unexpected site data");
+    if (site.workflow === "settings") {
+      page.fields = preferenceChoices(site.current, preferences);
+      page.note = label(workspace.text + "\n只修改选中的偏好，其他设置保持不变。",
+        workspace.text + "\nOnly the preferences you change will be updated.");
+    } else {
+      Object.assign(page, protectionChoices(site.current, workspace.text));
+    }
+    return;
+  }
   if (site.workflow === "modules") {
     requireThat(Array.isArray(site.modules) && site.modules.length === config.modules.length,
       "Account for each bundled module");
@@ -207,6 +287,23 @@ export function receive(text, site = null) {
     workspaceLanguage: workflow === "init" ? answers.interfaceLanguage : site?.language ?? null,
   };
   if (workflow === "init") Object.assign(result, mapInit(config, flow, answers));
+  if (site?.workflow === "settings" || site?.workflow === "repair") {
+    const changes = [];
+    const add = (key, before, after) => {
+      if (after !== "keep" && after !== before) changes.push({ key, before, after });
+    };
+    const now = site.current;
+    if (site.workflow === "settings") {
+      add("help.style", now.helpStyle, answers.helpStyle);
+      add("review.layout", now.reviewLayout, answers.reviewLayout);
+    } else {
+      if (answers.guardAction === "suspend") add("index_guard.enforce", true, false);
+      if (answers.guardAction === "restore") add("index_guard.enforce", false, true);
+      add("index_guard.restore_prompt", now.restorePrompt, answers.restorePrompt);
+    }
+    result.changes = changes;
+    if (!changes.length) result.phase = "unchanged";
+  }
   if (site?.workflow === "modules") {
     result.modules = site.modules.filter(module => answers.selectedModules?.includes(module.id));
   }

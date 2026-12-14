@@ -139,6 +139,8 @@ At the end of §1.4 Taking over and rereading, add:
 Keep the shared limits in §2.4 and append this text before §2.5:
 
 ```markdown
+- For cross-workspace upgrades, check each party’s current authority under root §6. A designated lead, if any, verifies adoption and replies without modifying others’ records. If delivery is uncertain, check receipt before any authorized resend.
+
 #### 2.4.1 Discussion: Contact
 
 - Once the user names an existing target, send only this introduction or non-execution reply. If a draft exists, use its scope. Otherwise introduce the bound workspace, agent identity, and purpose, and request acknowledgment and needed information.
@@ -263,7 +265,7 @@ After completing and verifying files and supporting changes, record actual sourc
 ```json
 {
   "knowledge-acquisition": {"source_version": "0.1.0.0"},
-  "cross-workspace": {"source_version": "0.1.2.0"},
+  "cross-workspace": {"source_version": "0.1.3.0"},
   "unattended": {"source_version": "0.1.0.0"}
 }
 ```

@@ -1,6 +1,6 @@
 ---
 id: design-spec
-updated: "2026-12-12"
+updated: "2026-12-13"
 recheck: Changes to design scope, distillation and use, placement or parameter authority, verification, or ownership
 ---
 
@@ -62,6 +62,8 @@ Use the workspace's approved files and entries. Approve any new location or move
 > <a id="visual-review-default"></a> Local design work with visual deliverables defaults to reviewing each rule against actual output under D:design-spec#visual-review. This is the highest-priority local design delivery gate.
 
 - `Execution: Visual review - Off` or an explicit request to remove the clause directs the authorized local maintainer to remove it and return to per-task decisions. Keep any explicit choice for the current task. These direct commands authorize only the corresponding single-clause change and necessary index updates.
+- Without a default or an explicit decision for this task, the user may decline at kickoff. Removing the default keeps explicit task decisions. If only the default applied and review has not started, ask for this task. If underway, clarify the remaining work.
 - Once enabled, review each rule against the actual final rendered, running, or exported output before delivery. Exercise interactions and motion. Record each result and its evidence. Explain inapplicable rules, mark unobserved cases as unverified, and retest failures after correction. All applicable rules must pass before user review, even when preflight is skipped. Use an existing local evidence location and record user acceptance separately.
+- There is no one-time bypass after activation. If asked to skip review and deliver, explain the conflict and impact and pause the affected delivery. Stop when told. Distinguish not enabled, paused by conflict, unverified, failed, passed on actual output and user acceptance. Accepting a defect does not erase failure or waive independent checks.
 
 Authority: D:design-spec. The D index records the file and actual bytes. Review triggers are in the metadata.

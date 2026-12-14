@@ -2,6 +2,15 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.3.0
+
+- Adjust help style and review layout in existing workspaces. Use restricted troubleshooting for index protection.
+- Add a local Git identity from the result page without changing your Professional or All compatible modules preset.
+- Clarify when upgrade rules take effect and how to handle conflicting visual review instructions.
+- Update the narrow-screen cover in both project READMEs. The desktop banner stays the same.
+
+[Release notes](https://github.com/rainydesignstudio/fieldcase/releases/tag/0.1.3.0)
+
 ## 0.1.2.0
 
 - The cross-workspace module adds `Discussion: Contract` and `Execution: Coordinate`. Turn agreed decisions into a task package and let one lead session consolidate and close authorized communication.

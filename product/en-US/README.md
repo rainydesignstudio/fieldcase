@@ -4,13 +4,13 @@ fieldcase is a starting point for setting up, copying into, and taking over a wo
 
 ## 1. Where to start
 
-Unpack the pack into a separate materials directory. Start setup, copy adoption, module installation, and upgrade review in the matching guide HTML. Use an embedded page when the host can present it and return the full answer natively. Otherwise complete the standalone page and paste or attach the full JSON in the originating session.
+Unpack the pack into a separate materials directory. Use the matching Guide HTML for setup, copy adoption, modules, upgrade review, workspace settings and restricted troubleshooting. Use an embedded page when the host can present it and return the full answer natively. Otherwise complete the standalone page and paste or attach the full JSON in the originating session.
 
-Choose the language and task in the HTML. Setup submits the complete answer. Modules and upgrades submit their corresponding read-only request. The agent starts planning or inspecting only after the current session receives and verifies the JSON. Verify the materials root and actual target separately. A confirmed session directory or a target yet to be created can be used. Include a small task in the charter plan for setup.
+Choose the language and task in the HTML. Setup submits the complete answer. Other workflows start with a read-only request. Submit any choices on a matching continuation. If trusted troubleshooting is unavailable, preserve current values under root §3.3. The agent starts planning or inspecting only after the current session receives and verifies the JSON. Verify the materials root and actual target separately. A confirmed session directory or a target yet to be created can be used. Include a small task in the charter plan for setup.
 
 Use the [root index](INDEX.md) to locate the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). Follow the [docs entry](INDEX.md#docs) to agent-guide in D. See §§1–2 of that guide for launching and receipt, and §1.3 here for resuming already approved work.
 
-This is the Fieldcase 0.1.2.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.2.0-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
+This is the Fieldcase 0.1.3.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.3.0-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
 
 Actual work requires local read and write access, and Git capability if selected. Launch and submission use the verified host integration. Implement only with explicit authorization.
 

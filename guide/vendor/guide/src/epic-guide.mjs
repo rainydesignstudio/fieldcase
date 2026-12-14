@@ -87,6 +87,11 @@ export function mountEpicGuide(container, configuration, options = {}) {
     else if (field.bottom > bounds.bottom) scroll.scrollTop += field.bottom - bounds.bottom;
   }
 
+  function canAddIdentity() {
+    const step = config.steps.find(item => item.id === "git-identity");
+    return Boolean(step?.supplementWhen && matches(step.supplementWhen, flow.values));
+  }
+
   function syncFlow() {
     const previous = flow;
     flow = evaluateFlow(config, edits);
@@ -186,7 +191,8 @@ export function mountEpicGuide(container, configuration, options = {}) {
     layout.dataset.centered = String(!hasScene);
     rail.style.visibility = result ? "hidden" : "";
     if (!collecting && !returning) drawRail(rail, result ? [] : railEntries(), locale);
-    if (result) panel.innerHTML = resultMarkup(locale, json, status, Boolean(receiver()), sent, sending, instance, Boolean(item.requestLabel), options.embedded);
+    if (result) panel.innerHTML = resultMarkup(locale, json, status, Boolean(receiver()), sent, sending, instance,
+      Boolean(item.requestLabel), options.embedded, canAddIdentity());
     else if (item.view === "welcome") panel.innerHTML = welcomeMarkup(config, item, flow.values, locale, instance);
     else if (item.view === "review") panel.innerHTML = reviewMarkup(item, flow, locale, preview);
     else panel.innerHTML = stepMarkup(item, flow, locale, instance, {
@@ -542,6 +548,9 @@ export function mountEpicGuide(container, configuration, options = {}) {
     const oldStep = step();
     const oldSignature = oldStep.fields.map(f => f.id + ":" + f.options.map(o => o.value)).join("|");
     const oldLocale = locale;
+    if (id === "preset" && value !== flow.values.get(id)) {
+      for (const key of ["gitIdentity", "gitName", "gitEmail"]) edits.delete(key);
+    }
     edits.set(id, value);
     temporaryScene = "";
     syncFlow();
@@ -686,6 +695,13 @@ export function mountEpicGuide(container, configuration, options = {}) {
       case "skip": skipIntro(); break;
       case "jump": back(action.dataset.stepId); break;
       case "back": back(); break;
+      case "git-author":
+        if (result && !sending && canAddIdentity()) {
+          if (!edits.has("gitIdentity")) edits.set("gitIdentity", "detected");
+          syncFlow();
+          move("git-identity", { back: true });
+        }
+        break;
       case "next":
       case "prepare":
         // These buttons change local state even in a host frame with HTML form submissions disabled.

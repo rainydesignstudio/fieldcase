@@ -1,7 +1,7 @@
 # fieldcase分发材料索引
 
 路径基准：本INDEX所在目录；独立T从T:distribution进入fieldcase/。共享T无该分类时，由实际已登记的D:distribution入口读取，不新建上级公共分类。
-配套基线为 0.1.0.0，源自 `fieldcase-zh-dt-04`，语言为 `zh-CN`。本批跨区协作配套的模块来源号为 0.1.2.0。确切原件取固定清单，整包批次与验证范围取同一资源根的随包 README §1 和 §5。
+配套基线为 0.1.0.0，源自 `fieldcase-zh-dt-04`，语言为 `zh-CN`。本批跨区协作配套的模块来源号为 0.1.3.0。确切原件取固定清单，整包批次与验证范围取同一资源根的随包 README §1 和 §5。
 
 本包核心12份，K／R／M及模块材料10份，共22份源文件。D规范统一放本区docs/spec，K按知识库需求采用；同号不代表与旧K／T核心或rule-*入口兼容。精确来源、语言及保存范围须核实，不能用版本号代替固定内容。
 
@@ -15,7 +15,7 @@ K／R／M是可选资料层，不写进config.modules。三模块可以在D／T�
 
 | # | 标识 | 名称 | 类别 | 入口 | 体积 | 取用方式 |
 |---|---|---|---|---|---|---|
-| 1 | <a id="adoption"></a>adoption | 层与模块采用配套 | 说明 | [配套](ADOPTION.md) | 27347 B | 可整读，核D／T核心、资料层、模块及升级边界 |
+| 1 | <a id="adoption"></a>adoption | 层与模块采用配套 | 说明 | [配套](ADOPTION.md) | 27557 B | 可整读，核D／T核心、资料层、模块及升级边界 |
 | 2 | <a id="knowledge-governance"></a>knowledge-governance | K治理原件 | 模板 | [K治理](layers/knowledge/AGENTS.md) | 4846 B | 本区自建K实际采用后生效；共享库沿原治理 |
 | 3 | <a id="knowledge-index"></a>knowledge-index | K索引原件 | 模板 | [K索引](layers/knowledge/INDEX.md) | 1788 B | 仅自建K使用，不把本区管理规范复制到K |
 | 4 | <a id="r-index"></a>r-index | R索引原件 | 模板 | [R索引](layers/references/INDEX.md) | 2532 B | 选择R后采用，不含参考业务内容 |

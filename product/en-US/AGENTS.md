@@ -1,6 +1,6 @@
 ---
 id: workspace-governance
-updated: "2026-12-12"
+updated: "2026-12-13"
 recheck: Changes to user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
 ---
 
@@ -21,6 +21,8 @@ recheck: Changes to user-designated roles, adoption, setup or migration order, s
 ### 1.2 Identify materials, active charter, and actual state first
 
 Use §2.5 for the adoption entry. During deployment verify the fixed guide, presentation and native return capability, and the receiving session. After receiving valid JSON, use §1.6 to verify the chosen route and governance direction. Read INDEX, config, and HANDOFF at the actual material or instance root. Check approval, root, target version, required configuration, and files. Verify the actual scope of placeholders, source state, and ancestor repositories.
+
+Handle restricted troubleshooting separately under §§2.5 and 3.3. Keep the original task stopped. After validating the request, check only essential facts without reading blocked content.
 
 | Situation | Action |
 |---|---|
@@ -176,9 +178,9 @@ The package is a discussion result; saving it still requires write permission. R
 
 ### 2.5 guide submission and user acceptance
 
-- Setup, copy adoption, module installation, and upgrade review use the interactive guide HTML. During deployment, check embedded presentation and native return to the current session. Use the embedded form when both are available. Otherwise complete the standalone HTML and paste or attach the full JSON in the originating session. Reuse suitable windows and matching pages.
+- Use the matching Guide for setup, copy adoption, modules, upgrade review, workspace settings and index protection troubleshooting. Embed it only when the host can also return the full answer natively. Otherwise use standalone HTML and paste or attach the full JSON in the originating session. Reuse suitable windows and pages.
 - Deployment preparation covers the fixed page, presentation capability, and originating session. The agent waits once the page is ready. The current session starts verification or planning after receiving and verifying the complete JSON. A locally saved answer or preset leaves the agent waiting. Submit changed choices in the matching guide.
-- Setup and copy JSON start site checks and a charter plan. The first module or upgrade JSON starts the relevant read-only inspection. Use an HTML continuation for actual choices. Implement after the user reviews the plan and grants explicit execution authority. Verify actual permission separately for writes, repositories, services, and sends to other sessions.
+- Setup and copy answers lead to site checks and a charter proposal. Other first submissions request read-only checks. Return choices in a complete matching continuation. Settings cover only `help.style` and `review.layout`. One-time preferences do not change config or required tables. Obtain plan approval and explicit authority before acting. Check writes, repository creation, services and messaging separately.
 - For manual review, give shared prerequisites first. In the chosen version and source-item order, give full object name and type, actual entry and location, action, pass conditions, known gaps, and agent assistance. Explain reused coverage.
 - Use `review.layout` without removing necessary information. Use tables for version tasks, current items, and reordering. State untested areas and record actual results and receipt.
 
@@ -227,7 +229,9 @@ Include config entry, key, problem, impact, and repair suggestion in exception r
 
 ### 3.3 Repair exceptions
 
-Do not normally disable enforcement. Only the root maintainer changes `enforce` within explicit user-authorized repair. Keep light checks, reports, and unresolved facts after disabling it. After repair with `restore_prompt=ask`, suggest restoring enforcement. With `never-ask`, do not repeatedly ask or restore it independently. Change it again on user request.
+Only the authorized root maintainer may act with explicit user permission. Verify identity, parseable config, a trusted matching Guide, validation material and necessary error facts. Reminders alone need no incident. If material, source, authority, config or submission cannot be verified, keep current values and report the gap. Recover trusted material or make independent repairs only with permission. Never bypass the Guide with chat questions or manual JSON edits.
+
+Keep enforcement on by default. Propose temporary suspension only for a verified, repairable `INDEX_ENTRY_MISMATCH` or `INDEX_BYTES_MISMATCH`. Resolve `SOURCE_REF_INVALID` first. `enforce` affects the whole workspace. Permission is limited by object, scope and duration. Continue light checks and report mismatches. Missing prerequisites still block work. Authorize suspension, restoration after verified repair and reminder changes separately. With `ask`, suggest restoration after repair. `never-ask` only suppresses reminders. At expiry report the actual state. Do not automatically change it, extend authority or resume blocked work.
 
 Do not scan every workspace's diffs and commits or notify them automatically after repair. When communication is needed, first ask whether to draft a reply and show it to the user. Send only with the installed communication module and explicit dispatch permission. Without a module, give text to relay. Verify actual receipts under the agreed communication plan; distinguish sent, replied, and missing replies.
 
@@ -271,8 +275,10 @@ Use D:handoff-spec#branch for the common starting commit, allowed first files, a
 - A module states purpose, core baseline, prerequisites, supporting changes, entry and checks. Reachability or replacing one Skill or spec is not activation.
 - Use a fixed release or approved fixed candidate. Under guide §5.1, retain adoption, preparation and comparison originals with their pack paths. Keep customization in active files; avoid floating main or wholesale repository history.
 - Check `governance_adoption` before comparing adopted originals, current instance, and new originals. Direction 1 preserves business content and exposed settings and aligns management differences or asks for decisions. Direction 2 proposes keeping, adopting, combining, or deferring under its approved implementation. Both verify compatibility and keep the approved adoption scope.
+- Separate current authority from the fixed target for each object. Before each read, send, write or commit, check the rules then in force and the original authorization. Matching versions, target commits, host injection and future pins grant no authority. If rules conflict, use a valid existing procedure or first obtain transitional authority specifying who may do what, within which scope and until when.
 - After approval and execution authority, list additions, edits, removals and moves. Verify a reachable Git reference or necessary snapshot for every prior state; combine them when needed. Keep the list and verify coverage before writing. Commits, stash and reset require their own authority. Recover listed paths under guide §12, preserving later independent edits and history.
 - After current files, supporting changes, and agreed checks are complete, synchronize actual config sources, the root core display, and affected D:upstream originals. Comparison-only material does not change adoption. Check and update exact originals even when switching between candidates at the same version.
+- New rules apply only to verified objects after reading back their adoption records. Upstream changes do not update consumer records. Stop all work that relies on a failed shared prerequisite. Only independently authorized, unaffected tasks may proceed. Preserve the stop rule in §1.3 and the whole-update conflict rule in §2.2.
 - These recovery rules apply to resource upgrades. Normal release and backup follow D:handoff-spec and actually applicable parent requirements.
 - See agent-guide for procedures and failures. Arbitrary customization has no automatic upgrade guarantee. Root and layer rules have one named writer; consumption and communication do not bypass approval.
 

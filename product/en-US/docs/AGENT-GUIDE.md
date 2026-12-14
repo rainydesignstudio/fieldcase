@@ -1,6 +1,6 @@
 ---
 id: agent-guide
-updated: "2026-12-12"
+updated: "2026-12-13"
 recheck: Changes to guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
@@ -12,9 +12,9 @@ Follow the docs entry in the root INDEX to the D index and open `agent-guide`. R
 
 ### 1.1 First-use entry
 
-Setup, copy migration, module installation, and upgrade review all start in the matching interactive guide HTML. At deployment, check the fixed page, host presentation and native return capability, and the originating session. Provide the page under §2.1 and wait. Opening, presets, and a local save leave the agent waiting. Start the corresponding work after the originating session receives and verifies the complete JSON.
+Start every root §2.5 workflow in the matching Guide. At deployment, check the fixed page, host presentation and native return capability, and the originating session. Provide the page under §2.1 and wait. Opening, presets, and a local save leave the agent waiting. Start the corresponding work after the originating session receives and verifies the complete JSON.
 
-After receipt, verify the session directory, materials root, source, and target separately. Check their applicable rules, INDEX, config, and HANDOFF. Interpret placeholders, parent repositories, and source state in their actual scope. Run root §1.3 protection before reading protected contents. Follow root §1.4 for triggered rereads. Use the specified fixed originals in the correct language. For active instances, use D:upstream for adopted originals and §5.2.2 for the instance homepage. Report the impact of missing files or anchors.
+Handle restricted troubleshooting separately under root §3.3 and §9.3 of this guide. For other workflows, after receipt verify the session directory, materials root, source, and target separately. Check their applicable rules, INDEX, config, and HANDOFF. Interpret placeholders, parent repositories, and source state in their actual scope. Run root §1.3 protection before reading protected contents. Follow root §1.4 for triggered rereads. Use the specified fixed originals in the correct language. For active instances, use D:upstream for adopted originals and §5.2.2 for the instance homepage. Report the impact of missing files or anchors.
 
 Complete local materials support offline work. Verify local read and write access and selected Git capabilities under root §1.5. See §§7–8 for interrupted and ordinary authorized work. Return read-only reviews within their granted scope. Use §4 for the full plan, charter, and small-task criteria, then §5 for authorized implementation.
 
@@ -33,12 +33,16 @@ Check only the presentation and submission method used for this launch. Open the
 | Complete setup or copy adoption answer | Verify the target, fixed source, and actual choices, then draft the plan under §4. |
 | “Check available modules” request JSON | Inspect installed, available, and unavailable modules and reasons in read-only mode under §10. |
 | “Check upgrade differences” request JSON | Inspect the old official source, local state, new source, and recovery basis in read-only mode under §§11–12. |
+| “Check current settings” | Read the workspace preferences and prepare a continuation under §3.3. |
+| “Check protection” | Check only the §9.3 prerequisites. Keep the original task stopped. |
 
 Once the page is ready, the agent waits and can become idle. Submit the complete JSON natively from the embedded page. From standalone HTML, paste the full answer or send the saved JSON file in the originating session. Record receipt once it arrives and passes §2.3.1. Verify plan approval and implementation authorization separately.
 
 ### 2.3 Site continuations and return
 
 After a valid module or upgrade request, verify config, indexes, fixed core and module sources, local changes, and recovery basis. When decisions remain, use a matching HTML continuation and return its answer through the available embedded or standalone mode in the originating session. With no choices, return the inspection result. Report missing sources or requirements. Keep site pages and answers with their owning workspace.
+
+Bind settings and repair pages to the workspace, document language, fixed core, workflow and fingerprint. Include only necessary verified facts. Validate the full answer against the matching configuration and original site sheet. Recheck values and fingerprint at receipt and before writing. If stale, inspect again and request a fresh submission. Propose only explicit changes, preserve other customizations and report no change without writing.
 
 #### 2.3.1 Validate the answer
 
@@ -65,9 +69,13 @@ Check project count and governance boundaries separately. Recommend `project/` f
 
 Apply explanation, review, and protection settings from the validated answer and verified config. Verify the complete D spec directory. Protect data layers according to actual adopted rules and specs. Resolve extra targets through the actual INDEX. Use root rules for config, indexing, and permission to repair.
 
+Show stored help style and review layout. Flag missing or invalid values without persisting display defaults. Keep current values unless explicitly changed. Do not repeat setup. Check differences under §2.3 and permission under root §2.5. Verify recovery evidence before writing and read back afterward.
+
 ### 3.4 Git, repositories, branches, and author identity
 
 Use the valid submission and actual authorization for local Git, branches, and author identity. Verify real repository roots, tracking, the user's chosen author, and host capability. See §§5.3 and 7.1 for Git after copy adoption.
+
+For the Professional and All compatible modules presets, verify the local Git identity after receiving the complete answer. Reuse it if suitable. Otherwise pause dependent work. Choose “Add local Git identity” on the original result page and revisit 7.3 without changing presets. Revalidate the complete matching submission in the original session and compare other choices. Obtain approval again if the plan changes. If the page is lost, re-enter from verified records. Skip this without Git. See root §4.2.
 
 ### 3.5 Consumption and modules
 
@@ -247,7 +255,9 @@ A mismatch report gives the code, such as `INDEX_BYTES_MISMATCH`, layer and ID, 
 
 Use root configuration and exception rules to check syntax, duplicate keys, types, source, instance language, protection and consumption, module sources, preferences, and unknown fields. Stop dependent work for missing or mistyped required values. Follow root rules when temporarily using `standard` or `table` for display and review. Look for approved local meanings for unknown keys, retaining and reporting those you cannot resolve. A change to `locale` requires a separate check of actual language and existing records.
 
-The root maintainer handles enforced blockers within explicit repair authorization. Actual gaps and lightweight checks still apply. `restore_prompt=never-ask` suppresses restoration reminders. After repair, keep the approved setting and restore enforcement under the user's authorization.
+Follow root §3.3. Verify the matching page, validator and fixed batch from independently trusted material. Bind only authorized identity, config, protection state and necessary error facts. Never read blocked content to compute a fingerprint. Neither the site sheet nor the answer proves authority.
+
+Separate enforcement from reminders. Explain impact, scope, duration, unresolved issues and restoration criteria before suspension. After repair, recheck members, types and bytes at the same source. Restoration needs a fresh site check and submission. For each change verify recovery evidence, specific authority and resulting values. Rerun protection after restoration and check permission before resuming the original task.
 
 ## 10. Discover and adopt modules as needed
 
@@ -276,6 +286,8 @@ After receiving a valid upgrade request, check governance direction, active D sp
 ### 11.1 Three materials
 
 Under §5.1 find the older core and module originals in D:upstream, resolve local files from the current INDEX, and obtain the approved new originals. Verify each source separately. Compare the old official source with the instance for local changes and with the new official source for upstream changes. Use both comparisons to decide treatment. Stop the affected comparison if originals are missing under §5.1.
+
+In the same inventory under root §6, identify each object’s current rules and authorization, target version and exact batch or commit, scope and activation criteria. An approved candidate can be a target without being a release.
 
 Match objects by stable ID. Preserve the name, root, paths, language, repository, preferences, and current items according to existing choices. Map legacy states from approved work, actual work started, and release evidence. Report ambiguity and hold dependent work for the user's decision. Update only current legacy markers on the approved inventory. Keep past evidence, initialization baselines, fixed tags, and history under their original record.
 
@@ -317,6 +329,8 @@ If Git already covers recovery and no physical snapshot is made, do not invent a
 After verifying originals and recovery, apply the user-approved three-way decisions. Do not overwrite adoption direction, roles, name, root, business facts, existing version, or valid customizations with new templates. Synchronize D entries and references, actual layer entries, protection, membership, B, and derived config. Keep a single writer. Move only approved current working files, not originals, old evidence, or another workspace's files.
 
 Once current files, supporting changes, recovery, and agreed checks are complete, update actual config source versions, the root INDEX core display, and exact D:upstream originals under root §6. Reread all three and the original. Verify object, version, batch, language, and scope. Switching between same-version candidates can preserve version values but still needs the correct new pointer.
+
+For an unverified commit, finish verification without repeating the write. After verified adoption, check uncertain receipt before any authorized resend. Keep adoption, confirmed receipt and batch acceptance distinct. Never infer user acceptance.
 
 Update only the adopted core or modules in scope; preserve the rest. If application or source updates are interrupted, record completed and remaining work and original sources in existing HANDOFF or the task record. Resume or recover under §7 and §12.3. Verify commits, instance version, source adoption, acceptance, release, and public publication against their own evidence.
 

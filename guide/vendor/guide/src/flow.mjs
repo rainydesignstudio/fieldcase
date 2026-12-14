@@ -49,6 +49,10 @@ export function validateConfig(config) {
     if (step.view === "welcome") assertConfig(index === 0, "Welcome belongs at the start");
     assertConfig((step.view === "review") === (index === config.steps.length - 1), "Review belongs at the end");
     validateCondition(step.when);
+    if (step.supplementWhen) {
+      assertConfig(step.when && step.fields?.length, "A supplemental step needs a condition and a field");
+      validateCondition(step.supplementWhen);
+    }
     if (step.view === "review") assertConfig(!step.when, "The review must always be available");
     for (const field of step.fields ?? []) {
       assertConfig(identifier.test(field.id ?? "") && !fields.has(field.id), "Each field needs a unique ID");
@@ -85,8 +89,11 @@ export function evaluateFlow(config, edits) {
   const active = [];
   const values = new Map();
   const available = new Map();
+  const supplements = [];
   for (const step of config.steps) {
-    if (!matches(step.when, values)) continue;
+    const supplement = step.supplementWhen && matches(step.supplementWhen, values)
+      && edits.has(step.fields[0].id);
+    if (!matches(step.when, values) && !supplement) continue;
     const fields = [];
     for (const spec of step.fields ?? []) {
       if (!matches(spec.when, values)) continue;
@@ -106,9 +113,10 @@ export function evaluateFlow(config, edits) {
       available.set(field.id, field);
       fields.push(field);
     }
-    active.push({ ...step, fields });
+    (supplement ? supplements : active).push({ ...step, fields });
   }
   for (const id of edits.keys()) if (!available.has(id)) edits.delete(id);
+  if (supplements.length) active.splice(-1, 0, ...supplements);
   return { active, values, available };
 }
 

@@ -17,7 +17,7 @@ const ui = {
     back: "Back", next: "Continue", skip: "Skip the logo introduction", journey: "Your journey", change: "Return to ",
     on: "On", off: "Off", review: "Ready to review.", make: "Prepare answers", send: "Submit to this chat",
     done: "Your answers are ready.", requestDone: "Your inspection request is ready.", request: "Read-only inspection request JSON",
-    answer: "Setup answers JSON", copy: "Copy JSON", save: "Save JSON",
+    answer: "Guide answers JSON", copy: "Copy JSON", save: "Save JSON",
     copied: "Copied the full answer.", copyError: "Copy failed. Select and copy the answer above.", saved: "JSON download requested.",
     sendPending: "Submitting to this chat…", sent: "Submission requested. Check this chat.", sendError: "Submission did not complete. Retry or copy the JSON.",
     preview: "Complete the selections before submitting.", reset: "Start over", empty: "No selections confirmed.",
@@ -313,13 +313,14 @@ export function resultFooterMarkup(locale, status, canSend, sent, pending) {
     </div>`;
 }
 
-export function resultMarkup(locale, json, status, canSend, sent, pending, instance, request = false, embedded = false) {
+export function resultMarkup(locale, json, status, canSend, sent, pending, instance, request = false, embedded = false, canAddIdentity = false) {
   const t = uiText(locale);
   const footer = `<footer data-result-footer class="guide-result-footer">${resultFooterMarkup(locale, status, canSend, sent, pending)}</footer>`;
   return `<div data-result class="guide-welcome flex min-h-0 flex-col">
     <div class="guide-wordmark shrink-0"><span>${fieldcaseBrandMarkup(instance + "-result")}</span><h1 tabindex="-1" class="text-3xl">${request ? t.requestDone : t.done}</h1></div>
     <div data-scroll class="mx-auto flex min-h-0 w-full max-w-108 flex-col gap-4 overflow-y-auto">
       <textarea aria-label="${request ? t.request : t.answer}" data-answer readonly rows="9" class="field block min-h-24 w-full resize-none rounded-2xl p-4 text-sm">${escapeText(json)}</textarea>
+      ${canAddIdentity ? `<button class="guide-action self-center${embedded ? " mt-4" : ""}" type="button" data-action="git-author">${locale === "zh-CN" ? "补充本地署名" : "Add local Git identity"}</button>` : ""}
       <div>
         <div class="${collapseClasses}" data-result-status data-open="${Boolean(status)}">
           <div class="min-h-0 overflow-hidden">
