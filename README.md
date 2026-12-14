@@ -10,7 +10,7 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.3.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.4.0</code> · <a href="LICENSE">MIT</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -40,7 +40,7 @@ https://github.com/rainydesignstudio/fieldcase/releases
 ### 手动安装
 
 1. 从同一 [发布页](https://github.com/rainydesignstudio/fieldcase/releases) 下载 guide HTML。需要资源包时取对应语种的 ZIP 与清单，核对 `archive_sha256` 后解包到独立目录。
-2. 在 Guide 里选择任务。新建或复制接入提交完整答卷。选装模块、评估升级、调整工作区设置或排查索引保护，先提交只读请求。
+2. 在 Guide 选择任务。新建或整区复制可按行业选方案，调整配置偏好后提交整卷。迁入单个项目、选装模块、评估升级、工作区设置和索引保护排障先提交只读请求。
 3. 将整份 JSON 贴回负责本区的原会话，或保存 JSON 文件后发给原会话。
 
 Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区设置只改讲解方式和点验布局；排障由有权的根维护者办理。方案经你审定并明确授权后才实施。用 Git 时需本机支持，快速预设缺署名可从结果页补填并重交。
@@ -54,8 +54,8 @@ Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区�
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.3.0-zh-CN.zip` | `fieldcase-0.1.3.0-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.3.0-en-US.zip` | `fieldcase-0.1.3.0-en-US-manifest.json` |
+| 简体中文 | `fieldcase-0.1.4.0-zh-CN.zip` | `fieldcase-0.1.4.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.4.0-en-US.zip` | `fieldcase-0.1.4.0-en-US-manifest.json` |
 
 </details>
 
@@ -65,6 +65,7 @@ Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区�
 |---|---|
 | **🌱 从零新建** | 在空目标确认章程，从一个小任务开始。 |
 | **📦 复制迁入** | 保留原工作区，到独立目标对齐目录、规则和入口。 |
+| **📂 迁入单个项目** | 保留源项目，在已有工作区分别选择 Git 归属和治理方式，逐条处理规则冲突。 |
 | **🤝 接手已有工作区** | 给新会话实例目录，从实际交接找回规则、授权和未尽事项。 |
 
 已有生效区 DESIGN 的工作区可按次审查实际视觉产物，也可将审查设为默认。需要多会话协作时，选装跨区协作模块，拟定契约，再由一个主会话汇总获授权的联络。

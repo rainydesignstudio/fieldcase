@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs, isDeepStrictEqual } from "node:util";
-import { createAnswer, evaluateFlow, isRelativePath, validateConfig } from "./vendor/guide/src/flow.mjs";
+import { projectPlan, validProjectFolder, createAnswer, evaluateFlow, isRelativePath, validateConfig } from "./vendor/guide/src/flow.mjs";
 
 const locales = ["zh-CN", "en-US"];
 const sourceFile = new URL("./config/fieldcase.json", import.meta.url);
@@ -116,8 +116,105 @@ function protectionChoices(current, workspace) {
   };
 }
 
+
+// The host supplies an approved inventory. The page never reads files or runs Git.
+function projectSteps(config, site, page) {
+  const { project: p, target, shared, files, conflicts } = site;
+  const text = s => typeof s === "string" && s.trim().length > 0 && !/[\u0000-\u001f]/.test(s);
+  const relative = value => text(value) && isRelativePath(value) && value.split("/").every(part => validProjectFolder(part));
+  const unique = items => new Set(items).size === items.length;
+  const pair = value => exactKeys(value, locales) && bilingual(value);
+  requireThat(exactKeys(site, ["schemaVersion","workflow","workspace","language","core","fingerprint","project","target","shared","files","conflicts"])
+    && exactKeys(site.core, ["version","batch","sha256"])
+    && exactKeys(p, ["name","version","branch","done","active","paused"])
+    && validProjectFolder(p.name) && text(p.version) && (p.branch === null || text(p.branch))
+    && [p.done,p.active,p.paused].every(v => Number.isSafeInteger(v) && v >= 0), "Invalid source project inventory");
+  requireThat(exactKeys(target, ["base","parentGit","occupied"]) && relative(target.base)
+    && typeof target.parentGit === "boolean" && Array.isArray(target.occupied) && target.occupied.every(text)
+    && Array.isArray(shared) && unique(shared) && shared.every(k => ["K","R","M"].includes(k))
+    && Array.isArray(files) && unique(files.map(f => f?.path)) && files.every(f =>
+      exactKeys(f, ["path","note"]) && relative(f.path) && pair(f.note)), "Invalid project destination or file review");
+  const option = (value, title, detail, icon = "document") => ({value, label: title, detail, icon});
+  const pick = (id, title, name, note, options, initial, scene = "workspace") => ({
+    id: "project-" + id, title, scene, note,
+    fields: [{id, type:"choice", required:true, label:name, options, ...(initial ? {default:initial} : {})}]
+  });
+  const same = validProjectFolder(p.name, target.occupied);
+  const location = pick("location", label("项目放在哪里？","Where should the project go?"),
+    label("迁入位置","Destination"), label(
+      p.name+" · "+p.version+" → "+site.workspace+" / "+target.base+"/\n保留原项目，只复制获准的文件。"+(same?"":"原名已占用，请另选目录名。"),
+      p.name+" · "+p.version+" → "+site.workspace+" / "+target.base+"/\nKeep the source and copy approved files only. "+(same?"":"This name is taken. Choose another folder.")),
+    [...(same ? [option("same",label("沿用项目名","Keep the project name"),label(target.base+"/"+p.name+"/",target.base+"/"+p.name+"/"),"folder")] : []),
+     {...option("rename",label("指定目录名","Choose another name"),label("填写一个空闲的目录名","Enter an unused folder name"),"edit"),inputFields:["folder"]}],
+    same ? "same" : "rename");
+  location.fields.push({id:"folder",type:"text",required:true,maxLength:120,occupied:target.occupied,
+    label:label("目标目录名","Destination folder"),placeholder:label("输入目录名","Enter a name"),when:{field:"location",equals:"rename"}});
+  const repo = pick("repo",label("Git 仓库怎么处理？","Who tracks the files?"),label("Git 仓库","Git repository"),
+    label((p.branch || "无源仓库")+" · 保留源项目，单列未提交与未跟踪内容。",(p.branch || "No source repository")+" · Keep the source. Review local changes and untracked files separately."),
+    [...(p.branch ? [option("own",label("保留独立仓库","Keep the repository independent"),label("接续分支、标签与提交历史，上级不跟踪项目文件。","Keep branches, tags and history. Exclude the project from parent tracking."),"changes")] : []),
+     ...(target.parentGit ? [option("parent",label("纳入上级仓库","Track in the parent repository"),label("仅跟踪核准文件，旧仓史保留在源仓。","Track approved files only. The original history stays at the source."),"layers")] : []),
+     option("files",label("仅迁入工作文件","Copy files only"),label("目标不建仓，上级也不跟踪。","No new repository or parent tracking."),"folder")],
+    p.branch ? "own" : "files","changes");
+  const scope = pick("scope",label("谁来维护这个项目？","Who maintains the project?"),label("治理关系","Governance"),
+    label("治理与仓库分别选择，旧授权不随迁。","Choose governance separately from Git. Permissions do not transfer."),
+    [option("child",label("独立子工作区","Independent child workspace"),label("继承适用上级规则，保有自己的治理、版本和交接。","Inherit applicable parent rules. Keep local rules, version and handoff."),"folderAdd"),
+     option("parent",label("普通业务项目","Project under the parent"),label("由上级集中维护，单独保留项目规则。","The parent maintains a project section with its own rules."),"folder"),
+     option("standalone",label("独立 Fieldcase 实例","Separate Fieldcase instance"),label("另走完整接入，单独核对治理、配置和更新责任。","Requires a separate setup and ownership review."),"layers")],"child");
+  const inParent = {field:"scope",equals:"parent"}, local = {field:"scope",notEquals:"parent"};
+  const handoff = pick("handoff",label("已有交接怎么接续？","How should the handoff continue?"),label("项目交接","Project handoff"),
+    label(p.version+" · 已完成 "+p.done+" · 进行中 "+p.active+" · 暂停 "+p.paused+"。保留版本和状态。",p.version+" · "+p.done+" done · "+p.active+" active · "+p.paused+" paused. Preserve status and version."),
+    [{...option("keep",label("沿用原有交接格式","Keep the handoff format"),label("保留原历史与进度，核对路径和来源。","Keep progress and history. Verify paths and sources.")),when:local},
+     {...option("align",label("按现行交接规范重排","Adapt to the current format"),label("保留原件，逐项映射编号、状态与裁决。","Keep originals and map IDs, statuses and decisions."),"clipboard"),when:local},
+     {...option("summary",label("摘要与原件索引","Summary and source index"),label("上级交接保留摘要和原件定位。","Record a summary and original references in the parent handoff.")),when:inParent},
+     {...option("section",label("逐项并入上级交接","Map to a parent section"),label("分节保留事项编号、裁决和实际进度。","Keep IDs, decisions and progress in a project section."),"clipboard"),when:inParent}]);
+  const stages = [location,repo,scope,handoff];
+  if (shared.length) {
+    const names = {K:label("K 知识库","K Knowledge"),R:label("R 参考与证据","R References"),M:label("M 生产材料","M Materials")};
+    const notes = {K:label("复用知识条目与检索入口。","Reuse knowledge and search entry points."),R:label("引用调研原件和外部证据。","Reference research and source evidence."),M:label("使用共享模板与生产素材。","Use shared templates and assets.")};
+    const resources = pick("shared",label("要复用哪些共享资料？","Which shared resources do you need?"),label("共享资料","Shared resources"),
+      label("可多选。仅引用已核实入口，不授予维护权。","Select any verified sources. Access does not grant maintenance rights."),
+      shared.map(k => option(k,names[k],notes[k],"layers")),[],"modules");
+    Object.assign(resources.fields[0],{type:"multi",required:false,includeEmpty:true,emptyLabel:label("不新增共享引用","No new shared references")});
+    stages.push(resources);
+  }
+  // An independent step per decision. Stable site IDs survive reordering, DOM keys use indices.
+  const fileNames = new Set(files.map(f => f.path));
+  requireThat(Array.isArray(conflicts) && unique(conflicts.map(c => c?.id)) && conflicts.every(c => c?.id !== "scope"), "Repeated project conflict");
+  conflicts.forEach((rule, index) => {
+    requireThat(exactKeys(rule, ["id","file","kind","title","original","upper","adapt","strict"])
+      && typeof rule.id === "string" && /^[a-z][a-z0-9-]{0,63}$/.test(rule.id)
+      && fileNames.has(rule.file) && ["commit","resume","other"].includes(rule.kind)
+      && [rule.title,rule.original,rule.upper,rule.adapt,rule.strict].every(pair), "Invalid rule comparison");
+    const key = "decision" + (index + 1);
+    const condition = rule.kind === "commit" ? {field:"repo",notEquals:"files"} : undefined;
+    const name = rule.kind === "commit" ? label("提交权限","Commit permissions")
+      : rule.kind === "resume" ? label("任务接续","Task continuity") : label("治理冲突","Rule conflict");
+    const adapt = rule.kind === "commit" ? label("保留测试，提交前核对授权","Keep tests and check authorization")
+      : rule.kind === "resume" ? label("逐项核实后接续","Check each task before resuming") : label("按拟议条文调整","Use the proposed rule");
+    const strict = rule.kind === "commit" ? label("只生成提交建议","Suggest commits only")
+      : rule.kind === "resume" ? label("接手时先做只读汇报","Start with a read-only report") : label("从严处理","Use the stricter rule");
+    const request = rule.kind === "commit" ? label("申请保留自动提交","Request automatic commits")
+      : rule.kind === "resume" ? label("申请其他接续方式","Request another approach") : label("申请例外","Request an exception");
+    const issue = pick(key,rule.title,name,undefined,[
+      {...option("adapt",adapt,rule.adapt,"check"),recommended:true},
+      option("strict",strict,rule.strict,"clipboard"),
+      {...option("request",request,label("说明适用范围，交有权方裁定。","Specify the scope for review."),"edit"),inputFields:[key+"Note"]},
+      option("later",label("稍后裁定","Decide later"),name)
+    ]);
+    issue.fields[0].when = condition;
+    issue.fields.push({id:key+"Note",type:"text",label:label("申请条件","Requested conditions"),required:true,
+      maxLength:500,placeholder:label("说明具体条件与范围","Conditions and scope"),when:{field:key,equals:"request"}});
+    Object.assign(issue, {comparison:rule,ordinal:index+1,total:conflicts.length,projectName:p.name});
+    stages.push(issue);
+  });
+  const review = config.steps.at(-1);
+  Object.assign(review,{projectSite: site, title:label("核对迁入方案","Review the import plan"),
+    note:label("只供审阅。核对来源和恢复清单后，另行授权实施。","For review only. Verify sources and recovery, then authorize separately.")});
+  config.steps.splice(config.steps.indexOf(page),1,...stages);
+}
+
 function siteOptions(config, site) {
-  requireThat(object(site) && site.schemaVersion === 1 && ["modules", "upgrade", "settings", "repair"].includes(site.workflow),
+  requireThat(object(site) && site.schemaVersion === 1 && ["modules", "upgrade", "settings", "repair", "bringProject"].includes(site.workflow),
     "Choose a recognised Fieldcase site sheet");
   requireThat(typeof site.workspace === "string" && site.workspace.trim() && locales.includes(site.language)
     && source(site.core) && typeof site.fingerprint === "string" && /^[a-f0-9]{64}$/.test(site.fingerprint),
@@ -126,11 +223,13 @@ function siteOptions(config, site) {
   const modulePicker = config.steps.find(step => step.id === "module-choices").fields[0];
   const preferences = config.steps.find(step => step.id === "preferences-details");
   const choose = config.steps.find(step => step.id === "choose-work").fields[0];
+  delete choose.groups;
   choose.options = choose.options.filter(option => option.value === site.workflow);
   const activeIds = new Set(["welcome", "choose-work", site.workflow, "review"]);
   config.steps = config.steps.filter(step => activeIds.has(step.id));
   const page = config.steps.find(step => step.id === site.workflow);
   delete page.requestLabel;
+  if (site.workflow === "bringProject") return projectSteps(config, site, page);
   const workspace = { label: label("工作区", "Workspace"), text: site.workspace + " · " + site.core.version };
   if (site.workflow === "settings" || site.workflow === "repair") {
     requireThat(site.core.version === config.release && object(site.current), "Check the matching site");
@@ -235,7 +334,7 @@ export function prepareGuide(site = null) {
 }
 
 function mapInit(config, flow, answers) {
-  const questions = { ...config.presets[answers.preset] };
+  const questions = { ...config.presets[answers.preset], "3.1": answers.accessMode === "copy" ? 2 : 1 };
   const details = {};
   for (const [id, field] of flow.available) {
     const value = answers[id];
@@ -271,7 +370,13 @@ export function receive(text, site = null) {
   requireThat(!config.steps.at(-1).readOnly, "This inspection has no choices to submit");
   const answers = input.answers;
   requireThat(answers.interfaceLanguage === input.locale, "The interface language and answer disagree");
-  const flow = evaluateFlow(config, new Map(Object.entries(answers)));
+  const edits = new Map(Object.entries(answers));
+  if (answers.workflow === "init") {
+    requireThat(["new", "copy"].includes(answers.accessMode), "Choose a setup method");
+    edits.set("sector", "general");
+    edits.set("workflow", answers.accessMode === "copy" ? "copy" : "init");
+  }
+  const flow = evaluateFlow(config, edits);
   const confirmed = new Set(flow.active.map(step => step.id));
   const canonical = createAnswer(config, flow, confirmed, input.locale);
   requireThat(isDeepStrictEqual(canonical.answers, answers),
@@ -303,6 +408,11 @@ export function receive(text, site = null) {
     }
     result.changes = changes;
     if (!changes.length) result.phase = "unchanged";
+  }
+  if (site?.workflow === "bringProject") {
+    const plan = projectPlan(site, answers);
+    result.project = plan;
+    result.phase = plan.pending.length ? "discussion" : "plan-review";
   }
   if (site?.workflow === "modules") {
     result.modules = site.modules.filter(module => answers.selectedModules?.includes(module.id));

@@ -1,6 +1,6 @@
 ---
 id: agent-guide
-updated: "2026-12-13"
+updated: "2026-12-14"
 recheck: Changes to guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
@@ -31,6 +31,7 @@ Check only the presentation and submission method used for this launch. Open the
 | guide submission | What the originating session starts after validation |
 |---|---|
 | Complete setup or copy adoption answer | Verify the target, fixed source, and actual choices, then draft the plan under §4. |
+| Read-only request to bring in one project | Inspect source, destination, repository and governance under §7.2 and prepare the matching continuation. |
 | “Check available modules” request JSON | Inspect installed, available, and unavailable modules and reasons in read-only mode under §10. |
 | “Check upgrade differences” request JSON | Inspect the old official source, local state, new source, and recovery basis in read-only mode under §§11–12. |
 | “Check current settings” | Read the workspace preferences and prepare a continuation under §3.3. |
@@ -57,6 +58,8 @@ Use the fixed configuration that built the page for field names, option values, 
 
 ### 3.1 Language, route, and workspace
 
+Pick one task from setup and import, modules and updates, or settings and repair. For setup or a whole-workspace copy, choose a work area and a layout. Use the resulting settings with `workflow=init` and `accessMode=new/copy`. The work area is only a suggestion. Validate old answers with their original version and inventory.
+
 Use the submitted language, adoption route, and governance direction for setup and copy adoption. Verify the actual name, root, maintainer, and target version and record them in HANDOFF within the actual authority. Direction 1 implements full requirements. Direction 2 verifies the private adoption scope and local implementation. Treat old customizations and retained originals according to their actual role.
 
 ### 3.2 Layers and paths
@@ -67,15 +70,17 @@ Check project count and governance boundaries separately. Recommend `project/` f
 
 ### 3.3 Configuration preferences and protection
 
+Every setup offers help style, review layout and protection targets. Defaults are standard help, table review and enabled protection with actual default targets. Include extra targets only when selected.
+
 Apply explanation, review, and protection settings from the validated answer and verified config. Verify the complete D spec directory. Protect data layers according to actual adopted rules and specs. Resolve extra targets through the actual INDEX. Use root rules for config, indexing, and permission to repair.
 
 Show stored help style and review layout. Flag missing or invalid values without persisting display defaults. Keep current values unless explicitly changed. Do not repeat setup. Check differences under §2.3 and permission under root §2.5. Verify recovery evidence before writing and read back afterward.
 
 ### 3.4 Git, repositories, branches, and author identity
 
-Use the valid submission and actual authorization for local Git, branches, and author identity. Verify real repository roots, tracking, the user's chosen author, and host capability. See §§5.3 and 7.1 for Git after copy adoption.
+Use the valid submission and actual authorization for local Git, branches, and author identity. Verify real repository roots, tracking, the user's chosen author, and host capability. For Git, see §§5.3 and 7.1 for a whole workspace and §7.2 for a single project.
 
-For the Professional and All compatible modules presets, verify the local Git identity after receiving the complete answer. Reuse it if suitable. Otherwise pause dependent work. Choose “Add local Git identity” on the original result page and revisit 7.3 without changing presets. Revalidate the complete matching submission in the original session and compare other choices. Obtain approval again if the plan changes. If the page is lost, re-enter from verified records. Skip this without Git. See root §4.2.
+For the Professional and All compatible modules presets, verify the local Git identity after receiving the complete answer. Reuse it if suitable. Otherwise pause dependent work. Choose “Add Git identity” on the original result page and revisit 7.3 without changing presets. Revalidate the complete matching submission in the original session and compare other choices. Obtain approval again if the plan changes. If the page is lost, re-enter from verified records. Removing the identity changes only the current answer. Distinguish previous submissions in the originating session. Skip this without Git. See root §4.2.
 
 ### 3.5 Consumption and modules
 
@@ -134,7 +139,7 @@ Use §3.6 to record the maintainer appointed by the user and any available sessi
 3. Set the actual D, T, K/R/M entries, ownership, protocol, language, governance direction, protection, and consumption according to the choices. Shared layers follow approved entries and maintenance rights. Keep unadopted content as material. Register real sources, support files, and protection for each layer and module.
 4. Module rules may be written with the charter. Acquisition, communication, and automatic tasks each require authorization. Check applicable parent governance and actual `shared_layer` and `root_governance` values. Report necessary source gaps first. For a new layer with no reliable fixed baseline, use `development` and `stable_ref=null`.
 5. Under root §1.3, check D entries, bytes, and complete membership of the spec directory. Under §1.4, reread all active governance and specs in scope. Check data against its own fixed source. After verifying the adopted supporting files, synchronize config, the root INDEX, and D:upstream under root §6. Verify actual versions, entries, and originals.
-6. Stop at Ready to start with document-only authorization. If the scope includes environment setup, dependencies, copying business files, Git creation or commits, or the small task, move to In development when that work begins. Follow §7.1 for migration and actual task dependencies for a fresh setup. Adding documents after work begins uses the actual state. Report present files, completed and remaining steps, and the actual outcome across repositories.
+6. Stop at Ready to start with document-only authorization. If the scope includes environment setup, dependencies, copying business files, Git creation or commits, or the small task, move to In development when that work begins. Use §7.1 for a whole-workspace copy, §7.2 for a single project and actual task dependencies for a fresh setup. Adding documents after work begins uses the actual state. Report present files, completed and remaining steps, and the actual outcome across repositories.
 
 After interruption, resume the remaining work under §7. Restart after an explicit pause or return to discussion only when the user gives a new execution instruction.
 
@@ -209,7 +214,7 @@ After an empty workspace starts, follow §8 for a real task. See §§10–12 for
 
 Resume from the verified guide answer and approved plan. Record missing evidence or authority and stop affected work. With an approved plan and valid authorization, continue the remaining work against actual paths, repository roots, branches, and commits. Record missing files, commits, or protection evidence accurately. Once work has started, use In development. If the user pauses, cancels, or returns to discussion, report the current state and wait for an explicit instruction to resume.
 
-Repair and recheck within the original scope. Report expanded scope, permission conflicts, or missing recovery evidence and stop affected work. Without Git, recover from actual files, adopted originals or snapshots, and the path list. For an old workspace, verify actual use and permission and use §7.1 for a permitted copy. For an explicit move, verify source disposition, actual root, physical config, and recovery scope separately.
+Repair and recheck within the original scope. Report expanded scope, permission conflicts, or missing recovery evidence and stop affected work. Without Git, recover from actual files, adopted originals or snapshots, and the path list. For an old workspace, verify actual use and permission and use §7.1 for a whole-workspace copy or §7.2 for a single project. For an explicit move, verify source disposition, actual root, physical config, and recovery scope separately.
 
 ### 7.1 Copy from an existing workspace
 
@@ -222,6 +227,17 @@ The default sequence is copy into a separate target, align governance and entrie
 5. For direction 1, implement the complete governance at the target and use old governance as migration evidence. For direction 2, implement the approved autonomous arrangement and adoption record. Preserve business rules, decisions, facts, and necessary history. Update target entries, config, and HANDOFF. Verify actual root, shared rules, specs, and protection.
 6. After alignment, create Git at the target under §5.3 if selected. Preserve the source and shared repositories. Record target version separately from the business version at the source. With no Git, document actual guarantees. Under §5.4 report files, state, remaining work, setup checks, and user acceptance.
 7. For a session directory switch, separately verify authorized sessions, project ownership, primary and secondary directories, and actual `cwd`. Change only authorized existing sessions and verify takeover afterward. Record file migration and session switching separately.
+
+### 7.2 Bring one project into an existing workspace
+
+Use §7.1 for a whole workspace copied to a separate destination.
+
+1. After the originating session validates the `bringProject` request under §2, inspect only authorized sources, destination and applicable parent rules. Verify repository roots, branches, commits, tags, remotes, submodules, worktrees, local edits and untracked files. Check directory ownership, name collisions, link destinations and recovery. Preserve the source project, repository and existing destination.
+2. Prepare the minimal site sheet described in the matching Guide. Bind the actual source, project, destination, files and conflicts to the inventory fingerprint. Review folder, repository, governance, handoff and available shared resources in order. Recheck on receipt and before writing. If the inventory changes, retire the stale answer and rebuild the continuation.
+3. An independent repository needs approval for the history it carries. Verify branches, tags and commits. File approval alone cannot cover history. Parent tracking includes only approved files and leaves the old history at the source. When copying files only, create no repository. Check parent exclusions for independent and files-only projects. Do not copy the source .git directory. Pause affected operations for unresolved history, worktrees or dependencies.
+4. Choose governance separately. An independent child follows applicable parent rules and keeps local governance, version and handoff. A parent-managed project uses a section or a summary with original references. A separate instance requires its own complete setup. Verify selected shared entries and permissions under §5.2.1.
+5. List originals, destinations, differences, authority and recovery by file. Compare each project rule with the applicable parent rule. Choose adaptation, a stricter rule, an exception request or deferral. Amber progress dots mark requests and deferrals awaiting a decision. Without Git, retain the original commit rule on file and keep testing. Preserve DESIGN, business settings, versions, task IDs, states, decisions and history. Repair affected references as approved. Previous permissions do not transfer. Keep paused items paused.
+6. `discussion` is for discussion only. `plan-review` is for review only. Copy and adapt only after inventory approval and separate authorization. Under §12 verify originals, destination and handoff. Restore only affected changes and preserve later independent edits. Check authority for commits, pushes and session changes separately and report unfinished steps.
 
 ## 8. Normal takeover and a small task
 

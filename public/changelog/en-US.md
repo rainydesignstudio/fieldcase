@@ -2,6 +2,12 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.4.0
+
+- Choose a task by category. New and copied workspaces get optional suggestions by work area. Every layout offers help style, review layout and protection targets.
+- Bring a single project into an existing workspace. Choose repository tracking and governance independently, then compare local and parent rules one at a time. Amber dots mark pending decisions. Implementation needs separate approval and authorization.
+- The result bar groups download, copy, optional Git identity changes and native submission when supported. The standalone page uses installed Chinese fonts and works offline.
+
 ## 0.1.3.0
 
 - Adjust help style and review layout in existing workspaces. Use restricted troubleshooting for index protection.

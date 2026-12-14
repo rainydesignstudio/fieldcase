@@ -1,6 +1,6 @@
 ---
 id: workspace-governance
-updated: "2026-12-13"
+updated: "2026-12-14"
 recheck: Changes to user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
 ---
 
@@ -38,7 +38,7 @@ D:handoff-spec#state defines the stored values and transitions. Read the values 
 
 Draft the charter in chat. Write the authorized charter and supporting files together. Use the table above for actual work and handoff for interruptions or stage results.
 
-Use the approved plan for a new workspace. Normally copy approved material to a migration target, align its rules and entries, then initialize Git there if selected. Preserve the source and its rules as originals; do not take its .git or overwrite the target charter. Moving the source needs explicit authority. See agent-guide §5 and §7.1; report Git capability as observed.
+Use the approved plan for a new workspace. For one project, check repository and governance separately under agent-guide §7.2. Old permissions do not transfer. For a whole workspace, copy approved material to a migration target, align its rules and entries, then initialize Git there if selected. Preserve the source and its rules as originals; do not take its .git or overwrite the target charter. Moving the source needs explicit authority. See agent-guide §5 and §7.1; report Git capability as observed.
 
 One authorization can cover charter and later work. With documents alone, stop at Ready to start. Writes may be interrupted across files or repositories. Child workspaces use their own handoff. Root-only records require actual authority; verify the root governance generation from shareable evidence.
 
@@ -80,7 +80,7 @@ See D:index-spec#bindings, D:index-spec#core-guard, and D:index-spec#guard for d
 
 ### 1.6 Governance direction and shared adoption
 
-Make an explicit choice for setup or migration. Reuse confirmed choices; copying old rules or saving originals does not establish a direction. With fieldcase config, `config.governance_adoption` is the single record, and question numbers are interaction IDs. A business child project does not get another config or initialization merely from inheritance; define relationships in the approved plan.
+Make an explicit choice for setup or whole-workspace copy. Reuse confirmed choices; copying old rules or saving originals does not establish a direction. With fieldcase config, `config.governance_adoption` is the single record, and question numbers are interaction IDs. A business child project does not get another config or initialization merely from inheritance; define relationships in the approved plan.
 
 | Direction | Value | Rules and limits |
 |---|---|---|
@@ -178,7 +178,7 @@ The package is a discussion result; saving it still requires write permission. R
 
 ### 2.5 guide submission and user acceptance
 
-- Use the matching Guide for setup, copy adoption, modules, upgrade review, workspace settings and index protection troubleshooting. Embed it only when the host can also return the full answer natively. Otherwise use standalone HTML and paste or attach the full JSON in the originating session. Reuse suitable windows and pages.
+- Use the matching Guide for setup, whole-workspace copy, single-project import, modules, upgrade review, workspace settings and index protection troubleshooting. Embed it only when the host can also return the full answer natively. Otherwise use standalone HTML and paste or attach the full JSON in the originating session. Reuse suitable windows and pages.
 - Deployment preparation covers the fixed page, presentation capability, and originating session. The agent waits once the page is ready. The current session starts verification or planning after receiving and verifying the complete JSON. A locally saved answer or preset leaves the agent waiting. Submit changed choices in the matching guide.
 - Setup and copy answers lead to site checks and a charter proposal. Other first submissions request read-only checks. Return choices in a complete matching continuation. Settings cover only `help.style` and `review.layout`. One-time preferences do not change config or required tables. Obtain plan approval and explicit authority before acting. Check writes, repository creation, services and messaging separately.
 - For manual review, give shared prerequisites first. In the chosen version and source-item order, give full object name and type, actual entry and location, action, pass conditions, known gaps, and agent assistance. Explain reused coverage.

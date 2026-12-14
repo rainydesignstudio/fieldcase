@@ -16,11 +16,6 @@
       "name": "Sen Local",
       "file": "assets/sen.ttf",
       "includeInFragment": true
-    },
-    {
-      "name": "Noto Sans SC Local",
-      "file": "assets/noto-sans-sc.ttf",
-      "includeInFragment": false
     }
   ],
   "notices": [

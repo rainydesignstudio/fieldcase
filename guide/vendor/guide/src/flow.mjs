@@ -85,6 +85,17 @@ function usable(field, value) {
   return allowed.has(value) ? value : undefined;
 }
 
+function recommend(field, sector) {
+  if (!sector || sector.value === "general") return;
+  const engineering = sector.value === "engineering";
+  const value = engineering ? "full" : "recommended";
+  const label = engineering
+    ? { "zh-CN": "软件工程 · 全部兼容模块", "en-US": "Engineering · All modules" }
+    : { "zh-CN": sector.label["zh-CN"] + "方案", "en-US": sector.label["en-US"] + " setup" };
+  const choice = {value, label, recommended: true, icon: "layers", scene: "recipe", detail: sector.plan};
+  field.options = [choice, ...field.options.filter(option => option.value !== value)];
+}
+
 export function evaluateFlow(config, edits) {
   const active = [];
   const values = new Map();
@@ -98,6 +109,10 @@ export function evaluateFlow(config, edits) {
     for (const spec of step.fields ?? []) {
       if (!matches(spec.when, values)) continue;
       const field = { ...spec, options: spec.options?.filter(option => matches(option.when, values)) ?? [] };
+      if (field.id === "preset") {
+        recommend(field, available.get("sector")?.options.find(o => o.value === values.get("sector")));
+      }
+      if (field.id === "handoff" && step.id === "project-handoff") field.default = field.options[0].value;
       const edited = usable(field, edits.get(field.id));
       if (edits.has(field.id)) {
         if (edited === undefined) edits.delete(field.id);
@@ -126,10 +141,39 @@ export function isRelativePath(value) {
     && !/[\u0000-\u001f]/.test(value);
 }
 
+
+export function validProjectFolder(value, occupied = []) {
+  if (typeof value !== "string" || !value.trim() || value !== value.trim()
+      || value.length > 120 || /[. ]$|[\\/:*?"<>|\u0000-\u001f\u007f]/.test(value)
+      || /^(?:\.git|con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(value)) return false;
+  const key = name => name.normalize("NFC").toLowerCase();
+  return !occupied.some(name => key(name) === key(value));
+}
+
+export function projectPlan(site, answers) {
+  const folder = answers.location === "same" ? site.project.name : answers.folder;
+  const pending = answers.scope === "standalone" ? ["scope"] : [];
+  const decisions = site.conflicts.map((rule, index) => {
+    const key = "decision" + (index + 1);
+    const choice = rule.kind === "commit" && answers.repo === "files" ? "inactive" : answers[key];
+    const unresolved = !choice || choice === "request" || choice === "later";
+    if (unresolved) pending.push(rule.id);
+    return { id: rule.id, file: rule.file, choice, pending: unresolved,
+      ...(choice === "request" ? { note: answers[key + "Note"] } : {}),
+      ...(["adapt","strict"].includes(choice) ? { proposed: rule[choice] } : {}) };
+  });
+  return {
+    destination: site.target.base + "/" + folder, repo: answers.repo, scope: answers.scope,
+    handoff: answers.handoff, shared: answers.shared ?? [], decisions, pending,
+    preserveSource: true, executionAuthorized: false
+  };
+}
+
 export function fieldError(field, value) {
   if (field.disabled) return null;
   if (field.type === "text" && typeof value === "string") {
     const text = value.trim();
+    if (text && field.occupied && !validProjectFolder(value, field.occupied)) return "folder";
     if (field.maxLength && value.length > field.maxLength) return "length";
     if (text && field.relativePath && !isRelativePath(text)) return "path";
     return field.required && !text ? "required" : null;
@@ -161,5 +205,18 @@ export function createAnswer(config, flow, confirmed, locale) {
       else if (hasValue(value) && !(field.type === "text" && !value.trim())) entries.push([field.id, field.type === "text" ? value.trim() : value]);
     }
   }
-  return { schemaVersion: 1, guideId: config.id, locale, answers: Object.fromEntries(entries) };
+  const answers = Object.fromEntries(entries);
+  // A single setup choice carries both the established workflow and question 3.1.
+  if (answers.workflow === "init" || answers.workflow === "copy") {
+    const sector = flow.available.get("sector")?.options.find(o => o.value === answers.sector);
+    delete answers.sector;
+    // Recommendations are a UI shortcut. Emit only concrete choices.
+    if (answers.preset === "recommended") {
+      Object.assign(answers, { preset: "custom", layers: "custom", resourceLayers: sector.layers,
+        directories: "default", git: "no", strategy: "shared-development", moduleSet: "core" });
+    }
+    answers.accessMode = answers.workflow === "copy" ? "copy" : "new";
+    answers.workflow = "init";
+  }
+  return { schemaVersion: 1, guideId: config.id, locale, answers };
 }

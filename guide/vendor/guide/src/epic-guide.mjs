@@ -1,5 +1,5 @@
-import { fieldError, validateConfig, localized, evaluateFlow, validStep, answerText, createAnswer, matches } from "./flow.mjs";
-import { uiText, choiceListMarkup, shellMarkup, drawRail, appendPendingSlot, welcomeMarkup, stepMarkup, reviewMarkup, resultMarkup, resultFooterMarkup, updateScene } from "./views.mjs";
+import { fieldError, validateConfig, localized, evaluateFlow, validStep, answerText, createAnswer, matches, projectPlan } from "./flow.mjs";
+import { renderProjectComparison, uiText, choiceListMarkup, shellMarkup, drawRail, appendPendingSlot, welcomeMarkup, stepMarkup, reviewMarkup, resultMarkup, resultFooterMarkup, updateScene } from "./views.mjs";
 
 let mountedCount = 0;
 
@@ -28,11 +28,14 @@ export function mountEpicGuide(container, configuration, options = {}) {
   let current = flow.active[0].id;
   let locale = options.locale ?? config.defaultLocale ?? "zh-CN";
   let intro = Boolean(flow.active[0].view === "welcome" && motion());
+  let workGroup = 0;
   let changing = false;
   let preview = false;
   let result = null;
   let json = "";
   let status = "";
+  let editingIdentity = false;
+  let lastTool = null;
   let sending = false;
   let sent = false;
   let railFlight = null;
@@ -87,6 +90,15 @@ export function mountEpicGuide(container, configuration, options = {}) {
     else if (field.bottom > bounds.bottom) scroll.scrollTop += field.bottom - bounds.bottom;
   }
 
+  function isSigning() {
+    return canAddIdentity() && !!result && Object.hasOwn(result.answers,"gitIdentity");
+  }
+  function forgetIdentity(){
+    for(const id of ["gitIdentity","gitName","gitEmail"])edits.delete(id);
+    confirmed.delete("git-identity");
+    editingIdentity=false;
+  }
+
   function canAddIdentity() {
     const step = config.steps.find(item => item.id === "git-identity");
     return Boolean(step?.supplementWhen && matches(step.supplementWhen, flow.values));
@@ -118,9 +130,16 @@ export function mountEpicGuide(container, configuration, options = {}) {
     return [localized(item.title, locale), value].filter(Boolean).join(" · ");
   }
 
+  function railEntry(item) {
+    const value = flow.values.get("decision" + item.ordinal);
+    const pending = Boolean(item.comparison && (value === "later" || value === "request"));
+    const prefix = pending ? (locale === "zh-CN" ? "待裁定 · " : "Pending · ") : "";
+    return { id:item.id, pending, label:prefix + stepLabel(item) };
+  }
+
   function railEntries() {
     const here = flow.active.findIndex(item => item.id === current);
-    return flow.active.slice(0, here).filter(item => confirmed.has(item.id)).map(item => ({ id: item.id, label: stepLabel(item) }));
+    return flow.active.slice(0, here).filter(item => confirmed.has(item.id)).map(railEntry);
   }
 
   function fitRailLabel(slot) {
@@ -185,19 +204,23 @@ export function mountEpicGuide(container, configuration, options = {}) {
   function draw(focus = false, restoreId = "", scrollTop = 0) {
     closeChoiceList();
     const item = step();
-    const hasScene = !result && updateScene(root, item, flow, temporaryScene);
+    root.dataset.page = result ? "result" : current;
+    const comparing = renderProjectComparison(root, result ? null : item, flow, locale);
+    const hasScene = comparing || (!result && updateScene(root, item, flow, temporaryScene));
     if (result) root.querySelector("[data-scene-anchor]").hidden = true;
     pane.dataset.centered = String(!hasScene);
     layout.dataset.centered = String(!hasScene);
     rail.style.visibility = result ? "hidden" : "";
     if (!collecting && !returning) drawRail(rail, result ? [] : railEntries(), locale);
+    lastTool = null;
     if (result) panel.innerHTML = resultMarkup(locale, json, status, Boolean(receiver()), sent, sending, instance,
-      Boolean(item.requestLabel), options.embedded, canAddIdentity());
+      Boolean(item.requestLabel), options.embedded, canAddIdentity(), isSigning(),
+      Boolean(item.projectSite && projectPlan(item.projectSite, result.answers).pending.length));
     else if (item.view === "welcome") panel.innerHTML = welcomeMarkup(config, item, flow.values, locale, instance);
     else if (item.view === "review") panel.innerHTML = reviewMarkup(item, flow, locale, preview);
     else panel.innerHTML = stepMarkup(item, flow, locale, instance, {
       first: flow.active[0] === item || (item.secondary && flow.active[0].view === "welcome" && flow.active[1] === item),
-      valid: validStep(item, flow.values),
+      valid: validStep(item, flow.values), group: workGroup,
       revealProtection: motion() && !panel.querySelector('[data-field="protectionTargets"]'),
     });
     const scroll = panel.querySelector("[data-scroll]");
@@ -218,6 +241,10 @@ export function mountEpicGuide(container, configuration, options = {}) {
     for (const input of textInputs()) {
       const id = input.dataset.field;
       const error = inputError(input);
+      if (flow.available.get(id)?.occupied) {
+        const warning = panel.querySelector("[data-name-warning]");
+        if (warning) warning.hidden = error !== "folder";
+      }
       if (error) invalidFields.add(id);
       if (error === "required") emptyField = true;
       if (error && (error !== "required" || rejectedEmptyFields.has(id))) input.setAttribute("aria-invalid", "true");
@@ -421,7 +448,7 @@ export function mountEpicGuide(container, configuration, options = {}) {
 
   function startCollect(anchor) {
     if (!anchor || !motion()) return;
-    const entry = { id: current, label: stepLabel(step()) };
+    const entry = railEntry(step());
     const point = collectPoint(entry);
     if (!point.width || !point.height) return;
     const slot = appendPendingSlot(rail, entry, locale);
@@ -520,7 +547,9 @@ export function mountEpicGuide(container, configuration, options = {}) {
     panel.dataset.leaving = "true";
     const nextJson = answer ? JSON.stringify(answer, null, 2) + "\n" : "";
     if (answer) {
-      status = "";
+      const added = editingIdentity && canAddIdentity() && answer.answers.gitIdentity;
+      status = added ? (locale === "zh-CN" ? "已附署名选择，可随时取消。" : "Identity included. You can remove it.") : "";
+      editingIdentity = false;
       sent = false;
     }
     const finish = () => {
@@ -545,9 +574,27 @@ export function mountEpicGuide(container, configuration, options = {}) {
 
   function setField(id, value, target) {
     finishReturn();
+    if (config.site?.workflow === "bringProject" && value !== flow.values.get(id)) {
+      for (const [index, rule] of config.site.conflicts.entries()) {
+        if (id === "scope" || (id === "repo" && rule.kind === "commit")) {
+          const key = "decision" + (index + 1);
+          edits.delete(key);
+          edits.delete(key + "Note");
+          confirmed.delete("project-" + key);
+        }
+      }
+      if (id === "scope") edits.delete("handoff");
+    }
     const oldStep = step();
     const oldSignature = oldStep.fields.map(f => f.id + ":" + f.options.map(o => o.value)).join("|");
     const oldLocale = locale;
+    if (id === "workflow" && value !== flow.values.get(id)) {
+      for (const key of edits.keys()) if (key !== "interfaceLanguage") edits.delete(key);
+    }
+    if (id === "sector" && value !== flow.values.get(id)) {
+      edits.delete("preset");
+      for (const key of ["gitIdentity", "gitName", "gitEmail"]) edits.delete(key);
+    }
     if (id === "preset" && value !== flow.values.get(id)) {
       for (const key of ["gitIdentity", "gitName", "gitEmail"]) edits.delete(key);
     }
@@ -586,6 +633,15 @@ export function mountEpicGuide(container, configuration, options = {}) {
 
   function back(id) {
     if (result) return move(current, { back: true });
+    if (current === "git-identity" && editingIdentity && !id && canAddIdentity()) {
+      forgetIdentity();
+      syncFlow();
+      return move("review", { back: true, answer: createAnswer(config, flow, confirmed, locale) });
+    }
+    if (id && editingIdentity && id !== "git-identity") {
+      forgetIdentity();
+      syncFlow();
+    }
     if (preview && !id) {
       const from = flow.active.find(item => item.secondary);
       if (from) move(from.id, { back: true });
@@ -628,7 +684,28 @@ export function mountEpicGuide(container, configuration, options = {}) {
 
   function syncResultFooter() {
     const footer = panel.querySelector("[data-result-footer]");
-    if (footer) footer.innerHTML = resultFooterMarkup(locale, status, Boolean(receiver()), sent, sending);
+    lastTool = null;
+    if (footer) footer.innerHTML = resultFooterMarkup(locale, status, Boolean(receiver()), sent, sending, canAddIdentity(), isSigning());
+  }
+
+  function removeSignature() {
+    forgetIdentity();
+    syncFlow();
+    result = createAnswer(config, flow, confirmed, locale);
+    json = JSON.stringify(result, null, 2) + "\n";
+    sent = false;
+    const box = panel.querySelector("[data-answer]");
+    box.value = json;
+    box.scrollTop = box.scrollHeight;
+    if (motion()) box.animate([{opacity: .7, transform: "scale(.99)"}, {opacity: 1, transform: "none"}], {duration: 320});
+    const toggle = panel.querySelector('[data-action="git-author"]');
+    const label = locale === "zh-CN" ? "补充本地署名" : "Add Git identity";
+    toggle.setAttribute("aria-checked", "false");
+    toggle.setAttribute("aria-label", label);
+    toggle.querySelector(".fc-caption>span").textContent = label;
+    const submit = panel.querySelector('[data-action="send"]');
+    if (submit?.disabled) syncResultFooter();
+    report(locale === "zh-CN" ? "已从这份答卷移除署名，其他选择保留。" : "Identity removed. Other choices are unchanged.");
   }
 
   function report(text) {
@@ -693,10 +770,50 @@ export function mountEpicGuide(container, configuration, options = {}) {
     if (!action || action.disabled || changing) return;
     switch (action.dataset.action) {
       case "skip": skipIntro(); break;
+      case "file-tab": {
+        const bar = action.parentElement;
+        bar.style.setProperty("--group",action.dataset.tab);
+        for (const button of bar.children) button.setAttribute("aria-pressed",String(button === action));
+        for (const tab of panel.querySelectorAll("[data-file-panel]")) {
+          tab.hidden = tab.dataset.filePanel !== action.dataset.tab;
+          if (!tab.hidden && motion()) tab.animate([{opacity:0,translate:"0 5px"},{opacity:1,translate:"none"}],{duration:250});
+        }
+        panel.querySelector("[data-scroll]").scrollTop = 0;
+        break;
+      }
+      case "defer": {
+        const key = "decision" + step().ordinal;
+        setField(key,flow.values.get(key) === "later" ? undefined : "later",action);
+        break;
+      }
+      case "category": {
+        const group = Number(action.dataset.cat);
+        if (group === workGroup || !flow.available.get("workflow")?.groups?.[group]) break;
+        finishCollect();
+        workGroup = group;
+        edits.delete("workflow");
+        syncFlow();
+        const bar = action.parentElement;
+        bar.style.setProperty("--group", String(group));
+        for (const item of bar.children) item.setAttribute("aria-pressed", String(item === action));
+        const template = document.createElement("template");
+        template.innerHTML = stepMarkup(step(), flow, locale, instance, { group, first: false, valid: false });
+        const list = template.content.querySelector(".fieldcase-fields");
+        panel.querySelector(".fieldcase-fields").replaceWith(list);
+        panel.querySelector("[data-scroll]").scrollTop = 0;
+        temporaryScene = "";
+        updateScene(root, step(), flow, ["workspace", "modules", "settings"][group]);
+        if (motion()) list.animate([{opacity: .1, transform: "translateX(9px)"}, {opacity: 1, transform: "none"}],
+          {duration: 270, easing: "cubic-bezier(.22,1,.36,1)"});
+        syncNextButton();
+        break;
+      }
       case "jump": back(action.dataset.stepId); break;
       case "back": back(); break;
       case "git-author":
         if (result && !sending && canAddIdentity()) {
+          if (isSigning()) { removeSignature(); break; }
+          editingIdentity = true;
           if (!edits.has("gitIdentity")) edits.set("gitIdentity", "detected");
           syncFlow();
           move("git-identity", { back: true });
@@ -789,7 +906,45 @@ export function mountEpicGuide(container, configuration, options = {}) {
     }
   }, listen);
 
+  function toolFocus(tool){
+    if(lastTool===tool)return;
+    if(lastTool)lastTool.removeAttribute("data-hot");
+    lastTool=tool||null;
+    if(!tool)return;
+    const label=tool.querySelector(".fc-caption>span");
+    tool.style.setProperty("--target",Math.ceil(label.offsetWidth+1)+"px");
+    tool.setAttribute("data-hot","true");
+  }
+  let clearTimer=0;
+  function cool(){
+    window.clearTimeout(clearTimer);
+    clearTimer=delay(()=>toolFocus(null),90);
+  }
+  panel.addEventListener("pointermove",event=>{
+    if(event.pointerType==="touch" || !result)return;
+    const tool=event.target.closest(".fc-tool");
+    if(tool){
+      window.clearTimeout(clearTimer);toolFocus(tool);
+    }else if(lastTool)cool();
+  },listen);
+  panel.addEventListener("pointerleave",cool,listen);
+  panel.addEventListener("focusin",event=>{
+    const target=event.target.closest(".fc-tool");
+    if(target && target.matches(":focus-visible")){
+      window.clearTimeout(clearTimer);toolFocus(target);
+    }
+  },listen);
+  panel.addEventListener("focusout",event=>{
+    if(event.target.closest(".fc-tool"))cool();
+  },listen);
+  panel.addEventListener("pointerdown",event=>{
+    if(event.pointerType==="touch" && event.target.closest(".fc-tool")){
+      window.clearTimeout(clearTimer); toolFocus(event.target.closest(".fc-tool"));
+    }
+  },listen);
+
   function previewScene(event, active) {
+    if (step().comparison) return;
     const group = event.target.closest("[data-scene-option]");
     if (!group || group.contains(event.relatedTarget) || changing || result) return;
     temporaryScene = active ? group.dataset.sceneOption : "";

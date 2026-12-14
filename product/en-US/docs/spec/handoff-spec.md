@@ -1,6 +1,6 @@
 ---
 id: handoff-spec
-updated: "2026-11-25"
+updated: "2026-12-14"
 recheck: Changes to adoption direction, setup or migration states, status labels, shared access, handoff structure, item IDs, version classification, dependencies, size notices, placement, or history
 ---
 
@@ -244,7 +244,7 @@ Repository creation and first commits are In development. For an approved local 
 
 Repository operations and committing require authorization, not just permission to write documents. Do not use the new-repository starting procedure for an existing HEAD, source or ancestor repository, external shared repository, or in-place upgrade. On interruption, keep actual commits and tags and complete only remaining steps. Stop the affected Git work for a decision if applicable parent rules conflict or an authorized party requests confirmation. Reuse existing authorization and do not exempt main protection.
 
-Record versions and fixed references from their actual repository and content source. Keep external shared repositories and versions intact. T has no separate repository. For migration, copy approved business content, align governance and entries, then create the target repository locally as applicable. A prepared charter is not a completed migration and does not authorize creating an empty base repository early. Keep old history as an authorized source, separate from target version. A T worktree belongs to the original repository; without common history, do not fast-forward.
+Record versions and fixed references from their actual repository and content source. Keep external shared repositories and versions intact. T has no separate repository. For a single project, verify repository and governance independently and preserve originals and history under D:agent-guide §7.2. For a whole workspace, copy approved business content, align governance and entries, then create the target repository locally as applicable. A prepared charter is not a completed migration and does not authorize creating an empty base repository early. Keep old history as an authorized source, separate from target version. A T worktree belongs to the original repository; without common history, do not fast-forward.
 
 Same-version development can contain multiple commits without repeatedly incrementing, advancing main, or notifying every workspace. Keep consumed commits reachable and fixed tags unchanged. A fixed consumption baseline needs a complete, approved source and actual reference; a first commit does not create `stable_ref`. A branch name is not a substitute for a commit reference.
 

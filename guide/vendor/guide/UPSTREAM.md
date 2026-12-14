@@ -11,4 +11,4 @@ For Fieldcase checklists, the local flow supports condition alternatives, explic
 
 Quick Git presets can revisit the identity step from the result without changing presets. Workspace settings and restricted troubleshooting use the existing site continuation mechanism.
 
-The included notices cover Rainy Design, Tailwind Labs and the fonts.
+Fieldcase uses Sen for Latin text and installed system fonts for Chinese in both builds. The upstream full Noto Sans SC binary is omitted. No remote font requests are needed. Original attribution and license notices are retained.

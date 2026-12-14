@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fieldcase",
-  "release": "0.1.3.0",
+  "release": "0.1.4.0",
   "title": {
     "zh-CN": "Fieldcase · 行匣",
     "en-US": "Fieldcase · 行匣"
@@ -16,7 +16,7 @@
       "2": 1,
       "4": 2,
       "5": 1,
-      "6": 1,
+      "6": 2,
       "7": 2,
       "8": 1,
       "9": 1
@@ -25,7 +25,7 @@
       "2": 2,
       "4": 1,
       "5": 1,
-      "6": 1,
+      "6": 2,
       "7": 1,
       "8": 1,
       "9": 1,
@@ -35,14 +35,15 @@
       "2": 3,
       "4": 1,
       "5": 1,
-      "6": 1,
+      "6": 2,
       "7": 1,
       "8": 1,
       "9": 2,
       "7.2": 1
     },
     "custom": {
-      "2": 1
+      "2": 1,
+      "6": 2
     }
   },
   "modules": [
@@ -143,14 +144,41 @@
             {
               "value": "init",
               "label": {
-                "zh-CN": "建立工作区",
-                "en-US": "Set up a workspace"
+                "zh-CN": "从空目录新建工作区",
+                "en-US": "Create an empty workspace"
               },
               "detail": {
-                "zh-CN": "从空目录开始，或把批准的旧资料复制进独立目标。",
-                "en-US": "Start in an empty folder or copy approved files into a separate workspace."
+                "zh-CN": "按用途选择方案，在空目录里建立规则与交接。",
+                "en-US": "Choose a setup for an empty folder."
               },
+              "icon": "folderAdd",
               "scene": "workspace"
+            },
+            {
+              "value": "copy",
+              "label": {
+                "zh-CN": "复制已有工作区",
+                "en-US": "Copy an existing workspace"
+              },
+              "detail": {
+                "zh-CN": "把获准的内容复制到独立新目标，保留源工作区。",
+                "en-US": "Copy approved files to a separate destination. Keep the original workspace."
+              },
+              "icon": "copy",
+              "scene": "workspace"
+            },
+            {
+              "value": "bringProject",
+              "label": {
+                "zh-CN": "迁入单个项目",
+                "en-US": "Bring in one project"
+              },
+              "detail": {
+                "zh-CN": "把外部项目接入已有工作区，核对仓库、规则与交接。",
+                "en-US": "Bring an external project into an existing workspace. Review its repository, rules and handoff."
+              },
+              "icon": "layers",
+              "scene": "modules"
             },
             {
               "value": "modules",
@@ -162,7 +190,8 @@
                 "zh-CN": "先看已经装了什么、还有哪些可用。",
                 "en-US": "Check what is installed and what can be added."
               },
-              "scene": "modules"
+              "scene": "modules",
+              "icon": "layers"
             },
             {
               "value": "upgrade",
@@ -174,7 +203,8 @@
                 "zh-CN": "把上游更新和本地定制放在一起看。",
                 "en-US": "Compare upstream changes with local customisations."
               },
-              "scene": "upgrade"
+              "scene": "upgrade",
+              "icon": "changes"
             },
             {
               "value": "settings",
@@ -186,7 +216,8 @@
                 "zh-CN": "更改讲解方式和点验布局，保留其他设置。",
                 "en-US": "Change help style and review layout. Keep other settings."
               },
-              "scene": "settings"
+              "scene": "settings",
+              "icon": "edit"
             },
             {
               "value": "repair",
@@ -198,7 +229,41 @@
                 "zh-CN": "核对阻断、恢复强制检查或调整恢复提醒。",
                 "en-US": "Check a block, restore enforcement or change reminders."
               },
-              "scene": "repair"
+              "scene": "repair",
+              "icon": "clipboard"
+            }
+          ],
+          "groups": [
+            {
+              "label": {
+                "zh-CN": "新建与迁入",
+                "en-US": "Set up & import"
+              },
+              "members": [
+                "init",
+                "copy",
+                "bringProject"
+              ]
+            },
+            {
+              "label": {
+                "zh-CN": "选装与升级",
+                "en-US": "Modules & updates"
+              },
+              "members": [
+                "modules",
+                "upgrade"
+              ]
+            },
+            {
+              "label": {
+                "zh-CN": "设置与排障",
+                "en-US": "Settings & repair"
+              },
+              "members": [
+                "settings",
+                "repair"
+              ]
             }
           ]
         }
@@ -206,6 +271,233 @@
       "scene": "workspace",
       "sceneFields": [
         "workflow"
+      ]
+    },
+    {
+      "id": "sector",
+      "title": {
+        "zh-CN": "你主要做哪类工作？",
+        "en-US": "What do you work on?"
+      },
+      "when": {
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
+      },
+      "scene": "workspace",
+      "fields": [
+        {
+          "id": "sector",
+          "type": "choice",
+          "label": {
+            "zh-CN": "选择一个最接近的场景",
+            "en-US": "Choose the closest match"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "engineering",
+              "icon": "code",
+              "label": {
+                "zh-CN": "软件工程",
+                "en-US": "Software engineering"
+              },
+              "detail": {
+                "zh-CN": "开发、版本管理与协作",
+                "en-US": "Code, versions and teamwork"
+              },
+              "scene": "sector-engineering",
+              "plan": {
+                "zh-CN": "使用三类资料、本地 Git 和全部兼容模块。",
+                "en-US": "Use all three resource layers, local Git and compatible modules."
+              },
+              "layers": [
+                "K",
+                "R",
+                "M"
+              ],
+              "art": {
+                "zh-CN": [
+                  "软件工程",
+                  "本地 Git",
+                  "协作模块"
+                ],
+                "en-US": [
+                  "Engineering",
+                  "Local Git",
+                  "Modules"
+                ]
+              }
+            },
+            {
+              "value": "content",
+              "icon": "edit",
+              "label": {
+                "zh-CN": "内容创作 / 运营",
+                "en-US": "Content and publishing"
+              },
+              "detail": {
+                "zh-CN": "写稿、编辑与管理素材",
+                "en-US": "Writing, editing and assets"
+              },
+              "scene": "sector-content",
+              "plan": {
+                "zh-CN": "文档、临时文件和生产材料，暂不用 Git。",
+                "en-US": "Add materials for drafts and assets. No Git."
+              },
+              "layers": [
+                "M"
+              ],
+              "art": {
+                "zh-CN": [
+                  "内容创作",
+                  "文稿",
+                  "素材库"
+                ],
+                "en-US": [
+                  "Content",
+                  "Drafts",
+                  "Assets"
+                ]
+              }
+            },
+            {
+              "value": "design",
+              "icon": "layers",
+              "label": {
+                "zh-CN": "设计 / 产品",
+                "en-US": "Design and product"
+              },
+              "detail": {
+                "zh-CN": "原型、设计稿与参考",
+                "en-US": "Prototypes and references"
+              },
+              "scene": "sector-design",
+              "plan": {
+                "zh-CN": "增加参考与生产材料，暂不用 Git。",
+                "en-US": "Add references and production materials. No Git."
+              },
+              "layers": [
+                "R",
+                "M"
+              ],
+              "art": {
+                "zh-CN": [
+                  "设计产品",
+                  "参考图",
+                  "设计稿"
+                ],
+                "en-US": [
+                  "Design",
+                  "Sources",
+                  "Designs"
+                ]
+              }
+            },
+            {
+              "value": "marketing",
+              "icon": "changes",
+              "label": {
+                "zh-CN": "市场 / 营销",
+                "en-US": "Marketing"
+              },
+              "detail": {
+                "zh-CN": "市场调研与客户反馈",
+                "en-US": "Research and customer feedback"
+              },
+              "scene": "sector-marketing",
+              "plan": {
+                "zh-CN": "增加参考与证据，暂不用 Git。",
+                "en-US": "Add sources and feedback. No Git."
+              },
+              "layers": [
+                "R"
+              ],
+              "art": {
+                "zh-CN": [
+                  "市场营销",
+                  "调研记录",
+                  "用户反馈"
+                ],
+                "en-US": [
+                  "Marketing",
+                  "Research",
+                  "Feedback"
+                ]
+              }
+            },
+            {
+              "value": "research",
+              "icon": "book",
+              "label": {
+                "zh-CN": "学习 / 研究",
+                "en-US": "Study and research"
+              },
+              "detail": {
+                "zh-CN": "文献整理与知识积累",
+                "en-US": "Literature and reusable notes"
+              },
+              "scene": "sector-research",
+              "plan": {
+                "zh-CN": "增加知识库与参考资料，暂不用 Git。",
+                "en-US": "Add knowledge and sources. No Git."
+              },
+              "layers": [
+                "K",
+                "R"
+              ],
+              "art": {
+                "zh-CN": [
+                  "学习研究",
+                  "知识库",
+                  "参考资料"
+                ],
+                "en-US": [
+                  "Research",
+                  "Knowledge",
+                  "Sources"
+                ]
+              }
+            },
+            {
+              "value": "general",
+              "icon": "folder",
+              "label": {
+                "zh-CN": "通用 / 自行决定",
+                "en-US": "General"
+              },
+              "detail": {
+                "zh-CN": "直接从四种方案中选择",
+                "en-US": "Choose from the four original plans"
+              },
+              "scene": "sector-general",
+              "plan": {
+                "zh-CN": "",
+                "en-US": ""
+              },
+              "layers": [],
+              "art": {
+                "zh-CN": [
+                  "工作区",
+                  "文档",
+                  "临时文件"
+                ],
+                "en-US": [
+                  "Workspace",
+                  "Docs",
+                  "Temp"
+                ]
+              }
+            }
+          ]
+        }
       ]
     },
     {
@@ -234,7 +526,9 @@
               "detail": {
                 "zh-CN": "根目录记录规则和交接，docs/ 放文档，temp/ 放草稿和证据。暂不用 Git，也不装模块。",
                 "en-US": "The root holds rules and handoffs, docs/ holds documents, and temp/ holds drafts and evidence. Start without Git or modules."
-              }
+              },
+              "icon": "document",
+              "scene": "workspace"
             },
             {
               "value": "professional",
@@ -245,7 +539,9 @@
               "detail": {
                 "zh-CN": "增加知识库、参考证据和生产材料的入口。用本地 Git 记录变更。",
                 "en-US": "Adds knowledge, reference and production material locations. Local Git records changes."
-              }
+              },
+              "icon": "folderAdd",
+              "scene": "workspace"
             },
             {
               "value": "full",
@@ -256,7 +552,9 @@
               "detail": {
                 "zh-CN": "在专业预设上选装知识获取、跨区协作和无人值守。Agent 先核实材料与兼容性。",
                 "en-US": "Adds knowledge acquisition, cross-workspace collaboration and unattended work to the professional layout. The agent verifies sources and compatibility."
-              }
+              },
+              "icon": "layers",
+              "scene": "modules"
             },
             {
               "value": "custom",
@@ -265,70 +563,26 @@
                 "en-US": "Choose each part"
               },
               "detail": {
-                "zh-CN": "展开资料层、目录、保护偏好、Git 和模块。",
-                "en-US": "Choose resource layers, paths, protection preferences, Git and modules."
-              }
+                "zh-CN": "自行选择资料层、目录、Git 和模块。",
+                "en-US": "Choose resource layers, paths, Git and modules."
+              },
+              "icon": "settings",
+              "scene": "settings"
             }
           ]
         }
       ],
       "when": {
-        "field": "workflow",
-        "equals": "init"
-      }
-    },
-    {
-      "id": "workspace",
-      "title": {
-        "zh-CN": "确认接入方式",
-        "en-US": "Choose how to set up"
-      },
-      "scene": "workspace",
-      "fields": [
-        {
-          "id": "accessMode",
-          "type": "choice",
-          "label": {
-            "zh-CN": "本次如何接入？",
-            "en-US": "How should this workspace start?"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
           },
-          "required": true,
-          "options": [
-            {
-              "value": "new",
-              "label": {
-                "zh-CN": "从空目录新建",
-                "en-US": "Start in an empty folder"
-              },
-              "number": 1,
-              "detail": {
-                "zh-CN": "按你选的布局准备规则和入口。",
-                "en-US": "Prepare rules and entry files in the selected layout."
-              }
-            },
-            {
-              "value": "copy",
-              "label": {
-                "zh-CN": "从已有工作区复制迁入",
-                "en-US": "Copy from an existing workspace"
-              },
-              "number": 2,
-              "detail": {
-                "zh-CN": "先复制批准的文件，再对齐治理，选 Git 时最后在目标建仓。",
-                "en-US": "Copy approved files, align governance, then initialise Git in the destination if selected."
-              }
-            }
-          ],
-          "question": "3.1"
-        }
-      ],
-      "when": {
-        "field": "workflow",
-        "equals": "init"
-      },
-      "note": {
-        "zh-CN": "Agent 会在方案里与你核对来源、目标目录和写入范围。",
-        "en-US": "Your agent confirms the source, destination and write scope in the plan."
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -377,8 +631,16 @@
         }
       ],
       "when": {
-        "field": "workflow",
-        "equals": "init"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -446,8 +708,16 @@
         }
       ],
       "when": {
-        "field": "workflow",
-        "equals": "init"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -500,8 +770,16 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init"
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       },
       "note": {
@@ -571,12 +849,20 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "layers",
             "equals": "custom"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       },
       "scene": "workspace",
@@ -627,8 +913,16 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init"
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -695,12 +989,20 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "directories",
             "equals": "expanded"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -714,12 +1016,20 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "directories",
             "equals": "expanded"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       },
       "scene": "workspace",
@@ -1048,12 +1358,20 @@
           "field": "preset",
           "equals": "custom",
           "and": {
-            "field": "workflow",
-            "equals": "init",
             "and": {
               "field": "directories",
               "equals": "expanded"
-            }
+            },
+            "any": [
+              {
+                "field": "workflow",
+                "equals": "init"
+              },
+              {
+                "field": "workflow",
+                "equals": "copy"
+              }
+            ]
           }
         }
       }
@@ -1144,60 +1462,21 @@
           "field": "preset",
           "equals": "custom",
           "and": {
-            "field": "workflow",
-            "equals": "init",
             "and": {
               "field": "directories",
               "equals": "expanded"
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "preferences",
-      "title": {
-        "zh-CN": "采用默认配置吗？",
-        "en-US": "Use default preferences?"
-      },
-      "scene": "workspace",
-      "fields": [
-        {
-          "id": "preferences",
-          "type": "choice",
-          "label": {
-            "zh-CN": "配置偏好",
-            "en-US": "Preferences"
-          },
-          "required": true,
-          "options": [
-            {
-              "value": "default",
-              "label": {
-                "zh-CN": "标准讲解、表格点验、开启保护",
-                "en-US": "Standard help, table review, protection on"
-              },
-              "number": 1
             },
-            {
-              "value": "expanded",
-              "label": {
-                "zh-CN": "逐项展开",
-                "en-US": "Choose details"
+            "any": [
+              {
+                "field": "workflow",
+                "equals": "init"
               },
-              "number": 2
-            }
-          ],
-          "question": "6",
-          "default": "default"
-        }
-      ],
-      "when": {
-        "field": "preset",
-        "equals": "custom",
-        "and": {
-          "field": "workflow",
-          "equals": "init"
+              {
+                "field": "workflow",
+                "equals": "copy"
+              }
+            ]
+          }
         }
       }
     },
@@ -1208,8 +1487,16 @@
         "en-US": "Configuration preferences"
       },
       "when": {
-        "field": "preferences",
-        "equals": "expanded"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       },
       "fields": [
         {
@@ -1240,11 +1527,8 @@
           ],
           "question": "6.1",
           "default": "standard",
-          "when": {
-            "field": "preferences",
-            "equals": "expanded"
-          },
-          "presentation": "setting"
+          "presentation": "setting",
+          "icon": "book"
         },
         {
           "id": "reviewLayout",
@@ -1274,11 +1558,8 @@
           ],
           "question": "6.2",
           "default": "table",
-          "when": {
-            "field": "preferences",
-            "equals": "expanded"
-          },
-          "presentation": "setting"
+          "presentation": "setting",
+          "icon": "layers"
         },
         {
           "id": "extraProtection",
@@ -1315,11 +1596,8 @@
           ],
           "question": "6.3",
           "default": "default",
-          "when": {
-            "field": "preferences",
-            "equals": "expanded"
-          },
-          "presentation": "setting"
+          "presentation": "setting",
+          "icon": "clipboard"
         },
         {
           "id": "protectionTargets",
@@ -1332,20 +1610,21 @@
           "required": true,
           "answerDetail": true,
           "when": {
-            "field": "preferences",
-            "equals": "expanded",
-            "and": {
-              "field": "extraProtection",
-              "equals": "custom"
-            }
+            "field": "extraProtection",
+            "equals": "custom"
           },
           "placeholder": {
             "zh-CN": "目录、文件或名称",
             "en-US": "Directory, file or name"
-          }
+          },
+          "icon": "folder"
         }
       ],
-      "scene": "workspace"
+      "scene": "settings",
+      "note": {
+        "zh-CN": "索引保护已开启。你可以沿用默认值，或在这里调整。",
+        "en-US": "Index protection is on. Keep the defaults or adjust them here."
+      }
     },
     {
       "id": "git",
@@ -1397,8 +1676,16 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init"
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -1478,12 +1765,20 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "git",
             "equals": "yes"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -1591,17 +1886,23 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "git",
             "equals": "yes"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       },
       "supplementWhen": {
-        "field": "workflow",
-        "equals": "init",
         "and": {
           "any": [
             {
@@ -1613,7 +1914,17 @@
               "equals": "full"
             }
           ]
-        }
+        },
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -1662,8 +1973,16 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init"
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -1721,8 +2040,16 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init"
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       }
     },
@@ -1736,12 +2063,20 @@
         "field": "preset",
         "equals": "custom",
         "and": {
-          "field": "workflow",
-          "equals": "init",
           "and": {
             "field": "moduleSet",
             "equals": "custom"
-          }
+          },
+          "any": [
+            {
+              "field": "workflow",
+              "equals": "init"
+            },
+            {
+              "field": "workflow",
+              "equals": "copy"
+            }
+          ]
         }
       },
       "scene": "modules",
@@ -1874,8 +2209,16 @@
         }
       ],
       "when": {
-        "field": "workflow",
-        "equals": "init"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -1940,8 +2283,16 @@
         }
       ],
       "when": {
-        "field": "workflow",
-        "equals": "init"
+        "any": [
+          {
+            "field": "workflow",
+            "equals": "init"
+          },
+          {
+            "field": "workflow",
+            "equals": "copy"
+          }
+        ]
       }
     },
     {
@@ -2026,6 +2377,27 @@
       "note": {
         "zh-CN": "先核对当前保护和必要的错误信息。这一步不会解除保护，也不会恢复原任务。",
         "en-US": "Check the current protection and essential error facts. This does not lift protection or resume the blocked task."
+      }
+    },
+    {
+      "id": "bringProject",
+      "title": {
+        "zh-CN": "先核对项目与目标工作区",
+        "en-US": "Check the project and destination"
+      },
+      "scene": "modules",
+      "fields": [],
+      "when": {
+        "field": "workflow",
+        "equals": "bringProject"
+      },
+      "note": {
+        "zh-CN": "先只读核对来源、目标目录、重名冲突和 Git 仓库边界。保留源项目和原仓库，等你审定方案并授权后再动手。",
+        "en-US": "First check the source, destination, conflicts and Git boundaries. Keep the original project and repository intact. Changes require a reviewed plan and your authorization."
+      },
+      "requestLabel": {
+        "zh-CN": "生成只读核对请求",
+        "en-US": "Prepare a read-only request"
       }
     },
     {

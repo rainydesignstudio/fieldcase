@@ -6,9 +6,9 @@ Resolve paths relative to this index. Find D through the docs entry in the root 
 
 | # | ID | Name | Type | Entry | Size | How to use it |
 |---|---|---|---|---|---|---|
-| 1 | <a id="agent-guide"></a>agent-guide | Agent Guide | Guide | [Guide](AGENT-GUIDE.md) | 47976 B | Use the launch, receipt, and operational sections as needed. Authority comes from root rules |
+| 1 | <a id="agent-guide"></a>agent-guide | Agent Guide | Guide | [Guide](AGENT-GUIDE.md) | 51481 B | Use the launch, receipt, and operational sections as needed. Authority comes from root rules |
 | 2 | <a id="index-spec"></a>index-spec | Index and reading specification | Specification | [Index specification](spec/index-spec.md) | 26345 B | After the root startup checks, reread as an active rule; D/K/R/M/T, source, protection, and resolution |
-| 3 | <a id="handoff-spec"></a>handoff-spec | Handoff and lifecycle specification | Specification | [Handoff specification](spec/handoff-spec.md) | 40974 B | After the root startup checks, reread as an active rule; lifecycle, versions, items, history, and resuming |
+| 3 | <a id="handoff-spec"></a>handoff-spec | Handoff and lifecycle specification | Specification | [Handoff specification](spec/handoff-spec.md) | 41113 B | After the root startup checks, reread as an active rule; lifecycle, versions, items, history, and resuming |
 | 4 | <a id="design-spec"></a>design-spec | Design documentation specification | Specification | [Design specification](spec/design-spec.md) | 11647 B | After the root startup checks, reread as an active rule; roles, placement, and maintenance, without a particular style |
 
 The three core specs are required. Put active module specs in the same spec directory and register them here. Do not install or register unselected material as active. Protect the full directory and its member specs; disabling optional data layers or clearing extra config targets does not remove this protection.
