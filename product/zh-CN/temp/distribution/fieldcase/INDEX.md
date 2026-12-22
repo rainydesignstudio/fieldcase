@@ -1,7 +1,7 @@
 # fieldcase分发材料索引
 
 路径基准：本INDEX所在目录；独立T从T:distribution进入fieldcase/。共享T无该分类时，由实际已登记的D:distribution入口读取，不新建上级公共分类。
-配套基线为 0.1.0.0，源自 `fieldcase-zh-dt-04`，语言为 `zh-CN`。本批跨区协作配套的模块来源号为 0.1.3.0。确切原件取固定清单，整包批次与验证范围取同一资源根的随包 README §1 和 §5。
+配套基线为 0.1.0.0，源自 `fieldcase-zh-dt-04`，语言为 `zh-CN`。本批模块来源号为知识获取 0.1.4.1、跨区协作 0.1.3.0、无人值守 0.1.0.0。知识获取仅修正许可指称。确切原件取固定清单，整包批次与验证范围取同一资源根的随包 README §1 和 §5。
 
 本包核心12份，K／R／M及模块材料10份，共22份源文件。D规范统一放本区docs/spec，K按知识库需求采用；同号不代表与旧K／T核心或rule-*入口兼容。精确来源、语言及保存范围须核实，不能用版本号代替固定内容。
 
@@ -21,7 +21,7 @@ K／R／M是可选资料层，不写进config.modules。三模块可以在D／T�
 | 4 | <a id="r-index"></a>r-index | R索引原件 | 模板 | [R索引](layers/references/INDEX.md) | 2532 B | 选择R后采用，不含参考业务内容 |
 | 5 | <a id="m-governance"></a>m-governance | M治理原件 | 模板 | [M治理](layers/materials/AGENTS.md) | 2865 B | 选择M后采用，权限取实际治理 |
 | 6 | <a id="m-index"></a>m-index | M索引原件 | 模板 | [M索引](layers/materials/INDEX.md) | 1610 B | 采用或定制后核本层治理B |
-| 7 | <a id="cache-spec"></a>cache-spec | 知识获取方法原件 | 模板 | [获取规范](modules/knowledge-acquisition/docs/spec/cache-spec.md) | 7132 B | 与adoption§3配套，工作目标为本区D/spec |
+| 7 | <a id="cache-spec"></a>cache-spec | 知识获取方法原件 | 模板 | [获取规范](modules/knowledge-acquisition/docs/spec/cache-spec.md) | 7155 B | 与adoption§3配套，工作目标为本区D/spec |
 | 8 | <a id="contract-spec"></a>contract-spec | 契约方法原件 | 模板 | [契约规范](modules/cross-workspace/docs/spec/contract-spec.md) | 5722 B | 与adoption§4配套，工作目标为本区D/spec |
 | 9 | <a id="contract-index"></a>contract-index | 空契约索引原件 | 模板 | [契约索引](modules/cross-workspace/temp/contract/INDEX.md) | 595 B | 有权自建T才采用；共享T不覆盖，现行只读活跃段 |
 

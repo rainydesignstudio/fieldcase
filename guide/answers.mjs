@@ -328,6 +328,15 @@ function siteOptions(config, site) {
 export function prepareGuide(site = null) {
   const config = parseJson(readFileSync(sourceFile, "utf8"));
   if (site !== null) siteOptions(config, site);
+  // Request and review pages include the same notice, including site-specific reviews.
+  for (const step of config.steps) {
+    if (!step.requestLabel && step.view !== "review") continue;
+    if (step.readOnly) continue;
+    const previous = step.note;
+    step.note = Object.fromEntries(locales.map(locale => [
+      locale, [previous?.[locale], config.licenseNotice[locale]].filter(Boolean).join("\n")
+    ]));
+  }
   config.site = site;
   config.id = "fieldcase-" + sha256(JSON.stringify(config));
   return validateConfig(config);

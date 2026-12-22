@@ -1,7 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "fieldcase",
-  "release": "0.1.4.0",
+  "release": "0.1.4.1",
+  "licenseNotice": {
+    "zh-CN": "本版许可禁止将 Fieldcase 直接或间接用于 Claude Code 或 Claude 系列模型。",
+    "en-US": "This license prohibits direct or indirect use of Fieldcase with Claude Code or any Claude model."
+  },
   "title": {
     "zh-CN": "Fieldcase · 行匣",
     "en-US": "Fieldcase · 行匣"

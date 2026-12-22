@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Workspace rules that agents can follow across sessions.</strong></p>
 
-<p align="center">Open-source workspace governance. Rules, authorization, progress, and pending work live in local files.</p>
+<p align="center">Source-available workspace governance. Rules, authorization, progress, and pending work live in local files.</p>
 
 <p align="center">
   <a href="README.md">简体中文</a> ·
@@ -10,7 +10,7 @@
   <a href="#packs">Packs</a>
 </p>
 
-<p align="center"><code>0.1.4.0</code> · <a href="LICENSE">MIT</a></p>
+<p align="center"><code>0.1.4.1</code> · <a href="LICENSE">MITNC-1.0 + Fieldcase No Claude</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 
 | Language | ZIP | Verification manifest |
 |---|---|---|
-| Simplified Chinese | `fieldcase-0.1.4.0-zh-CN.zip` | `fieldcase-0.1.4.0-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.4.0-en-US.zip` | `fieldcase-0.1.4.0-en-US-manifest.json` |
+| Simplified Chinese | `fieldcase-0.1.4.1-zh-CN.zip` | `fieldcase-0.1.4.1-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.4.1-en-US.zip` | `fieldcase-0.1.4.1-en-US-manifest.json` |
 
 </details>
 
@@ -69,6 +69,69 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 | **🤝 Take over an existing workspace** | Give a new session the instance directory. Use the current handoff to recover rules, authorization, and remaining work. |
 
 Workspaces with an active DESIGN can review actual visual output against its rules for one task or by default. The optional cross-workspace module lets you draft a contract and have one lead session coordinate the communication you authorize.
+
+## Why does Fieldcase support only `AGENTS.md` and exclude `CLAUDE.md`?
+
+> **TL;DR** · Keep one copy of each project rule. Fieldcase uses `AGENTS.md` as its sole general-purpose workspace governance entry point so different tools see the same rules, permissions, and handoff requirements.
+
+**No Claude** · Starting with 0.1.4.1, Fieldcase excludes Claude Code and all Claude models. The [project license](#fieldcase-license) prohibits direct or indirect use of covered material with them, including through third-party apps, APIs, proxies, and multi-agent workflows.
+
+<details>
+<summary><strong>Read the full rationale, maintenance example, and compatibility costs</strong></summary>
+
+**A project's rules should survive a change of tools.**
+
+### How many copies of the same rules should a project maintain?
+
+Repository-level instructions for AI agents are useful. Tool-specific instruction files introduce a growing maintenance burden.
+
+A single repository may contain `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, and `.github/copilot-instructions.md`.
+
+Several of these files may describe the same project structure, development conventions, build commands, testing requirements, and authorization boundaries.
+
+Every change to those conventions can require coordinated updates across multiple files and validation against multiple loading mechanisms. That cost grows with the project, the team, and the number of tools involved.
+
+### When instructions diverge
+
+Consider a project that previously allowed agents to commit changes automatically after passing local tests.
+
+The maintainer later revokes that permission and updates `AGENTS.md` to require explicit user authorization for every commit. An outdated `CLAUDE.md` still contains the previous instruction.
+
+Two developers can check out the same Git commit and work in the same directory, yet give their agents different instructions simply because they use different tools.
+
+The same problem can affect dependencies, production configuration, data migration, paused tasks, repository operations, and publishing.
+
+A single governance decision can require repeated verification across every tool, directory, and contributor's environment. **For a long-lived project, this can become a maintenance nightmare.**
+
+### Why Fieldcase refuses to maintain a `CLAUDE.md` compatibility layer
+
+File imports, symbolic links, generated copies, and synchronization scripts introduce their own maintenance requirements.
+
+Loading precedence, directory inheritance, version differences, platform-specific behavior, and additional verification all become part of the project's ongoing responsibilities.
+
+Fieldcase declines to assume those tool-specific maintenance costs or pass them on to its users.
+
+### The Fieldcase approach
+
+`AGENTS.md` is a project instruction convention shared by multiple development tools. Its plain Markdown format supports direct reading, review, comparison, and version control.
+
+Fieldcase assigns each responsibility a clear place.
+
+| File | Responsibility |
+|---|---|
+| `AGENTS.md` | Rules, responsibilities, authorization, and work modes |
+| `HANDOFF.md` | Progress, pending work, decisions, and continuity |
+| `INDEX.md` | File, specification, and resource discovery |
+| `DESIGN.md` | Adopted project design requirements |
+| `config.json` | Instance configuration and adopted sources |
+
+Changing agents should not require rewriting a project's governance. Changing harnesses should not require reconstructing its history.
+
+Fieldcase does not generate, import, convert, synchronize, or recognize `CLAUDE.md` as a governance authority. No compatibility layer is provided.
+
+**Project rules belong to the project.**
+
+</details>
 
 ## Source and test coverage
 
@@ -84,4 +147,10 @@ The agent uses the pack README to find the active specifications and `AGENT-GUID
 
 See the [changelog](public/changelog/en-US.md) for new features, fixes, and release notes by version.
 
-[MIT License](LICENSE) · Copyright 2026 Rainy
+## License <a name="fieldcase-license"></a>
+
+Starting with 0.1.4.1, Fieldcase’s own materials are source-available under [**MITNC-1.0 with the Fieldcase No Claude Supplement**](LICENSE). Use, modification, redistribution, and derivative works are subject to the full license, including Section 2(e) on Claude Code and the Claude model family.
+
+Version 0.1.4.0 and earlier releases retain their original MIT license. Third-party components, fonts, and user-imported material retain their respective licenses and ownership.
+
+Copyright © 2026 Rainy

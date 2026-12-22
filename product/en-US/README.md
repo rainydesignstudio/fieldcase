@@ -4,13 +4,15 @@ fieldcase is a starting point for setting up, copying into, and taking over a wo
 
 ## 1. Where to start
 
+**No Claude** · Check the tool, model and destination before sharing this pack with an agent. Section 2(e) of the [license](LICENSE) prohibits direct or indirect use of covered material with Claude Code or any Claude model. Only `AGENTS.md` is supported for general workspace governance. `CLAUDE.md` is unsupported.
+
 Unpack the pack into a separate materials directory. Use the matching Guide HTML for setup, copy adoption, single-project import, modules, upgrade review, workspace settings and restricted troubleshooting. Use an embedded page when the host can present it and return the full answer natively. Otherwise complete the standalone page and paste or attach the full JSON in the originating session.
 
 Choose the language and task in the HTML. Setup submits the complete answer. Other workflows start with a read-only request. Submit any choices on a matching continuation. If trusted troubleshooting is unavailable, preserve current values under root §3.3. The agent starts planning or inspecting only after the current session receives and verifies the JSON. Verify the materials root and actual target separately. A confirmed session directory or a target yet to be created can be used. Include a small task in the charter plan for setup.
 
 Use the [root index](INDEX.md) to locate the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). Follow the [docs entry](INDEX.md#docs) to agent-guide in D. See §§1–2 of that guide for launching and receipt, and §1.3 here for resuming already approved work.
 
-This is the Fieldcase 0.1.4.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.4.0-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
+This is the Fieldcase 0.1.4.1 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.4.1-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
 
 Actual work requires local read and write access, and Git capability if selected. Launch and submission use the verified host integration. Implement only with explicit authorization.
 
@@ -63,7 +65,7 @@ With local T, find the optional originals through `distribution` and the fieldca
 
 After a valid guide request for modules or upgrade review, check local capabilities and instructions. Report missing compatible release materials and obtain them with permission. Present installable choices or differences in an HTML continuation. Adoption and implementation follow the actual authorization.
 
-Useful discussion modes: Discussion: Sketch for a character or Markdown structure preview; Discussion: Visualize for a visual preview in the host; Discussion: Draft to review complete text and diffs. UI remains a drawing type. The root rules govern permission and capability. A preview is neither implementation nor acceptance.
+Use `Discussion: Sketch` to preview an interface, directory tree, process, relationship or state machine. Sample titles include `Sketch | Interface` and `Sketch | Directory tree`. For interactive previews use `Discussion: Visualize` or `Discussion: visualize`. For complete wording and diffs use `Discussion: Draft`. The root rules govern access and capabilities. Previews grant no implementation or acceptance rights.
 
 ## 4. Customization and updates
 
@@ -103,4 +105,4 @@ Module and upgrade delivery follows a valid initial request, read-only inspectio
 
 Check shared resources and applicable parent rules in the actual adopting workspace. Optional acquisition, workspace coordination, and unattended operation require the relevant capabilities and authorization.
 
-See the [MIT License](LICENSE), sourced from the [Open Source Initiative](https://opensource.org/license/mit). See LICENSE for this pack's copyright year and holder. Migrated content and third-party materials retain their own license terms.
+This source-available release covers Fieldcase’s own material under [MITNC-1.0 with the Fieldcase No Claude Supplement](LICENSE). Retain all applicable notices and restrictions when copying, modifying or redistributing it. Version 0.1.4.0 and earlier releases retain MIT. Imported projects and third-party materials retain their respective rights and licenses.

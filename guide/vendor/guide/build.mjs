@@ -53,11 +53,14 @@ function stylesheet(fragment) {
 function build(example, fragment, dev) {
   const configured = '{"example": ' + packedJson(example) + ', "embedded": ' + Boolean(fragment) + '}';
   const data = configured.replaceAll("<", "\\u003c");
-  const content = render("build/fragment.html", { styles: stylesheet(fragment), data, runtime: javascript() });
+  const notices = layout.notices.map(read).join("\n\n");
+  if (/<!--|--!?>/.test(notices)) throw new Error("Cannot embed license notices unchanged in an HTML comment");
+  const content = render("build/fragment.html", {
+    styles: stylesheet(fragment), data, runtime: javascript(), notices
+  });
   if (fragment) return content;
   const cdn = dev ? '<script src="' + layout.devScript + '"></script>\n' : "";
-  const notices = layout.notices.map(read).join("\n\n").replaceAll("-->", "—>");
-  return render("build/page.html", { fragment: content, cdn, notices });
+  return render("build/page.html", { fragment: content, cdn });
 }
 
 function main() {

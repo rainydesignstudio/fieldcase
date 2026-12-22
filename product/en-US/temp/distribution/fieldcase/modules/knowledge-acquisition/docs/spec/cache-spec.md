@@ -1,7 +1,7 @@
 ---
 id: cache-spec
-updated: "2026-11-17"
-recheck: Changes to retrieval or conversion tools, source structure, content indexes, cache ownership, or production approvals
+updated: "2026-12-22"
+recheck: Changes to source licensing, retrieval or conversion tools, source structure, content indexes, cache ownership, or production approvals
 ---
 
 # Knowledge acquisition and cache specification
@@ -50,7 +50,7 @@ Install module rules without creating K if appropriate. A task that only fetches
 - Keep document text free of external links and remote dependencies. Change internal links to local relative paths and anchors. Retain text for other links and put URLs in the index. Include necessary images or attachments locally if they can be lawfully obtained. Deleting links alone does not complete them.
 - Preserve code files unchanged, including links that are part of the source. Do not apply document conversion rules to code. State required dependencies and what did not run.
 - Basic acceptance requires locally usable, self-contained content that works offline. Check selected body text, paths, references, and provenance. Treat required material not obtained or not usable locally as a gap. An index alone is not completion.
-- Retain existing rights and licenses for migrated and third-party material. Obtain only the approved scope. The base MIT terms do not replace source requirements.
+- Retain the rights and licenses of imported and third-party materials. Obtain only the authorized scope. The Fieldcase license does not replace the terms of the source.
 
 ## 6. Registration, failures, and maintenance <a name="prod"></a>
 

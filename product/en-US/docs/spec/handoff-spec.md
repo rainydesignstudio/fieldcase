@@ -1,7 +1,7 @@
 ---
 id: handoff-spec
-updated: "2026-12-14"
-recheck: Changes to adoption direction, setup or migration states, status labels, shared access, handoff structure, item IDs, version classification, dependencies, size notices, placement, or history
+updated: "2026-12-22"
+recheck: Changes to same-version amendment triggers, adoption direction, setup or migration states, status labels, shared access, handoff structure, item IDs, version classification, dependencies, size notices, placement, or history
 ---
 
 # Handoff, versions, and resuming
@@ -259,7 +259,9 @@ Use `pre/<topic-or-version>` for previews only, keeping the workspace version un
 5. Close under #check. If branch mode cannot fast-forward, stop for a user decision. Do not independently make a merge commit, rebase, or reset.
 6. Public publication needs separate actual authorization and a verified official entry. A local version release does not signify public distribution.
 
-Amendment: when the user's version instruction explicitly requests an amendment, check the actual local version. Stop and ask if it differs. If the version matches and Git is enabled, use `git commit --amend` for that version and rewrite the cumulative message. Replace the same-version backup only within existing permission and check consistency. Keep consumed commits reachable and stable tag targets unchanged. If these conditions cannot all be met, ask whether to make another commit or version; do not silently rewrite fixed references. Handle multiple versions in order, implementing, accepting, committing, and backing up each. Ordinary added development commits are not this mode. Without Git, state that no commit will run.
+Only an explicit user instruction invoking `Execution: Amend` (Chinese `执行：追加`) for a same-version revision activates this mode. Verify the target against the actual local version. Stop and ask if the target is unclear or the versions differ. An ordinary request to append a paragraph, a quoted command or a routine development commit does not activate the mode.
+
+When the versions match and Git is enabled, use `git commit --amend` within the authorized scope to revise the latest commit for that version and its cumulative message. Replace a same-version backup only within existing permission and verify consistency. Keep consumed commits reachable and stable tags fixed. If these safeguards cannot all hold, stop and ask the user to choose a new commit or version. For multiple versions, verify authority, implement, obtain acceptance, commit and back up each in order. Without Git, report that no commit was made.
 
 ## 7. Data dependencies and actual pins <a name="pin"></a>
 

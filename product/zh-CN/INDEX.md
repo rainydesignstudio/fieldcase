@@ -1,6 +1,6 @@
 # 工作区根索引
 
-fieldcase_version: "0.1.4.0"
+fieldcase_version: "0.1.4.1"
 
 路径基准：本INDEX所在目录；实际根在已准入章程HANDOFF.root单点记录。包内材料不代表生效实例，来源号不表示正式发布；该值仅展示config同名权威，不另存语言、采用方向、生命周期或路径配置。
 
@@ -12,7 +12,7 @@ fieldcase_version: "0.1.4.0"
 | 2 | <a id="handoff"></a>handoff | 当前交接 | 文件 | [交接](HANDOFF.md) | 先元数据与§3；核三态、真实版本／分支、事项、资料来源和恢复依据 |
 | 3 | <a id="config"></a>config | 实例配置 | 文件 | [配置](config.json) | 解析完整JSON；核选择、来源和保护；无资料层不等于无D核心保护 |
 | 4 | <a id="readme"></a>readme | 介绍与开始 | 文件 | [开始](README.md) | 包内说明产品与首用，实例说明本区入口；操作从 D:agent-guide 进入 |
-| 5 | <a id="license"></a>license | 底座许可 | 文件 | [许可](LICENSE) | 核版权与许可事实，不自动改变迁入或第三方内容的权利 |
+| 5 | <a id="license"></a>license | Fieldcase 许可 | 文件 | [许可](LICENSE) | 本包取随包 LICENSE。已有项目沿用自身许可，通过 D:upstream 定位所采用批次的 Fieldcase 许可 |
 | 6 | <a id="projects"></a>projects | 业务项目区 | 目录 | [项目](projects/) | 按实际业务准入，可为空，不预建项目仓或项目治理 |
 | 7 | <a id="docs"></a>docs | D文档与规范 | 索引 | [D索引](docs/INDEX.md) | D:<标识>从此进入本区工作文档；规范、指南、原件、历史和恢复资料按类别取用 |
 | 8 | <a id="T"></a>T | 临时层 | 索引 | [T索引](temp/INDEX.md) | T:<标识>进入已登记分类和获准归属，不整读所有临时内容 |

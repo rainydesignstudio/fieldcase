@@ -264,7 +264,7 @@ K／R／M与三个模块分别选用；三个模块之间没有强制安装依�
 
 ```json
 {
-  "knowledge-acquisition": {"source_version": "0.1.0.0"},
+  "knowledge-acquisition": {"source_version": "0.1.4.1"},
   "cross-workspace": {"source_version": "0.1.3.0"},
   "unattended": {"source_version": "0.1.0.0"}
 }

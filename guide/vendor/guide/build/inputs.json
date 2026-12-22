@@ -19,6 +19,7 @@
     }
   ],
   "notices": [
+    "../../../LICENSE",
     "licenses/rainy-and-tailwind-notice.txt",
     "licenses/sen-OFL.txt",
     "licenses/noto-sans-sc-OFL.txt"

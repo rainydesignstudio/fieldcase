@@ -2,6 +2,15 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.4.1
+
+- Align sketch titles and types, including directory trees. Sketch and interactive visualization remain separate commands.
+- Same-version amendment requires an explicit `Execution: Amend` instruction. Routine edits and new commits do not trigger a Git history rewrite.
+- **License and support change.** Fieldcase's own material is source-available under [MITNC-1.0 with the Fieldcase No Claude Supplement](../../LICENSE). Section 2(e) takes precedence over the tool-choice exception in Section 2(c) and prohibits direct or indirect use with Claude Code or any Claude model. Fieldcase uses `AGENTS.md` as its sole general governance entry and offers no `CLAUDE.md` compatibility. Version 0.1.4.0 and earlier releases retain MIT.
+- Update licensing notices in both packs and both Guide formats. The knowledge-acquisition module has a license-reference change only. Its source version in this batch is 0.1.4.1.
+
+[Release notes](https://github.com/rainydesignstudio/fieldcase/releases/tag/0.1.4.1)
+
 ## 0.1.4.0
 
 - Choose a task by category. New and copied workspaces get optional suggestions by work area. Every layout offers help style, review layout and protection targets.

@@ -264,7 +264,7 @@ After completing and verifying files and supporting changes, record actual sourc
 
 ```json
 {
-  "knowledge-acquisition": {"source_version": "0.1.0.0"},
+  "knowledge-acquisition": {"source_version": "0.1.4.1"},
   "cross-workspace": {"source_version": "0.1.3.0"},
   "unattended": {"source_version": "0.1.0.0"}
 }

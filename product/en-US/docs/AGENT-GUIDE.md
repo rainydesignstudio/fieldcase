@@ -1,7 +1,7 @@
 ---
 id: agent-guide
-updated: "2026-12-14"
-recheck: Changes to guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
+updated: "2026-12-22"
+recheck: Changes to licensing and tool support, guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
 # Agent Guide
@@ -21,6 +21,8 @@ Complete local materials support offline work. Verify local read and write acces
 ## 2. guide deployment and answer receipt
 
 ### 2.1 Minimal deployment check
+
+Before providing the Guide, rules or other covered material, check the intended tool, model and recipients. Section 2(e) of the license for the adopted batch covers Claude Code with any backend and any Claude model reached through an application, API, proxy, router or another agent. Stop affected use or transfer on a match. If the route is unclear, confirm it before sharing. A standalone page changes presentation only. Successful rendering cannot establish model eligibility.
 
 Reuse applicable host evidence, the existing window, and a matching page. If the current host supports both embedded HTML and native return of the whole answer, present the guide in the originating chat. Otherwise use the matching standalone HTML in a suitable existing browser window. The user pastes the complete JSON or sends the saved JSON file in the originating session.
 
@@ -119,6 +121,8 @@ An unapproved plan stays in discussion; temporary or private directories do not 
 ## 5. First charter and setup
 
 ### 5.1 Retain adopted originals
+
+Retain the matching `LICENSE` and third-party notices with the adopted originals. Preserve any existing project license and its scope. Index the project license and the Fieldcase license at their respective paths. Keep applicable notices with covered materials without overwriting business licenses or changing earlier originals.
 
 Keep the adopted core, selected modules, and necessary INDEX and ADOPTION files from fixed sources. Preserve their relative paths and original bytes. Register the actual entry, language, and scope in D:upstream, normally under `docs/upstream/fieldcase/<exact-version-or-batch>/`. Preserve originals before editing working files. Customizations stay in the instance. Retain originals for the actual adoption scope.
 
@@ -232,6 +236,8 @@ The default sequence is copy into a separate target, align governance and entrie
 
 Use §7.1 for a whole workspace copied to a separate destination.
 
+Preserve the source license and any original `CLAUDE.md`. Keep the latter only as a source record. Do not use it to supply, extract, convert or synchronize active rules. If the project needs governance, submit an independent `AGENTS.md` draft for approval.
+
 1. After the originating session validates the `bringProject` request under §2, inspect only authorized sources, destination and applicable parent rules. Verify repository roots, branches, commits, tags, remotes, submodules, worktrees, local edits and untracked files. Check directory ownership, name collisions, link destinations and recovery. Preserve the source project, repository and existing destination.
 2. Prepare the minimal site sheet described in the matching Guide. Bind the actual source, project, destination, files and conflicts to the inventory fingerprint. Review folder, repository, governance, handoff and available shared resources in order. Recheck on receipt and before writing. If the inventory changes, retire the stale answer and rebuild the continuation.
 3. An independent repository needs approval for the history it carries. Verify branches, tags and commits. File approval alone cannot cover history. Parent tracking includes only approved files and leaves the old history at the source. When copying files only, create no repository. Check parent exclusions for independent and files-only projects. Do not copy the source .git directory. Pause affected operations for unresolved history, worktrees or dependencies.
@@ -308,6 +314,8 @@ In the same inventory under root §6, identify each object’s current rules and
 Match objects by stable ID. Preserve the name, root, paths, language, repository, preferences, and current items according to existing choices. Map legacy states from approved work, actual work started, and release evidence. Report ambiguity and hold dependent work for the user's decision. Update only current legacy markers on the approved inventory. Keep past evidence, initialization baselines, fixed tags, and history under their original record.
 
 When updating design methods, preserve the local DESIGN visual review default according to the workspace's approved choice. When updating an installed collaboration module, compare old supporting material, active mode registration, and new material. Preserve actual T:contract bodies, states, and index.
+
+Compare the licenses for the previous batch, local business content and the target separately. Before adopting 0.1.4.1, present its tool restrictions and affected setup and handoff paths for approval. Preserve the prior batch and its license records until adoption.
 
 ### 11.2 Decide item by item
 

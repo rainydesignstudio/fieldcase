@@ -1,7 +1,7 @@
 # fieldcase distribution materials index
 
 Paths are relative to this index. In a local T, enter fieldcase through T:distribution. If a shared T has no such category, use the registered D:distribution entry. Do not add a parent category.
-The supporting material baseline is 0.1.0.0, derived from `fieldcase-zh-dt-04`. The cross-workspace module in this batch has source version 0.1.3.0. The English contract specification includes localized status labels. Use the fixed inventory for exact materials and §§1 and 5 of the pack README for the batch and test coverage.
+The supporting material baseline is 0.1.0.0, derived from `fieldcase-zh-dt-04`. Module sources in this batch are knowledge-acquisition 0.1.4.1, cross-workspace 0.1.3.0 and unattended 0.1.0.0. Only the license reference changed in the knowledge-acquisition specification. The English contract specification includes localized status labels. Use the fixed inventory for exact materials and §§1 and 5 of the pack README for the batch and test coverage.
 
 The pack contains 12 core files and 10 files for K, R, M, and modules, 22 in all. D specifications live in the local `docs/spec`; K is optional for knowledge needs. A shared version number does not establish compatibility with an older K/T core or `rule-*` entries. Verify the exact source, language, and retained scope; the version number alone cannot fix the content.
 
@@ -21,7 +21,7 @@ K, R, and M are optional data layers and do not go in `config.modules`. The thre
 | 4 | <a id="r-index"></a>r-index | R index original | Template | [R index](layers/references/INDEX.md) | 3037 B | Use after selecting R. No reference business content included |
 | 5 | <a id="m-governance"></a>m-governance | M governance original | Template | [M rules](layers/materials/AGENTS.md) | 3536 B | Use after selecting M. Actual governance determines permission |
 | 6 | <a id="m-index"></a>m-index | M index original | Template | [M index](layers/materials/INDEX.md) | 1923 B | After adoption or customization, check the layer's actual governance byte count |
-| 7 | <a id="cache-spec"></a>cache-spec | Acquisition method original | Template | [Acquisition specification](modules/knowledge-acquisition/docs/spec/cache-spec.md) | 8071 B | With adoption §3; the working destination is local D/spec |
+| 7 | <a id="cache-spec"></a>cache-spec | Acquisition method original | Template | [Acquisition specification](modules/knowledge-acquisition/docs/spec/cache-spec.md) | 8095 B | With adoption §3; the working destination is local D/spec |
 | 8 | <a id="contract-spec"></a>contract-spec | Contract method original | Template | [Contract specification](modules/cross-workspace/docs/spec/contract-spec.md) | 6869 B | With adoption §4; the working destination is local D/spec |
 | 9 | <a id="contract-index"></a>contract-index | Empty contract index original | Template | [Contract index](modules/cross-workspace/temp/contract/INDEX.md) | 702 B | Adopt only with authority over local T. Do not overwrite a shared T. Read only the active entries by default |
 

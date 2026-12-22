@@ -1,6 +1,6 @@
 # Workspace root index
 
-fieldcase_version: "0.1.4.0"
+fieldcase_version: "0.1.4.1"
 
 Paths are relative to this index. The approved charter records the actual root in `HANDOFF.root`. Pack resources are not a live instance, and a source version does not establish a release. The value here mirrors the field of the same name in the configuration; do not copy the language, adoption direction, lifecycle, or path configuration into this index.
 
@@ -12,7 +12,7 @@ Paths are relative to this index. The approved charter records the actual root i
 | 2 | <a id="handoff"></a>handoff | Current handoff | File | [Handoff](HANDOFF.md) | Read metadata and §3 first; check lifecycle, actual version and branch, work items, sources, and recovery basis |
 | 3 | <a id="config"></a>config | Instance configuration | File | [Configuration](config.json) | Parse all the JSON; check selections, sources, and protection. D core protection remains without data layers |
 | 4 | <a id="readme"></a>readme | Overview and start | File | [Start here](README.md) | In the pack, explains the product and first use. In an instance, introduces that workspace. Procedures start at D:agent-guide |
-| 5 | <a id="license"></a>license | Base license | File | [License](LICENSE) | Check copyright and license facts without changing rights for migrated or third-party content |
+| 5 | <a id="license"></a>license | Fieldcase license | File | [License](LICENSE) | Use the bundled LICENSE for this pack. Keep an existing project’s license and locate the adopted Fieldcase license through D:upstream |
 | 6 | <a id="projects"></a>projects | Work projects | Directory | [Projects](projects/) | Use as approved for actual work. May be empty; do not pre-create project repositories or rules |
 | 7 | <a id="docs"></a>docs | D documentation and rules | Index | [D index](docs/INDEX.md) | Resolve D references to local documents; distinguish rules, guide, originals, history, and recovery material |
 | 8 | <a id="T"></a>T | Temporary layer | Index | [T index](temp/INDEX.md) | Resolve T references to registered categories and approved owners; do not read all temporary material |

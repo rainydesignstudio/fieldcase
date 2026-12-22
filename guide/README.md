@@ -1,9 +1,11 @@
 # Fieldcase browser guide
 
+**No Claude** · Before sharing the Guide, check the intended tool, model and routing. Section 2(e) of the [license](../LICENSE) prohibits direct and indirect use with Claude Code or any Claude model. This includes third-party applications and intermediaries. Fieldcase provides no integration or compatibility layer. The Guide shows this notice before submission. An offline page cannot verify the downstream model.
+
 Build the standalone page with Node.js and its standard library.
 
 ```sh
-node guide/build.mjs --output fieldcase-0.1.4.0-guide.html
+node guide/build.mjs --output fieldcase-0.1.4.1-guide.html
 node guide/answers.mjs returned-answers.json
 ```
 
@@ -26,7 +28,7 @@ The embedded build uses the native callback exposed by the host. Standalone page
 For 0.1.3.0, the originating Codex session received five complete user submissions in Simplified Chinese. All passed the matching validator. Minimal setup used the embedded build directly. The settings and troubleshooting previews started on their follow-up pages, and the Professional preview started on the result page. Choosing the local identity option added only `gitIdentity: "detected"` to the eight original choices. This choice still requires the agent to verify a usable identity. Separate browser tests covered standalone downloads, and isolated Git repositories covered supplied identities.
 
 ```sh
-node guide/build.mjs --fragment --output fieldcase-0.1.4.0-guide-inline.html
+node guide/build.mjs --fragment --output fieldcase-0.1.4.1-guide-inline.html
 node guide/build.mjs --site reviewed-site.json --output workspace-guide.html
 node guide/build.mjs --site reviewed-site.json --fragment --output workspace-guide-inline.html
 node guide/answers.mjs --site reviewed-site.json returned-answers.json
@@ -51,7 +53,7 @@ Keep a stable outer height in the same desktop viewport across short forms, long
 - For `upgrade`, supply `target` in the source shape and `changes` with unique `id`, bilingual `label`, `local` and `upstream`, and applicable `options` from `keep`, `adopt`, `merge` and `defer`. Derive this from the three-way comparison and the workspace's actual rules, then verify recovery before applying the approved choices. Use an empty `changes` array when nothing needs a decision.
 - A sheet with no available modules or no upgrade decisions opens a read-only result. For a missing fixed source, describe the missing materials in a review table in the chat.
 
-Only put information necessary to make the decision in the page. A site-specific HTML belongs with the site's own temporary materials. General distribution uses the build without a site sheet. The root license covers Fieldcase, and the original notices accompany the vendored inputs.
+Only put information necessary to make the decision in the page. A site-specific HTML belongs with the site's own temporary materials. General distribution uses the build without a site sheet. The [Fieldcase license](../LICENSE) applies to covered material. Both builds include the full license and the separate third-party notices.
 
 
 ### Single-project continuation
