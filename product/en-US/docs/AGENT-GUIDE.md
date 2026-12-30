@@ -1,7 +1,7 @@
 ---
 id: agent-guide
-updated: "2026-12-22"
-recheck: Changes to licensing and tool support, guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
+updated: "2026-12-30"
+recheck: Changes to retained requirements and upgrade conformance, licensing and tool support, guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
 # Agent Guide
@@ -51,6 +51,7 @@ Bind settings and repair pages to the workspace, document language, fixed core, 
 
 1. In the originating session, verify the complete JSON the user actually returned, the fixed version, batch, and page. Use the same release's `guide/answers.mjs` and the site sheet used to build the page, or read the `example` config in the verified HTML's `epic-guide-data` as data. Stop if the source cannot be established.
 2. Parse `schemaVersion`, `guideId`, `locale`, and `answers`. Check the workflow, required values, duplicate keys, valid options, conflicts, and hidden fields. For setup and copy adoption, `answers.interfaceLanguage` matches `locale` and sets the document language. For an existing instance, use its verified document language. For a site continuation, check fingerprint, files, and selected IDs.
+   - Interpret old answers only with their original batch and site. Never relabel them. Verify upgrade requests and continuations against the target batch. Identify the installed core by its actual prior source. For site continuations, recheck objects and fingerprints on receipt and before writing. Recheck the evidence and resubmit stale answers through the matching flow.
 3. Report any invalid submission. Corrections go through the same guide as a complete JSON submission. Reuse the result for an identical verified answer and avoid repeated implementation. For differing answers, confirm the latest explicit submission. When changes affect the plan, submit the choices in HTML and have the revised plan reviewed.
 4. Record actual inventory, differences, proposed action, and required authorization. Interface actions or a single submission establish inputs for planning or inspection. Implementation requires separate explicit authorization.
 
@@ -297,7 +298,9 @@ When compatible material is missing, list the exact official source, required fi
 4. After verifying the full supporting changes, update `modules.<id>.source_version` and D:upstream under §12.2. A single-module install keeps the adopted core source. Report actual results and unfinished work, and leave unselected items available for later use.
 5. For removal, check actual rules, dependencies, entries, and customizations. Update the approved inventory and verify source and protection together.
 
-For cross-workspace collaboration, use ADOPTION §4.2 from the fixed source to check which commands are registered in the active root rules. This revision adds Discussion: Contract and Execution: Coordinate. Verify whether each was adopted under the approved changes. Verify communication against actual authorization, delivery, and replies.
+Check actual registration of Contact, Contract, Dispatch, Coordinate and the new commands against the fixed ADOPTION §§4.2–4.3. Relay, Forward, Monitor and Monitor status apply only between ChatGPT and Codex. Check native capability in each direction. Distinguish rule adoption, delivery and replies. Monitoring does not require unattended development.
+
+Use module selection for a new installation and upgrade assessment for an installed module. Match the target Guide, configuration, validator and site inventory. Validate answers under §2. For a compatible module-only upgrade, retain the current core version. Compare the old module, local state and target. Check parent rules, customizations, permissions, licensing and recovery. After verification, update only that module’s source version and exact original location.
 
 A module can consist of changes to existing files. This pack ships the module rules without stand-alone project-local Skill wrappers. When a compatible wrapper is available, follow the actual choices in the guide and verify its supporting materials. Obtain separate authority for installation, acquisition, communication, and starting tasks.
 
@@ -315,7 +318,9 @@ Match objects by stable ID. Preserve the name, root, paths, language, repository
 
 When updating design methods, preserve the local DESIGN visual review default according to the workspace's approved choice. When updating an installed collaboration module, compare old supporting material, active mode registration, and new material. Preserve actual T:contract bodies, states, and index.
 
-Compare the licenses for the previous batch, local business content and the target separately. Before adopting 0.1.4.1, present its tool restrictions and affected setup and handoff paths for approval. Preserve the prior batch and its license records until adoption.
+Check each applicable requirement on the same inventory, including unchanged upstream terms, retained customizations and existing exceptions. Follow the direction in §11. Within read rights, use D:index-spec#reach from active entries to verify actual files, supporting material, permissions and applicable behavior. Record the basis and evidence. For autonomous workspaces check equivalent behavior within the approved scope. Verify the authority, approved scope and continuing effect of higher-level rules or exceptions. Stop unresolved conflicts under root §1.6. Matching text alone cannot establish conformance. Use trustworthy fixed copies offline and mark unverifiable items as unverified.
+
+Separate the license scopes of the previous batch, the workspace's own material and the target. This includes upgrades from 0.1.4.0 or earlier straight to 0.1.6.0. Before sharing covered material, check the target license, tools, models and routing under §2.1. Explain the restrictions introduced in 0.1.4.1 and seek approval before adoption. Preserve the prior batch and its license records until adoption. Existing project and third-party rights remain unchanged.
 
 ### 11.2 Decide item by item
 
@@ -327,7 +332,7 @@ Compare the licenses for the previous batch, local business content and the targ
 | New dependency or required field | Check compatible files, paths, and rules in the same plan. |
 | Removed upstream but still used locally | List affected entries and behavior and decide whether to retain or migrate them. |
 
-Use the actual comparison to offer retain, adopt, merge, or defer through the guide. The user decides. If nothing needs a decision, return a review table. Reasoning-effort recommendations for complex governance drafts follow root §2.2, including timing and authority.
+In the review table distinguish conforming, valid autonomy or exception, nonconforming, unverified and inapplicable. Give the basis, impact and recovery conditions. Include observed deviations even when text matches. For supported decisions use the matching guide continuation with applicable choices to keep, adopt, propose a merge or defer. If required evidence is missing, report the gap and stop dependent steps. Never encode missing evidence as an empty comparison. Give a read-only result only if no choice is pending. That alone establishes neither conformance nor adoption. For complex governance drafts, follow root §2.2 for reasoning recommendations, timing and authority.
 
 ## 12. Matching backups, applying changes, and targeted recovery
 
@@ -351,6 +356,8 @@ If Git already covers recovery and no physical snapshot is made, do not invent a
 ### 12.2 Apply and record sources
 
 After verifying originals and recovery, apply the user-approved three-way decisions. Do not overwrite adoption direction, roles, name, root, business facts, existing version, or valid customizations with new templates. Synchronize D entries and references, actual layer entries, protection, membership, B, and derived config. Keep a single writer. Move only approved current working files, not originals, old evidence, or another workspace's files.
+
+Before writing, recheck the objects from §11.1, access rights and any applicable site fingerprint. If they change, suspend the old plan and reassess the affected scope. Under §2, resubmit if choices change or a continuation becomes stale. Get fresh approval for a changed plan. After applying the plan and before changing sources, use the same inventory to recheck changed and retained items from their actual entries. Verify that exceptions still apply and that actual materials, permissions, indexes and applicable behavior match the approved outcome. On failure or missing verification, keep dependent sources unchanged and handle any writes under §12.3.
 
 Once current files, supporting changes, recovery, and agreed checks are complete, update actual config source versions, the root INDEX core display, and exact D:upstream originals under root §6. Reread all three and the original. Verify object, version, batch, language, and scope. Switching between same-version candidates can preserve version values but still needs the correct new pointer.
 

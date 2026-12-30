@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fieldcase",
-  "release": "0.1.4.1",
+  "release": "0.1.6.0",
   "licenseNotice": {
     "zh-CN": "本版许可禁止将 Fieldcase 直接或间接用于 Claude Code 或 Claude 系列模型。",
     "en-US": "This license prohibits direct or indirect use of Fieldcase with Claude Code or any Claude model."
@@ -70,8 +70,8 @@
         "en-US": "Cross-workspace collaboration"
       },
       "detail": {
-        "zh-CN": "可拟协作契约，并在获授权后由指定会话持续协办。发送和派发仍按用户授权。",
-        "en-US": "Draft a collaboration contract and coordinate across named sessions with approval. Sending and dispatch still follow the user's authorization."
+        "zh-CN": "可拟契约并按授权协办。ChatGPT 与 Codex 间可转达、转交和巡检，需获准的原生通路。安装不发送。",
+        "en-US": "Draft contracts and coordinate with approval. Relay, Forward and Monitor require an authorized native route between ChatGPT and Codex. Installation sends nothing."
       },
       "question": "9.2"
     },
@@ -2118,8 +2118,8 @@
                 "en-US": "Cross-workspace collaboration"
               },
               "detail": {
-                "zh-CN": "可拟协作契约，并在获授权后由指定会话持续协办。发送和派发仍按用户授权。",
-                "en-US": "Draft a collaboration contract and coordinate across named sessions with approval. Sending and dispatch still follow the user's authorization."
+                "zh-CN": "可拟契约并按授权协办。ChatGPT 与 Codex 间可转达、转交和巡检，需获准的原生通路。安装不发送。",
+                "en-US": "Draft contracts and coordinate with approval. Relay, Forward and Monitor require an authorized native route between ChatGPT and Codex. Installation sends nothing."
               }
             },
             {

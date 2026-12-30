@@ -1,7 +1,7 @@
 ---
 id: workspace-governance
-updated: "2026-12-22"
-recheck: Changes to licensing and tool support, sketch types and titles, same-version amendment triggers, user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
+updated: "2026-12-30"
+recheck: Changes to requirement records, UI paths and user takeover, upgrade conformance, licensing and tool support, sketch types and titles, same-version amendment triggers, user-designated roles, adoption, setup or migration order, shared access, modes, guide presentation and submission, command mappings, configuration, design, consumption, repository layout, or module support
 ---
 
 # Workspace rules
@@ -79,6 +79,7 @@ See D:index-spec#bindings, D:index-spec#core-guard, and D:index-spec#guard for d
 - Put temporary artifacts only in the approved owner path for the task within T. A category parent is not generally writable. Access to another project's temporary files does not grant write permission.
 - Starting a service, occupying a port, terminating a process, and build, start, or dev actions require authorization for that action. Do not terminate other sessions or out-of-scope processes. Continue independent work where possible and state blockers.
 - Obtain explicit authorization for network retrieval, dependency installation, sending to other sessions, and public publication. If tools are unavailable, state the actual limits and manual alternatives. Do not invent successful execution or validation.
+- Check new or changed user paths under D:design-spec#ui-flow. In a single session, stop as soon as the user takes control. After explicit handback, recheck the active object, selection, draft, authority and outstanding actions. For an uncertain save or submission, preserve the current state and check what took effect. Do not refresh, retry or replay while the outcome is unknown.
 - Basic use only needs actual host file and execution capabilities; Git is optional. External skills, MCP, dedicated runtimes, and one harness extension are not prerequisites. Propose compatible dependencies and confirm with the user only where needed.
 
 ### 1.6 Governance direction and shared adoption
@@ -121,6 +122,7 @@ Discussion is the default. Only a direct, explicit user instruction starts a mod
 | Discussion: Help | Explain actual enabled modes, triggers, uses, operations, limits, and combinations. Use help.style without removing boundaries |
 | Discussion: Sketch | Preview an interface, directory tree, process, relationship or state machine in chat using text or Markdown. Retain key objects, relationships and limits. Split as needed. A sketch neither writes project files nor replaces a complete draft or approval |
 | Discussion: Visualize / Discussion: visualize | Use actual host capability for a visual preview and interaction when needed. Source stays in a host-authorized chat directory. Do not write project files or start external services. State capability gaps and use sketches if appropriate. Update an existing preview only on explicit request |
+| Discussion: Record requirements | Check for existing items under D:handoff-spec#requirements and keep a short note in chat. Combine with Discussion: Draft for the full registration diff. Neither form writes files or starts implementation |
 | Discussion: Draft | Present complete aligned revisions and diffs, including each HANDOFF change. Sketch or interaction does not grant write permission |
 | Discussion: Reply | Draft relay text as the local agent with sender, receiver, topic, conclusions and basis, recommendations or decisions needed, and reply request. Upward text is advice, not from the user. Do not send automatically |
 | Discussion: Measure | Use five impact tables under D:handoff-spec#cleanup, by paragraph with location, dependency, change, bytes before/after from the complete draft, and destination. Place design guidance and assets under D:design-spec#scope and D:design-spec#split and assess reuse under D:design-spec#review. Propose long-term governance rules for the rules file. Existing admission applies. Cleanup does not change decisions or release state, and no files are written |
@@ -280,6 +282,7 @@ Use D:handoff-spec#branch for the common starting commit, allowed first files, a
 - Check `governance_adoption` before comparing adopted originals, current instance, and new originals. Direction 1 preserves business content and exposed settings and aligns management differences or asks for decisions. Direction 2 proposes keeping, adopting, combining, or deferring under its approved implementation. Both verify compatibility and keep the approved adoption scope.
 - Separate current authority from the fixed target for each object. Before each read, send, write or commit, check the rules then in force and the original authorization. Matching versions, target commits, host injection and future pins grant no authority. If rules conflict, use a valid existing procedure or first obtain transitional authority specifying who may do what, within which scope and until when.
 - After approval and execution authority, list additions, edits, removals and moves. Verify a reachable Git reference or necessary snapshot for every prior state; combine them when needed. Keep the list and verify coverage before writing. Commits, stash and reset require their own authority. Recover listed paths under guide §12, preserving later independent edits and history.
+- Under guide §§11–12 check retained and changed requirements against the actual workspace and applicable exceptions. An empty decision list does not establish conformance. Keep the prior source for any object that depends on an unverified result.
 - After current files, supporting changes, and agreed checks are complete, synchronize actual config sources, the root core display, and affected D:upstream originals. Comparison-only material does not change adoption. Check and update exact originals even when switching between candidates at the same version.
 - New rules apply only to verified objects after reading back their adoption records. Upstream changes do not update consumer records. Stop all work that relies on a failed shared prerequisite. Only independently authorized, unaffected tasks may proceed. Preserve the stop rule in §1.3 and the whole-update conflict rule in §2.2.
 - These recovery rules apply to resource upgrades. Normal release and backup follow D:handoff-spec and actually applicable parent requirements.

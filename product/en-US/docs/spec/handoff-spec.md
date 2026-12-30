@@ -1,7 +1,7 @@
 ---
 id: handoff-spec
-updated: "2026-12-22"
-recheck: Changes to same-version amendment triggers, adoption direction, setup or migration states, status labels, shared access, handoff structure, item IDs, version classification, dependencies, size notices, placement, or history
+updated: "2026-12-30"
+recheck: Changes to recording and matching requirements, same-version amendment triggers, adoption direction, setup or migration states, status labels, shared access, handoff structure, item IDs, version classification, dependencies, size notices, placement, or history
 ---
 
 # Handoff, versions, and resuming
@@ -201,6 +201,13 @@ Freeze remains until the condition is met. A new version neither lifts it nor re
 - Show the full proposed reordered table, then quick review in the same order. Manual review gives full object name and type, actual entry and location, action, pass conditions, untested areas and known gaps. State shared prerequisites once and describe related coverage.
 - For frozen or discarded items with nothing to verify, show status only. If something remains to check, say what it is.
 - State when an entry is unverified rather than asking users to guess paths, search handoff, or invent steps. Use `config.review.layout` for lists versus tables. The version, item, and reordered tables remain tables.
+
+### 5.4 Recording requirements <a name="requirements"></a>
+
+- Under root §2.1, note the workspace, source, goal, limits, verifiable outcome and open questions in chat. Leave undecided points open, including the version and schedule.
+- Within read access, check current items, F and notes from this discussion first. Use IDs, keywords and dependencies to look up relevant deferred entries under #pending-pit. Follow #find for history. Match the object, goal and scope. Reuse a matching ID and describe only new facts or changes. If only the names match, evidence is missing or several entries fit, flag the ambiguity for a decision without merging or assigning an ID. Retain provenance and prior decisions.
+- With Discussion: Draft, propose an ID under #item-id only for a new item. Recheck availability before writing. Put unscheduled details in the proposed deferred record and keep a pointer in F. Propose creating a file only for real content. Include the D index, bytes and affected references. Propose edits to current items in place. When approved for this version, carry the ID into HANDOFF §2 and §3.5 E, update the earlier entry and pointers, and preserve history, decisions, pauses, freezes and conditions for resuming.
+- Show the full diff for each affected file. Identify unchanged items. Write only with separate documentation authority. Check permission separately for recording, scheduling and resuming work.
 
 ## 6. Version lifecycle and increment rules <a name="life"></a>
 

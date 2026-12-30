@@ -5,7 +5,7 @@
 Build the standalone page with Node.js and its standard library.
 
 ```sh
-node guide/build.mjs --output fieldcase-0.1.4.1-guide.html
+node guide/build.mjs --output fieldcase-0.1.6.0-guide.html
 node guide/answers.mjs returned-answers.json
 ```
 
@@ -28,7 +28,7 @@ The embedded build uses the native callback exposed by the host. Standalone page
 For 0.1.3.0, the originating Codex session received five complete user submissions in Simplified Chinese. All passed the matching validator. Minimal setup used the embedded build directly. The settings and troubleshooting previews started on their follow-up pages, and the Professional preview started on the result page. Choosing the local identity option added only `gitIdentity: "detected"` to the eight original choices. This choice still requires the agent to verify a usable identity. Separate browser tests covered standalone downloads, and isolated Git repositories covered supplied identities.
 
 ```sh
-node guide/build.mjs --fragment --output fieldcase-0.1.4.1-guide-inline.html
+node guide/build.mjs --fragment --output fieldcase-0.1.6.0-guide-inline.html
 node guide/build.mjs --site reviewed-site.json --output workspace-guide.html
 node guide/build.mjs --site reviewed-site.json --fragment --output workspace-guide-inline.html
 node guide/answers.mjs --site reviewed-site.json returned-answers.json
@@ -50,8 +50,8 @@ Keep a stable outer height in the same desktop viewport across short forms, long
 - For `repair`, pass `stage`, boolean `enforce` and `restorePrompt` (ask/never-ask). Only `blocked` adds `code` (INDEX_ENTRY_MISMATCH or INDEX_BYTES_MISMATCH) and offers keep/suspend with enforcement on. Only `verified` offers keep/restore after repair with enforcement off. `reminder` omits `guardAction`. Site facts never grant permission. See root §3.3.
 - Use the same site sheet and recheck its fingerprint at receipt and before writing. `changes` lists proposed differences only. `unchanged` means no write. A submission never authorizes execution.
 - For `modules`, list the three bundled module IDs with `state` of `available`, `installed` or `unavailable`. Available and installed entries carry `source` in the same shape as `core`. An unavailable entry carries a bilingual `reason`.
-- For `upgrade`, supply `target` in the source shape and `changes` with unique `id`, bilingual `label`, `local` and `upstream`, and applicable `options` from `keep`, `adopt`, `merge` and `defer`. Derive this from the three-way comparison and the workspace's actual rules, then verify recovery before applying the approved choices. Use an empty `changes` array when nothing needs a decision.
-- A sheet with no available modules or no upgrade decisions opens a read-only result. For a missing fixed source, describe the missing materials in a review table in the chat.
+- For `upgrade`, use the target batch to build and validate. Keep the actual installed `core`. Supply `target` in the source shape and `changes` with unique `id`, bilingual `label`, `local` and `upstream`, and applicable `options` from `keep`, `adopt`, `merge` and `defer`. First compare all three sources and check applicable retained items under the matching Agent Guide §§11–12. Only use an empty `changes` list after checking that no decision is pending. It does not certify the workspace.
+- No available modules or no upgrade decisions gives a read-only result. Report missing required evidence and its impact in chat. Do not use an empty list for an incomplete check.
 
 Only put information necessary to make the decision in the page. A site-specific HTML belongs with the site's own temporary materials. General distribution uses the build without a site sheet. The [Fieldcase license](../LICENSE) applies to covered material. Both builds include the full license and the separate third-party notices.
 

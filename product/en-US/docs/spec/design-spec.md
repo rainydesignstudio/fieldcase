@@ -1,7 +1,7 @@
 ---
 id: design-spec
-updated: "2026-12-13"
-recheck: Changes to design scope, distillation and use, placement or parameter authority, verification, or ownership
+updated: "2026-12-30"
+recheck: Changes to user interaction paths, design scope, distillation and use, placement or parameter authority, verification, or ownership
 ---
 
 # DESIGN document maintenance specification
@@ -65,5 +65,11 @@ Use the workspace's approved files and entries. Approve any new location or move
 - Without a default or an explicit decision for this task, the user may decline at kickoff. Removing the default keeps explicit task decisions. If only the default applied and review has not started, ask for this task. If underway, clarify the remaining work.
 - Once enabled, review each rule against the actual final rendered, running, or exported output before delivery. Exercise interactions and motion. Record each result and its evidence. Explain inapplicable rules, mark unobserved cases as unverified, and retest failures after correction. All applicable rules must pass before user review, even when preflight is skipped. Use an existing local evidence location and record user acceptance separately.
 - There is no one-time bypass after activation. If asked to skip review and deliver, explain the conflict and impact and pause the affected delivery. Stop when told. Distinguish not enabled, paused by conflict, unverified, failed, passed on actual output and user acceptance. Accepting a defect does not erase failure or waive independent checks.
+
+### 4.2 User interface paths <a name="ui-flow"></a>
+
+- For a new or changed user path, check each affected task before presenting it for acceptance. This applies without a local DESIGN and with visual review off or never enabled. When #visual-review is active, assess it separately. The same observations may support both checks.
+- In the target environment, start at the real user entry with the intended permissions. Check the object, prerequisites, actions, results and next destination through completion or a safe exit. Debug shortcuts, edited URLs and preset end states cannot establish that the path works. As applicable, exercise back, cancel, close and reopen, unavailable sources, failure and recovery. Check promised selection, focus, caret, scrolling and draft behavior, including duplicate effects and unauthorized side effects. For takeover or uncertain outcomes in a single session, follow root §1.5.
+- Act only within authorization. Mark missing environment, permission or evidence as unverified and explain the gap. A demonstrably missing entry, wrong outcome or unsafe exit fails. In the existing task retain the steps, version, environment, expected and actual outcomes, and evidence. Separate simulations from actual observations. After a fix, repeat from the original entry. Present affected paths for acceptance only once they pass. User acceptance is separate.
 
 Authority: D:design-spec. The D index records the file and actual bytes. Review triggers are in the metadata.

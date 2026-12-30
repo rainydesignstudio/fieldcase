@@ -84,7 +84,7 @@ Record progress, remaining work, and blockers when implementing. Do not duplicat
 
 ### 3.6 F. Later versions
 
-No business version is approved. Set scope and authorization separately when the user raises further migration, development, or upgrades outside first adoption. Describing a capability does not start it.
+No later project version has been approved. For future requirements, propose entries under D:handoff-spec#requirements. Keep only necessary pointers here. Recording a request does not start migration, development or an upgrade.
 
 ## 4. Hard rules
 

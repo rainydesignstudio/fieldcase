@@ -10,7 +10,7 @@
   <a href="#packs">Packs</a>
 </p>
 
-<p align="center"><code>0.1.4.1</code> · <a href="LICENSE">MITNC-1.0 + Fieldcase No Claude</a></p>
+<p align="center"><code>0.1.6.0</code> · <a href="LICENSE">MITNC-1.0 + Fieldcase No Claude</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 
 | Language | ZIP | Verification manifest |
 |---|---|---|
-| Simplified Chinese | `fieldcase-0.1.4.1-zh-CN.zip` | `fieldcase-0.1.4.1-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.4.1-en-US.zip` | `fieldcase-0.1.4.1-en-US-manifest.json` |
+| Simplified Chinese | `fieldcase-0.1.6.0-zh-CN.zip` | `fieldcase-0.1.6.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.6.0-en-US.zip` | `fieldcase-0.1.6.0-en-US-manifest.json` |
 
 </details>
 
@@ -68,7 +68,9 @@ Open the project’s [Releases](https://github.com/rainydesignstudio/fieldcase/r
 | **📂 Bring in one project** | Keep the original. Choose Git tracking and governance separately and resolve rules one at a time. |
 | **🤝 Take over an existing workspace** | Give a new session the instance directory. Use the current handoff to recover rules, authorization, and remaining work. |
 
-Workspaces with an active DESIGN can review actual visual output against its rules for one task or by default. The optional cross-workspace module lets you draft a contract and have one lead session coordinate the communication you authorize.
+Use `Discussion: Record requirements` to check for existing requests and keep a note in chat. Combine it with `Draft` to review the proposed entries. Before delivering a UI change, follow the user path to completion or a safe exit. During upgrades, check retained rules and index links against the actual workspace.
+
+Workspaces with an active DESIGN can review actual visual output against its rules for one task or by default. The optional cross-workspace module supports drafting contracts and authorized coordination. Between ChatGPT and Codex, you can relay a message, forward a task or monitor an approved native route. Monitoring starts in observation mode by default.
 
 ## Why does Fieldcase support only `AGENTS.md` and exclude `CLAUDE.md`?
 

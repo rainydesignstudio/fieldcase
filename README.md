@@ -10,7 +10,7 @@
   <a href="#packs">资源包</a>
 </p>
 
-<p align="center"><code>0.1.4.1</code> · <a href="LICENSE">MITNC-1.0 + Fieldcase No Claude</a></p>
+<p align="center"><code>0.1.6.0</code> · <a href="LICENSE">MITNC-1.0 + Fieldcase No Claude</a></p>
 
 <picture>
   <source media="(max-width: 720px)" srcset="public/fieldcase-banner-compact.png">
@@ -54,8 +54,8 @@ Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区�
 
 | 语言 | ZIP | 校验清单 |
 |---|---|---|
-| 简体中文 | `fieldcase-0.1.4.1-zh-CN.zip` | `fieldcase-0.1.4.1-zh-CN-manifest.json` |
-| English | `fieldcase-0.1.4.1-en-US.zip` | `fieldcase-0.1.4.1-en-US-manifest.json` |
+| 简体中文 | `fieldcase-0.1.6.0-zh-CN.zip` | `fieldcase-0.1.6.0-zh-CN-manifest.json` |
+| English | `fieldcase-0.1.6.0-en-US.zip` | `fieldcase-0.1.6.0-en-US-manifest.json` |
 
 </details>
 
@@ -68,7 +68,9 @@ Agent 核对现场后，有待选项就用同版 Guide 续页作答。工作区�
 | **📂 迁入单个项目** | 保留源项目，在已有工作区分别选择 Git 归属和治理方式，逐条处理规则冲突。 |
 | **🤝 接手已有工作区** | 给新会话实例目录，从实际交接找回规则、授权和未尽事项。 |
 
-已有生效区 DESIGN 的工作区可按次审查实际视觉产物，也可将审查设为默认。需要多会话协作时，选装跨区协作模块，拟定契约，再由一个主会话汇总获授权的联络。
+用「讨论：需求记录」查重并把新想法留在会话里，组合「拟稿」可查看登记差异。交付界面改动前，从用户入口走到任务完成或安全退出。升级时，沿用的规则和索引链接也要对照实际工作区核验。
+
+已有生效区 DESIGN 的工作区可按次审查实际视觉产物，也可将审查设为默认。选装跨区协作后可拟契约、经授权协办。ChatGPT 与 Codex 之间可转达原话、转交任务或单独巡检。须有获准的原生通路，启用巡检默认只观察。
 
 ## 为什么该项目仅支持 `AGENTS.md`，而不支持 `CLAUDE.md`？
 

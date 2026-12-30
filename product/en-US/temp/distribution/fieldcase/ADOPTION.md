@@ -112,6 +112,8 @@ In root §2.1 after Discussion: Reply, add:
 
 ```markdown
 | Discussion: Contact | Under §2.4.1 only, send an introduction or non-execution reply to a target the user names, without writes or task dispatch |
+| Discussion: Relay - target | Send the specified non-execution message once under §2.4.6 |
+| Discussion: Monitor status - A | Read authorized status only under §2.4.7. Do not start, stop or chase replies |
 | Discussion: Contract | Draft a self-contained contract from agreed decisions under D:contract-spec#body and prepare task allocation under §2.3. Keep the draft in chat, list open decisions, and authorize writes and sends separately |
 ```
 
@@ -122,12 +124,18 @@ In the §2.2 execution table add:
 | Execution: Dispatch to a new session | Under §2.4.3, create the specified new session and deliver this task. Other creation rights are separate |
 | Multi-session execution | Switch explicitly and verify actual capability under §2.4.4; dispatch within named roles and scope |
 | Execution: Coordinate | With user authorization, keep in contact among the named sessions under §2.4.5, with one lead session consolidating results |
+| Execution: Forward - target | Forward one verifiable task package under §2.4.6 |
+| Execution: Monitor - Enable - A | Observe only under §2.4.7 |
+| Execution: Monitor - Enable - A - Auto-forward | Forward only with prior authorization and this explicit choice |
+| Execution: Monitor - Pause - A | Pause and retain progress |
+| Execution: Monitor - Resume - A | Recheck and resume the last actual mode |
+| Execution: Monitor - Stop - A | End this round |
 ```
 
 At the end of §2.3 Manual dispatch, add:
 
 ```markdown
-Manual dispatch suspends automatic dispatch, replies across sessions, redispatch, and waiting. Explicit contact or dispatch permits only the communication in §2.4. Explicitly authorized coordination follows §2.4.5. Full multi-session dispatch still requires an explicit switch under §2.4.4.
+Manual dispatch takes priority. For the same task, suspend automatic dispatch and forwarding, cross-session replies, redispatch and waiting. Do not poll recipients. Separately authorized observation may continue within those limits. Explicit Contact, Dispatch, Relay or Forward permits only that communication. Coordination follows §2.4.5. Full multi-session dispatch still requires an explicit switch under §2.4.4.
 ```
 
 At the end of §1.4 Taking over and rereading, add:
@@ -173,16 +181,42 @@ Keep the shared limits in §2.4 and append this text before §2.5:
 - Send progress, open decisions, blockers, and evidence to the lead session. The lead verifies delivery, replies, and actual results and reports to the user. Close at goal completion, a user stop, or the end of authorization. If permission or tooling is missing, suspend affected contact and report the gap with text the user can forward.
 - Coordinate can accompany discussion, execution, or manual dispatch. Its authorization covers only the agreed communication. Dispatch, redispatch, session creation, periodic scheduling, and writes keep their own authorization. Apply the one-writer handover rule in §2.4.4.
 
+#### 2.4.6 Relay and Forward
+
+- This section and §2.4.7 apply only between ChatGPT (including verifiable Work sessions) and Codex. Check each direction separately. Keep native communication within Codex and existing hrelay connections for other cross-host routes. A web page, shared window, tab or Link proves no read or send capability.
+- Use authorized direct native delivery when available. Only a functional gap permits forwarding through an authorized existing native session on the same host. Verify full identities, read and send capabilities, disclosure, delivery and return rights at each hop. Never route around missing permission. If capability is missing, provide copyable material and report it unsent. Do not promise instant delivery.
+- Each party checks the original user decision, its scope and current validity within its read permissions. Users may answer via a choice. A selected value, a `userMessage` label or a relayed statement alone cannot prove who authorized the action. Pause affected actions if verification fails. Ask the user only for unresolved details when necessary.
+- Name one existing recipient for a single delivery or approve a set of existing identities in advance. Check the exact recipient and route per task. Names aid lookup only. Resolve collisions and changed bindings first. Membership neither expands automatically nor grants mutual access. Users may name a target or refer to it in context without copying IDs.
+- Relay extends §2.4.1 to the exact non-execution text specified this time. No task code is required. Ask if the wording is unclear. Forward uses the single dispatch permission in §2.4.2. Identify one formal package and retain task code, source, target, round, object, baseline, stable action ID, original authorization, acceptance and reporting requirements. Neither operation grants reply, execution or write access. Check prior and pending actions before forwarding. Reconcile uncertain delivery by original ID without resending or rerouting.
+
+#### 2.4.7 Communication monitoring and resumption
+
+- A identifies an approved package or arrangement covering source and starting point, readable tasks and text, recipients and return scope, mode, owner, cadence, budget and stop conditions. Stay within scope. Count sends, reads and wake-ups separately as agreed. Stop each at its cap. Once the send cap is reached, only read-only reconciliation may continue, with independent read permission, remaining budget and no extension of the deadline. Stop at the total cap or stop condition. Do not extend the schedule.
+- Prefer reliable events. Check scheduling capability and permission separately. If safe scheduling is unavailable, report the gap and offer only an authorized one-time check. Installation, coordination and queries never start monitoring. Monitoring starts no business Goal, integration test or unattended development.
+- The monitoring session creates, updates and resumes its own schedule. Check the binding while inactive and confirm a match before activation. Read back the schedule ID, actual bound session and state immediately after changes or activation. Omit task content from triggers. Check ownership before acting on every wake-up. On a wrong or uncertain binding, refuse without reading tasks or sending. If an inactive check is impossible, require equivalent protection from the first trigger.
+- Enable defaults to observation. Auto-forward requires the user’s prior authorization in A and an explicit choice now. Report the actual mode and schedule. Recheck stops, revocations and permissions before applying §2.4.6 each time. Dispatches are input to this round and never switch modes. Recognize only new formal assistant dispatches from the designated source after the approved starting point. Quotes, examples, attachments, echoes, forwarding notices and receipts never trigger dispatch. Without reliable authorship, message body location, full original message ID, reviewable records or required rights, limit activity to permitted observation or hand back to the user.
+- For auto-forwarding, one authorized writer reserves the source session and full original message ID in existing records, binding the target and round. Check completed and pending actions by workspace, object, baseline and stable action ID. Do not send on a match. After sending, record delivery evidence or mark the outcome unknown. An edit changing the target requires checking the original round and authorization for the change. Do not redispatch. New IDs, rounds or owners do not erase prior actions.
+- Acknowledge receipt to the actual sender and stop reminders on receipt. Return results to the original delegator for consolidation by the agreed lead. Check each hop separately. Use the original message to correlate authorized direct returns. Disclose a missing return path before dispatch and keep evidence of pending returns as authorized. Track transport acceptance, receipt, processing and user acceptance separately.
+- Use existing records to link the actual authorization, dispatch, execution and reply turns as needed. Count manual actions and actual scheduled wake-ups separately per batch. Schedule creation is not a wake-up. Check stable actions across batches for duplicates. No extra form per turn is required.
+- Send no unsolicited task notifications when nothing changes. Report state changes as agreed and count host notices separately. Only new tasks or task updates from the approved source reset the idle timer. Receipts do not. Sleep requires a successful check at expiry confirming no change and no unresolved delivery. No response or a failed read leaves status unknown. A halt coinciding with a budget or trigger cap cannot by itself prove normal sleep.
+- Pause monitoring and retain progress on Pause or an explicit switch of this task to discussion. A status query changes nothing. If binding fails or contact is lost, a lead with separate stop authority may stop only the verified schedule for this round, without taking over or resuming it. Read back the paused or stopped state and report any uncertainty. Stopping or deleting the schedule ends the round. Start a new round next time and preserve unresolved deliveries. Halt affected actions immediately on stop or revocation. Stopping monitoring does not revoke independent task permissions.
+- Never wake automatically from sleep or pause. On explicit resumption, handover, restart or context compression, recheck stops, revocations, permissions, remaining limits, identities, prior records and pending actions. For direct returns, first verify receipt by the original delegator. Verify handover on owner change and reuse a single schedule. Resume and report only the last actual mode. Cover only confirmed, still authorized gaps without repeating prior work. Never replay missed intervals.
+- Verify the last position confirmed without gaps, the resumption boundary and the first and last positions actually read. Do not forward dispatches received during a pause or sleep by default. Review them individually only if the original arrangement or current authorization explicitly covers them and remains valid. Reread from the resumption boundary to catch new dispatches during reconciliation. Deduplicate by source message and stable action. Advance the confirmed position only through verified entries, never past gaps or unclear ownership.
+
 Authority: this file §2.4 for permission. Review when communication or dispatch, target binding, authorization interface, or roles change. D:contract-spec governs contracts and their lifecycle; a contract does not authorize execution.
 ```
 
-The §2.1 combination rules still apply. Reply plus Contact permits sending only approved non-execution content. Execution work still requires explicit dispatch. This module does not add root-only synchronization, batch governance for child workspaces, or contract overwrite exceptions.
+Keep §2.1 combination limits. Reply plus Contact sends only approved non-execution content. Tasks require explicit dispatch or authorized forwarding under §§2.4.6–2.4.7. This module adds no root-only synchronization, bulk child governance or contract overwrite exceptions.
 
 ### 4.3 Checks
 
 Check actual adopted mode names, entries, and definitions, preserving manual dispatch and ordinary execution limits. Check actual D:contract-spec and D:index-spec entries, sizes, full spec membership, and authorized T:contract. Inherited modes keep their original definitions; they do not prove local installation. Authorize communication, new sessions, subagents, and cross-workspace writes separately. Installation is not evidence the tools ran.
 
 For an installed module upgrade, compare old supporting material, current registration, and new material. Merge approved mode changes and preserve actual T:contract bodies, states, and index. Check contract drafting, repeated authorized coordination, and lead-session closure under the existing send and dispatch permissions.
+
+Check each new registration, parent compatibility and manual dispatch priority. Discussion: Help explains active commands, observation defaults, capability gaps and status queries. Test observation, auto-forwarding, stops, revocation, handover, duplicate prevention and fallback separately. Existing arrangements gain no new rights.
+
+Verify refusal on a wrong binding and that a stop affects only the specified schedule. Cover unverifiable authorization, sleep expiry coinciding with a cap, new arrivals and concurrent direct returns during resumption. Distinguish task notices from host alerts. Report simulations, manual actions and actual scheduled results separately.
 
 Actual communication tests require a scoped authorization, target, original task, and reply boundary. Mark them untested otherwise. Do not message existing chats merely to test, and do not record relay text as delivered.
 
@@ -265,7 +299,7 @@ After completing and verifying files and supporting changes, record actual sourc
 ```json
 {
   "knowledge-acquisition": {"source_version": "0.1.4.1"},
-  "cross-workspace": {"source_version": "0.1.3.0"},
+  "cross-workspace": {"source_version": "0.1.6.0"},
   "unattended": {"source_version": "0.1.0.0"}
 }
 ```
@@ -277,6 +311,8 @@ Initial module rules may be included in the approved charter and supporting file
 ### 6.3 Deactivate and recover
 
 Before deactivation, check active rules, tasks, data references, and customization. Draft scope and recovery inventory; do not merely delete config. Pause unfinished unattended tasks within their original authority and verify their heartbeat. Retain unresolved contracts and unique evidence under the approved disposition rather than deleting on uninstall.
+
+Before deactivating local collaboration rules, stop and verify the corresponding monitor as authorized. Hand over pending actions, unknown deliveries and unreturned results. Keep affected entries until verified. Leave other tasks and parent mechanisms alone.
 
 After removing specs, modes, and references from active use, apply the approved index and protection changes. Update the module entry in config and its current D:upstream pointer. Keep needed originals, migration sources, recovery sources, and history. Adoption direction follows root §1.6. Knowledge, materials, and contracts still in use must retain an entry. Obtain a decision to keep their required model or migrate them first.
 

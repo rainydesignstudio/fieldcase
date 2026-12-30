@@ -12,7 +12,7 @@ Choose the language and task in the HTML. Setup submits the complete answer. Oth
 
 Use the [root index](INDEX.md) to locate the [root rules](AGENTS.md), [handoff](HANDOFF.md), and [configuration](config.json). Follow the [docs entry](INDEX.md#docs) to agent-guide in D. See §§1–2 of that guide for launching and receipt, and §1.3 here for resuming already approved work.
 
-This is the Fieldcase 0.1.4.1 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.4.1-en-US` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
+This is the Fieldcase 0.1.6.0 English resource pack with 12 core files and 10 supporting files for K, R, M, and modules. Verify the core source version, language, and batch against the fixed manifest. The pack batch is `fieldcase-0.1.6.0-en-US-r02` and its language is `en-US`. Check layer and module materials through the distribution index. See §5 for test scope and license terms.
 
 Actual work requires local read and write access, and Git capability if selected. Launch and submission use the verified host integration. Implement only with explicit authorization.
 
@@ -57,7 +57,7 @@ D:upstream preserves exact adopted originals; a copy does not adopt it. See §4 
 | Module | What it provides | Required support |
 |---|---|---|
 | Knowledge acquisition | Methods for fetching, converting, indexing, and optional verification | D methods and T cache; approved K destination for formal output. No bundled business knowledge base |
-| Cross-workspace collaboration | Contract drafting, contact, task dispatch, and authorized ongoing coordination | `contract-spec`, contract entry, and root mode rules. Installation does not authorize sending |
+| Cross-workspace collaboration | Contracts, contact, dispatch, coordination, plus Relay, Forward and Monitor between ChatGPT and Codex | Contract specification, entry and root rules. Installation grants no sending or scheduling rights |
 | Unattended work | Unattended preflight, task heartbeat, continuous iteration, and separately enabled retry extension | Root rules, handoff facts, and a T review entry. Installation does not start work. Adoption requires compatible resources and host capability |
 | Project skills | Optional wrappers for actual modules | Same authority and compatibility baseline. No mandatory global install or predetermined quantity |
 
@@ -67,11 +67,13 @@ After a valid guide request for modules or upgrade review, check local capabilit
 
 Use `Discussion: Sketch` to preview an interface, directory tree, process, relationship or state machine. Sample titles include `Sketch | Interface` and `Sketch | Directory tree`. For interactive previews use `Discussion: Visualize` or `Discussion: visualize`. For complete wording and diffs use `Discussion: Draft`. The root rules govern access and capabilities. Previews grant no implementation or acceptance rights.
 
+Use `Discussion: Record requirements` to check for existing items and make a note in chat. `Discussion: Record requirements + Draft` shows the complete registration diff. Writing and implementation require their own authority. For changed UI paths, check from the user entry through completion or safe exit independently of visual review.
+
 ## 4. Customization and updates
 
 Root and local indexes own paths. The configuration records source versions for the core and modules. D:upstream locates the actual adopted originals, including the exact batch when version numbers are shared. HANDOFF records the local work version, lifecycle state, and actual dependencies.
 
-Compare adopted originals, current instance and new originals under the actual governance choice. Get user approval and execution authority, then verify per-path recovery under root §6 before modifying files. Reuse covered Git state with a list and snapshot the uncovered files. Recover listed paths on failure. Update actual sources after supporting changes and checks pass.
+Compare adopted originals, the workspace and new originals under the actual governance direction. Follow active links to check retained rules too. Report missing evidence and its impact. Having no choices to make does not establish a successful upgrade. After approval and execution authority, verify recovery per path under root §6. Keep a list for paths covered by Git and snapshot the rest. Recover affected paths on failure. Update the relevant sources only after verification.
 
 Direction 1 uses fieldcase rules and the documented settings; replacing its entire local governance is not merely configuration. Direction 2 allows partial or complete local governance, with a clearly recorded adoption scope and owner. Updates are optional. Do not switch direction silently or promise that all customizations are compatible. For procedures, see the Agent Guide. The root rules and specifications own the models.
 

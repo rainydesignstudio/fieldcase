@@ -2,6 +2,18 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.6.0
+
+- Cross-workspace collaboration adds Relay, Forward, Monitor and Monitor status between ChatGPT and Codex. Check permissions each time. Never resend an unresolved delivery.
+- Monitoring works independently of unattended development. Auto-forwarding requires prior authorization and explicit selection at startup. Installation starts no communication.
+
+## 0.1.5.0
+
+- `Discussion: Record requirements` checks for matches and keeps a note in chat. Combine it with Draft for a registration diff. Existing items keep their IDs.
+- Check new and changed UI paths from the actual entry, including cancel, back and safe exit. Stop on user takeover. Never replay an action while its outcome is unknown.
+- Recheck retained requirements, customizations and exceptions during upgrades. Check tool restrictions even when skipping 0.1.4.1. An empty decision list does not establish conformance.
+- Follow paths, anchors and shards under the recorded source and permissions. Existing protection scope and optional protocols remain in place.
+
 ## 0.1.4.1
 
 - Align sketch titles and types, including directory trees. Sketch and interactive visualization remain separate commands.

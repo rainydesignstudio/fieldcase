@@ -1,7 +1,7 @@
 ---
 id: index-spec
-updated: "2026-11-23"
-recheck: Changes to index fields, directory hierarchy, governance adoption, shared use, migration paths, stable IDs, section keys, source resolution, protection, or reading
+updated: "2026-12-30"
+recheck: Changes to end-to-end reachability, index fields, directory hierarchy, governance adoption, shared use, migration paths, stable IDs, section keys, source resolution, protection, or reading
 ---
 
 # Index and reading specification
@@ -207,6 +207,14 @@ After approval, the local maintainer updates the body, D byte count, directory m
 - Do not store a second `paths` map in config. Derive and check physical config from final entries for Git ignores, tool parameters, and other tools that cannot resolve IDs.
 - Verify unique index IDs and specification keys, actual types, reachable entries and sections, registered membership, bytes, reading limits, and cross-document references before marking a pass.
 - Index edits do not change admission. Respect the owning rules for K production, R snapshots, and M materials. Register optional modules as active only after actual adoption and support verification.
+
+### 7.1 Follow an entry to its target <a name="reach"></a>
+
+- When creating, maintaining or moving local entries, apply #keys and #paths to the relevant chains and affected active references. For upgrades include applicable retained entries. Establish the owning root, index, fixed source and read rights. Follow each registered step to the authorized target. Check type, identity and reading instructions. Compare IDs, scope and rights across moves. Search hits, same names in other sources and copies no longer authorized cannot fill gaps.
+- For new or revised ordinary rows in a local top-level index, keep the existing schema and stable ID. Give the row a unique matching anchor and use a short clickable entry. Check files, directories and fragments under the object's protocol. Numeric line references must be positive, ordered and in bounds. Check section keys on real headings under #keys. Recognize explicit `<a name="…">` and `<a id="…">` anchors. Require one target in the file. Code samples supply neither entries nor anchors. Interpret Markdown fragments and other local keys under their own conventions. Section numbers do not denote line numbers.
+- Resolve relative Markdown links from the containing document's directory. Split off the fragment before decoding each path segment once. Write spaces as `%20` and literal percent signs as `%25`. The link `A%20B.md` resolves to `A B.md` and `A%2520B.md` to the literal `A%20B.md`. Never decode physical paths. Normalize relative segments and verify the actual destination and access before reading. Stop on boundary violations, ambiguous encoding, cycles or multiple matches.
+- For shards, use the registered inventory or range, base and reading limits. Verify actual part names and the declared byte counts or size cap, then follow the matching record to its content. One part or a directory cannot establish coverage of the set. A reserved directory may be absent until needed. Honor existing rules for dynamic indexes, special tables and shared layers. Resolve history at its original source. Keep valid, unambiguous older entries and avoid unauthorized bulk edits.
+- Report the source, failed step, expected and actual targets, impact and recovery conditions. Ordinary broken links add no guard targets or error codes. Apply existing stops under #guard, #read and root §1.3. Pass protection checks before reading content. Keep ordinary reading on demand.
 
 ## 8. Authority and review <a name="auth"></a>
 
