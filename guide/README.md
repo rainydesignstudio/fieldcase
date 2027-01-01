@@ -5,7 +5,7 @@
 Build the standalone page with Node.js and its standard library.
 
 ```sh
-node guide/build.mjs --output fieldcase-0.1.6.0-guide.html
+node guide/build.mjs --output fieldcase-0.1.7.0-guide.html
 node guide/answers.mjs returned-answers.json
 ```
 
@@ -28,7 +28,7 @@ The embedded build uses the native callback exposed by the host. Standalone page
 For 0.1.3.0, the originating Codex session received five complete user submissions in Simplified Chinese. All passed the matching validator. Minimal setup used the embedded build directly. The settings and troubleshooting previews started on their follow-up pages, and the Professional preview started on the result page. Choosing the local identity option added only `gitIdentity: "detected"` to the eight original choices. This choice still requires the agent to verify a usable identity. Separate browser tests covered standalone downloads, and isolated Git repositories covered supplied identities.
 
 ```sh
-node guide/build.mjs --fragment --output fieldcase-0.1.6.0-guide-inline.html
+node guide/build.mjs --fragment --output fieldcase-0.1.7.0-guide-inline.html
 node guide/build.mjs --site reviewed-site.json --output workspace-guide.html
 node guide/build.mjs --site reviewed-site.json --fragment --output workspace-guide-inline.html
 node guide/answers.mjs --site reviewed-site.json returned-answers.json

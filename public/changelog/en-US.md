@@ -2,6 +2,11 @@
 
 [简体中文](zh-CN.md)
 
+## 0.1.7.0
+
+- When waiting only for another session, return control and explain how to resume.
+- Reply follow-up defaults off. Choose proactive replies only or automatic follow-up. Approve a full round trip once. After a model change, check the original decision, changes, revocation and completed actions before asking for any missing permission.
+
 ## 0.1.6.0
 
 - Cross-workspace collaboration adds Relay, Forward, Monitor and Monitor status between ChatGPT and Codex. Check permissions each time. Never resend an unresolved delivery.

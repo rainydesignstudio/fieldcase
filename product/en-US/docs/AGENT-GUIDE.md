@@ -1,6 +1,6 @@
 ---
 id: agent-guide
-updated: "2026-12-30"
+updated: "2027-01-01"
 recheck: Changes to retained requirements and upgrade conformance, licensing and tool support, guide presentation or submission, adoption, setup or copy migration, shared access, answer fields or legacy compatibility, design, layout, Git, modules, upgrades, or recovery
 ---
 
@@ -298,7 +298,7 @@ When compatible material is missing, list the exact official source, required fi
 4. After verifying the full supporting changes, update `modules.<id>.source_version` and D:upstream under §12.2. A single-module install keeps the adopted core source. Report actual results and unfinished work, and leave unselected items available for later use.
 5. For removal, check actual rules, dependencies, entries, and customizations. Update the approved inventory and verify source and protection together.
 
-Check actual registration of Contact, Contract, Dispatch, Coordinate and the new commands against the fixed ADOPTION §§4.2–4.3. Relay, Forward, Monitor and Monitor status apply only between ChatGPT and Codex. Check native capability in each direction. Distinguish rule adoption, delivery and replies. Monitoring does not require unattended development.
+Check registration against the fixed ADOPTION §4. Before dispatch, distinguish follow-up preferences from authority for the round trip. Check recipients, reply counts, exact content, retrieval and wake support at each hop. On resumption or model change, check the original decision, amendments, revocation and prior actions. Follow-up requires no particular product or unattended work. Relay, Forward, Monitor and Monitor status remain limited to approved native routes between ChatGPT and Codex.
 
 Use module selection for a new installation and upgrade assessment for an installed module. Match the target Guide, configuration, validator and site inventory. Validate answers under §2. For a compatible module-only upgrade, retain the current core version. Compare the old module, local state and target. Check parent rules, customizations, permissions, licensing and recovery. After verification, update only that module’s source version and exact original location.
 
@@ -318,9 +318,13 @@ Match objects by stable ID. Preserve the name, root, paths, language, repository
 
 When updating design methods, preserve the local DESIGN visual review default according to the workspace's approved choice. When updating an installed collaboration module, compare old supporting material, active mode registration, and new material. Preserve actual T:contract bodies, states, and index.
 
+Keep one shared §2 rule in either upgrade order. For a module-only upgrade on an older core, include the discussion shutdown exception under ADOPTION §4.2. A core upgrade does not enable follow-up for an older module. Preserve explicit off, customizations and pending work. Hand over under ADOPTION §6.3 before deactivation. Restore under §12.3 of this guide. Neither resumes work automatically.
+
+For batches sharing a version, verify the pack README, manifest, exact originals and site fingerprint. A shared Guide ID cannot identify the batch. Preserve choices and prior actions without expanding rights. On an older core, merge only the required changes for a module-only upgrade.
+
 Check each applicable requirement on the same inventory, including unchanged upstream terms, retained customizations and existing exceptions. Follow the direction in §11. Within read rights, use D:index-spec#reach from active entries to verify actual files, supporting material, permissions and applicable behavior. Record the basis and evidence. For autonomous workspaces check equivalent behavior within the approved scope. Verify the authority, approved scope and continuing effect of higher-level rules or exceptions. Stop unresolved conflicts under root §1.6. Matching text alone cannot establish conformance. Use trustworthy fixed copies offline and mark unverifiable items as unverified.
 
-Separate the license scopes of the previous batch, the workspace's own material and the target. This includes upgrades from 0.1.4.0 or earlier straight to 0.1.6.0. Before sharing covered material, check the target license, tools, models and routing under §2.1. Explain the restrictions introduced in 0.1.4.1 and seek approval before adoption. Preserve the prior batch and its license records until adoption. Existing project and third-party rights remain unchanged.
+From 0.1.4.1, assess 0.1.7.0 under §10. Add the collaboration module if absent or review an upgrade against its actual source if installed. Assessment does not guarantee a direct upgrade. Separate the licenses of the old batch, project material and target. Even from 0.1.4.0 or earlier, check target terms, tools, models and routes under §2.1 before delivery. Explain the restrictions since 0.1.4.1 and obtain user approval before adoption. Retain old materials and license records until then. Project and third-party rights remain unchanged.
 
 ### 11.2 Decide item by item
 
